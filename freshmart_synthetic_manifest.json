@@ -1,0 +1,1123 @@
+{
+  "generator_seed": 3003,
+  "period": {
+    "start": "2020-01-01",
+    "initial_cutoff": "2025-12-31",
+    "subsequent_end": "2026-05-31"
+  },
+  "order_targets": {
+    "initial": 45000,
+    "subsequent": 5000,
+    "total": 50000
+  },
+  "generated_counts": {
+    "CUSTOMERS": 2700,
+    "BRANCHES": 7,
+    "STAFFS": 81,
+    "PRODUCT_CATEGORIES": 8,
+    "PRODUCTS": 48,
+    "PRODUCT_PRICE_HISTORY": 76,
+    "BRANCH_PRODUCTS": 336,
+    "INVENTORY_MOVEMENTS": 137972,
+    "PROMOTIONS": 7,
+    "PROMOTION_PRODUCTS": 36,
+    "ORDERS": 50000,
+    "ORDER_ITEMS": 131722,
+    "SUPPLIERS": 8,
+    "PURCHASE_ORDERS": 1888,
+    "PURCHASE_ORDER_ITEMS": 11156,
+    "ORDER_ITEM_RATINGS": 35453,
+    "RETURN_REQUESTS": 1467,
+    "RETURN_ITEMS": 1484
+  },
+  "order_split": {
+    "initial": 45000,
+    "subsequent": 5000,
+    "completed_total": 47906
+  },
+  "scd2_source_changes": {
+    "CUSTOMER_DIM_membership_tier": [
+      {
+        "CustomerID": "C00715",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C02186",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C02036",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C02033",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C02134",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C00819",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01358",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01389",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01640",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01876",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C02402",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01097",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01239",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C00673",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C00444",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01850",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01961",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C00773",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C00164",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01236",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C02407",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C00875",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C00703",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01937",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C02394",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C00924",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C00766",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C00411",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C00859",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01923",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C00900",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01992",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01530",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C00230",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01593",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C02401",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01889",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C00910",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01041",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C02132",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01886",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C00953",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01665",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01234",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01402",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01176",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C00056",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C00217",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C00350",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01947",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01779",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01751",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01511",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01797",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01494",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01087",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C00288",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C00760",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01727",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C00518",
+        "OldTier": "NON_MEMBER",
+        "NewTier": "SILVER",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2026-01-05"
+      },
+      {
+        "CustomerID": "C01896",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2020-09-27"
+      },
+      {
+        "CustomerID": "C00527",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2017-12-19"
+      },
+      {
+        "CustomerID": "C02012",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2019-06-18"
+      },
+      {
+        "CustomerID": "C02301",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2017-03-01"
+      },
+      {
+        "CustomerID": "C00948",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2020-09-16"
+      },
+      {
+        "CustomerID": "C01307",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2023-08-08"
+      },
+      {
+        "CustomerID": "C00034",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2019-09-17"
+      },
+      {
+        "CustomerID": "C00320",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2024-08-19"
+      },
+      {
+        "CustomerID": "C00736",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2020-02-15"
+      },
+      {
+        "CustomerID": "C01130",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2020-07-24"
+      },
+      {
+        "CustomerID": "C01499",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2021-10-30"
+      },
+      {
+        "CustomerID": "C01767",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2020-08-31"
+      },
+      {
+        "CustomerID": "C00998",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2018-09-06"
+      },
+      {
+        "CustomerID": "C00439",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2020-01-29"
+      },
+      {
+        "CustomerID": "C01083",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2021-05-11"
+      },
+      {
+        "CustomerID": "C01300",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2018-07-30"
+      },
+      {
+        "CustomerID": "C02009",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2021-04-22"
+      },
+      {
+        "CustomerID": "C02067",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2020-04-21"
+      },
+      {
+        "CustomerID": "C00041",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2019-03-10"
+      },
+      {
+        "CustomerID": "C01612",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2023-12-25"
+      },
+      {
+        "CustomerID": "C02031",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2020-04-10"
+      },
+      {
+        "CustomerID": "C00739",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2020-01-07"
+      },
+      {
+        "CustomerID": "C00419",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2020-04-30"
+      },
+      {
+        "CustomerID": "C00064",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2020-10-24"
+      },
+      {
+        "CustomerID": "C01642",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2021-10-01"
+      },
+      {
+        "CustomerID": "C00391",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2017-05-24"
+      },
+      {
+        "CustomerID": "C01955",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2023-03-04"
+      },
+      {
+        "CustomerID": "C01144",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2019-04-19"
+      },
+      {
+        "CustomerID": "C02351",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2023-12-06"
+      },
+      {
+        "CustomerID": "C00546",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2023-08-29"
+      },
+      {
+        "CustomerID": "C02309",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2018-12-10"
+      },
+      {
+        "CustomerID": "C00918",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2018-07-28"
+      },
+      {
+        "CustomerID": "C00221",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2019-09-05"
+      },
+      {
+        "CustomerID": "C01611",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2023-07-14"
+      },
+      {
+        "CustomerID": "C01461",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2017-05-16"
+      },
+      {
+        "CustomerID": "C00655",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2023-07-27"
+      },
+      {
+        "CustomerID": "C01077",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2019-03-28"
+      },
+      {
+        "CustomerID": "C01490",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2020-10-23"
+      },
+      {
+        "CustomerID": "C00507",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2019-07-16"
+      },
+      {
+        "CustomerID": "C00723",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2020-10-07"
+      },
+      {
+        "CustomerID": "C00612",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2020-03-03"
+      },
+      {
+        "CustomerID": "C00754",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2022-03-02"
+      },
+      {
+        "CustomerID": "C02371",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2019-08-05"
+      },
+      {
+        "CustomerID": "C01508",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2025-01-22"
+      },
+      {
+        "CustomerID": "C00121",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2019-06-07"
+      },
+      {
+        "CustomerID": "C01943",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2020-01-06"
+      },
+      {
+        "CustomerID": "C02112",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2019-03-10"
+      },
+      {
+        "CustomerID": "C00758",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2017-10-10"
+      },
+      {
+        "CustomerID": "C00326",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2017-06-08"
+      },
+      {
+        "CustomerID": "C00024",
+        "OldTier": "SILVER",
+        "NewTier": "GOLD",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2020-04-26"
+      },
+      {
+        "CustomerID": "C00062",
+        "OldTier": "GOLD",
+        "NewTier": "PLATINUM",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2019-04-07"
+      },
+      {
+        "CustomerID": "C01996",
+        "OldTier": "GOLD",
+        "NewTier": "PLATINUM",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2019-12-11"
+      },
+      {
+        "CustomerID": "C01966",
+        "OldTier": "GOLD",
+        "NewTier": "PLATINUM",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2020-06-07"
+      },
+      {
+        "CustomerID": "C00141",
+        "OldTier": "GOLD",
+        "NewTier": "PLATINUM",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2017-12-09"
+      },
+      {
+        "CustomerID": "C01806",
+        "OldTier": "GOLD",
+        "NewTier": "PLATINUM",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2024-04-02"
+      },
+      {
+        "CustomerID": "C01522",
+        "OldTier": "GOLD",
+        "NewTier": "PLATINUM",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2020-02-23"
+      },
+      {
+        "CustomerID": "C00155",
+        "OldTier": "GOLD",
+        "NewTier": "PLATINUM",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2018-11-19"
+      },
+      {
+        "CustomerID": "C00605",
+        "OldTier": "GOLD",
+        "NewTier": "PLATINUM",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2021-01-29"
+      },
+      {
+        "CustomerID": "C00746",
+        "OldTier": "GOLD",
+        "NewTier": "PLATINUM",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2018-03-22"
+      },
+      {
+        "CustomerID": "C02054",
+        "OldTier": "GOLD",
+        "NewTier": "PLATINUM",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2019-05-25"
+      },
+      {
+        "CustomerID": "C00524",
+        "OldTier": "GOLD",
+        "NewTier": "PLATINUM",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2019-09-26"
+      },
+      {
+        "CustomerID": "C01978",
+        "OldTier": "GOLD",
+        "NewTier": "PLATINUM",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2018-01-25"
+      },
+      {
+        "CustomerID": "C02107",
+        "OldTier": "GOLD",
+        "NewTier": "PLATINUM",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2019-05-05"
+      },
+      {
+        "CustomerID": "C01464",
+        "OldTier": "GOLD",
+        "NewTier": "PLATINUM",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2025-03-05"
+      },
+      {
+        "CustomerID": "C00279",
+        "OldTier": "GOLD",
+        "NewTier": "PLATINUM",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2022-06-08"
+      },
+      {
+        "CustomerID": "C02455",
+        "OldTier": "GOLD",
+        "NewTier": "PLATINUM",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2020-12-04"
+      },
+      {
+        "CustomerID": "C00578",
+        "OldTier": "GOLD",
+        "NewTier": "PLATINUM",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2021-06-29"
+      },
+      {
+        "CustomerID": "C00921",
+        "OldTier": "GOLD",
+        "NewTier": "PLATINUM",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2020-01-26"
+      },
+      {
+        "CustomerID": "C01337",
+        "OldTier": "GOLD",
+        "NewTier": "PLATINUM",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2020-10-03"
+      },
+      {
+        "CustomerID": "C00093",
+        "OldTier": "GOLD",
+        "NewTier": "PLATINUM",
+        "ChangeDate": "2026-01-05",
+        "NewMembershipJoinDate": "2018-09-06"
+      }
+    ],
+    "STAFF_DIM_role_branch": [
+      {
+        "StaffID": "S003",
+        "OldRole": "CASHIER",
+        "OldBranchID": "B001",
+        "NewRole": "MANAGER",
+        "NewBranchID": "B001",
+        "ChangeDate": "2026-01-01"
+      },
+      {
+        "StaffID": "S025",
+        "OldRole": "CASHIER",
+        "OldBranchID": "B003",
+        "NewRole": "CASHIER",
+        "NewBranchID": "B006",
+        "ChangeDate": "2026-01-01"
+      },
+      {
+        "StaffID": "S019",
+        "OldRole": "STOCK_STAFF",
+        "OldBranchID": "B002",
+        "NewRole": "ADMIN",
+        "NewBranchID": "B002",
+        "ChangeDate": "2026-01-01"
+      }
+    ],
+    "PRODUCT_DIM_price_cost": [
+      {
+        "ProductID": "P002",
+        "EffectiveFrom": "2026-01-10",
+        "SellingPrice": "21.04",
+        "UnitCost": "15.61"
+      },
+      {
+        "ProductID": "P007",
+        "EffectiveFrom": "2026-01-10",
+        "SellingPrice": "2.65",
+        "UnitCost": "1.26"
+      },
+      {
+        "ProductID": "P014",
+        "EffectiveFrom": "2026-01-10",
+        "SellingPrice": "8.05",
+        "UnitCost": "5.29"
+      },
+      {
+        "ProductID": "P020",
+        "EffectiveFrom": "2026-01-10",
+        "SellingPrice": "7.90",
+        "UnitCost": "3.76"
+      },
+      {
+        "ProductID": "P025",
+        "EffectiveFrom": "2026-01-10",
+        "SellingPrice": "21.04",
+        "UnitCost": "13.65"
+      },
+      {
+        "ProductID": "P033",
+        "EffectiveFrom": "2026-01-10",
+        "SellingPrice": "9.91",
+        "UnitCost": "5.13"
+      },
+      {
+        "ProductID": "P047",
+        "EffectiveFrom": "2026-01-15",
+        "SellingPrice": "18.90",
+        "UnitCost": "12.40"
+      },
+      {
+        "ProductID": "P048",
+        "EffectiveFrom": "2026-01-15",
+        "SellingPrice": "16.90",
+        "UnitCost": "10.30"
+      }
+    ]
+  },
+  "synthetic_scenarios": {
+    "annual_order_growth": "Normalized 7% annual weighting for 2020-2025",
+    "weekend_lift": "+20% date-selection weight",
+    "nov_dec_lift": "+27% date-selection weight",
+    "jun_jul_lift": "+15% date-selection weight",
+    "weak_periods": [
+      "2023-09",
+      "2024-02-15..2024-03-10"
+    ],
+    "fast_growth_branch": "B006 (Kota Kinabalu), opened 2024, ~22% annual growth weighting",
+    "plateau_branch": "B003 (Shah Alam)",
+    "branch_closure": "B007 closes 2026-04-30",
+    "elastic_price_product": "P014",
+    "necessity_price_product": "P001",
+    "cost_squeeze_product": "P020",
+    "promotion_A": "PR001",
+    "promotion_B": "PR002",
+    "promotion_C": "PR003",
+    "digital_promotion": "PR005",
+    "supplier_low_cost_stable": "SUP01",
+    "supplier_high_fill": "SUP02",
+    "supplier_deterioration": "SUP03 during 2024-Q4/2025-Jan",
+    "supplier_recovery": "SUP04 improves after 2024-07",
+    "stock_shortage_targets": [
+      "B006/P001 late-2024 delayed SUP03 replenishment"
+    ],
+    "quality_incidents": [
+      "P019 during 2024-09",
+      "P040 during 2025-02..2025-03"
+    ]
+  },
+  "dirty_data_cases": [
+    {
+      "Table": "CUSTOMERS",
+      "Key": "C02502",
+      "Column": "CustomerName",
+      "DirtyValue": "  nUr aIsYaH tan  ",
+      "Issue": "leading/trailing spaces + inconsistent case",
+      "Action": "TRIM + INITCAP"
+    },
+    {
+      "Table": "CUSTOMERS",
+      "Key": "C02502",
+      "Column": "DateOfBirth",
+      "DirtyValue": "2035-01-01",
+      "Issue": "future date of birth",
+      "Action": "reject/quarantine invalid DOB"
+    },
+    {
+      "Table": "SUPPLIERS",
+      "Key": "SUP03",
+      "Column": "SupplierEmail",
+      "DirtyValue": "sales(at)easternharvest.example",
+      "Issue": "malformed email",
+      "Action": "validate email format; quarantine/standardize"
+    },
+    {
+      "Table": "SUPPLIERS",
+      "Key": "SUP03",
+      "Column": "City",
+      "DirtyValue": "  johor  bahru ",
+      "Issue": "spacing/case",
+      "Action": "TRIM + normalize spaces + INITCAP"
+    },
+    {
+      "Table": "PRODUCTS",
+      "Key": "P032",
+      "Column": "ProductName",
+      "DirtyValue": "  BODY wash 650ml  ",
+      "Issue": "spacing/case",
+      "Action": "TRIM + standardize case"
+    },
+    {
+      "Table": "STAFFS",
+      "Key": "S025",
+      "Column": "StaffPhoneNum",
+      "DirtyValue": " 012  345-6789 ",
+      "Issue": "inconsistent phone formatting",
+      "Action": "TRIM + normalize phone"
+    },
+    {
+      "Table": "BRANCHES",
+      "Key": "B002",
+      "Column": "City",
+      "DirtyValue": "petaling  jaya",
+      "Issue": "double spaces/case",
+      "Action": "normalize spaces + INITCAP"
+    }
+  ],
+  "notes": [
+    "Task 3 should query OLAP only; these rows are OLTP source data.",
+    "SALES_FACT ETL should load only COMPLETED orders.",
+    "Promotion budgets are non-additive in OLAP.",
+    "Subsequent batch dirtiness is deliberate and remains accepted by OLTP constraints."
+  ]
+}
