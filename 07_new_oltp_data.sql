@@ -14,206 +14,206 @@ PROMPT ============================================================
 
 PROMPT Loading CUSTOMERS: 200 row(s)
 INSERT ALL
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02501', 'Hannah Kumar', 'FEMALE', DATE '1969-05-27', DATE '2026-02-03', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02501', 'Hannah Kumar', 'FEMALE', DATE '1969-05-27', DATE '2026-02-07', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02502', 'Lucas Koh', 'MALE', DATE '2003-09-21', DATE '2026-02-21', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02503', 'Hannah Hassan', 'FEMALE', DATE '1999-08-03', DATE '2026-03-24', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02504', 'Wei Ting Ng', 'FEMALE', DATE '1973-07-16', DATE '2026-02-15', 'SILVER', DATE '2026-03-07')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02504', 'Wei Ting Ng', 'FEMALE', DATE '1973-07-16', DATE '2026-02-15', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02505', 'Tanisha Ng', 'FEMALE', DATE '2002-11-10', DATE '2026-04-13', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02506', 'Amir Chong', 'MALE', DATE '1953-03-31', DATE '2026-01-15', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02507', 'Alicia Wong', 'FEMALE', DATE '1986-02-02', DATE '2026-04-05', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02508', 'Irfan Hassan', 'MALE', DATE '1993-11-25', DATE '2026-04-13', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02509', 'Irfan Ng', 'MALE', DATE '1953-12-31', DATE '2026-03-19', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02510', 'Jun Wei Aziz', 'MALE', DATE '1950-08-26', DATE '2026-02-21', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02510', 'Jun Wei Aziz', 'MALE', DATE '1950-08-26', DATE '2026-03-21', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02511', 'Jason Ismail', 'MALE', DATE '1989-11-07', DATE '2026-04-24', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02512', 'Suresh Kumar', 'MALE', DATE '1988-03-26', DATE '2026-04-27', 'SILVER', DATE '2026-05-11')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02512', 'Suresh Kumar', 'MALE', DATE '1988-03-26', DATE '2026-04-27', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02513', 'Arif Abdullah', 'MALE', DATE '1958-11-27', DATE '2026-04-26', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02514', 'Aiman Kaur', 'MALE', DATE '1985-03-10', DATE '2026-04-30', 'GOLD', DATE '2026-05-13')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02515', 'Wei Ting Lim', 'FEMALE', DATE '1981-05-19', DATE '2026-03-16', 'SILVER', DATE '2026-03-27')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02516', 'Cheryl Ibrahim', 'FEMALE', DATE '1991-10-03', DATE '2026-04-07', 'PLATINUM', DATE '2026-05-03')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02514', 'Aiman Kaur', 'MALE', DATE '1985-03-10', DATE '2026-04-30', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02515', 'Wei Ting Lim', 'FEMALE', DATE '1981-05-19', DATE '2026-03-16', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02516', 'Cheryl Ibrahim', 'FEMALE', DATE '1991-10-03', DATE '2026-04-07', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02517', 'Nadia Goh', 'FEMALE', DATE '1964-04-23', DATE '2026-04-05', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02518', 'Arif Wong', 'MALE', DATE '1993-05-23', DATE '2026-04-14', 'SILVER', DATE '2026-05-26')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02518', 'Arif Wong', 'MALE', DATE '1993-05-23', DATE '2026-04-14', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02519', 'Wei Jian Kaur', 'MALE', DATE '1960-11-01', DATE '2026-03-31', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02520', 'Daniel Low', 'MALE', DATE '1997-02-14', DATE '2026-03-13', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02521', 'Daniel Hassan', 'MALE', DATE '1996-10-14', DATE '2026-04-22', 'SILVER', DATE '2026-05-20')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02521', 'Daniel Hassan', 'MALE', DATE '1996-10-14', DATE '2026-04-22', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02522', 'Hakim Ahmad', 'MALE', DATE '2005-02-26', DATE '2026-04-29', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02523', 'Daniel Ng', 'MALE', DATE '1982-01-13', DATE '2026-03-09', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02524', 'Nadia Lim', 'FEMALE', DATE '1992-12-03', DATE '2026-03-19', 'SILVER', DATE '2026-04-25')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02524', 'Nadia Lim', 'FEMALE', DATE '1992-12-03', DATE '2026-03-19', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02525', 'Aiman Ismail', 'MALE', DATE '1959-05-16', DATE '2026-01-22', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02526', 'Rizal Koh', 'MALE', DATE '2003-06-15', DATE '2026-01-15', 'SILVER', DATE '2026-03-03')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02526', 'Rizal Koh', 'MALE', DATE '2003-06-15', DATE '2026-03-09', 'SILVER', DATE '2026-03-10')
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02527', 'Hakim Kaur', 'MALE', DATE '1965-02-18', DATE '2026-01-31', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02528', 'Amir Ismail', 'MALE', DATE '1987-09-23', DATE '2026-04-06', 'SILVER', DATE '2026-04-21')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02528', 'Amir Ismail', 'MALE', DATE '1987-09-23', DATE '2026-04-06', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02529', 'Hafiz Kaur', 'MALE', DATE '1952-06-18', DATE '2026-03-28', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02530', 'Yasmin Hassan', 'FEMALE', DATE '1993-08-11', DATE '2026-01-25', 'SILVER', DATE '2026-01-28')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02531', 'Hafiz Koh', 'MALE', DATE '2002-11-01', DATE '2026-04-28', 'SILVER', DATE '2026-05-26')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02532', 'Sarah Ibrahim', 'FEMALE', DATE '1968-12-02', DATE '2026-04-19', 'SILVER', DATE '2026-05-18')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02530', 'Yasmin Hassan', 'FEMALE', DATE '1993-08-11', DATE '2026-01-30', 'SILVER', DATE '2026-01-31')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02531', 'Hafiz Koh', 'MALE', DATE '2002-11-01', DATE '2026-04-28', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02532', 'Sarah Ibrahim', 'FEMALE', DATE '1968-12-02', DATE '2026-04-19', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02533', 'Nadia Ibrahim', 'FEMALE', DATE '1956-08-07', DATE '2026-01-08', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02534', 'Wei Ting Ng', 'FEMALE', DATE '1963-07-02', DATE '2026-04-09', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02535', 'Suresh Ahmad', 'MALE', DATE '1994-02-09', DATE '2026-01-07', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02536', 'Hannah Ahmad', 'FEMALE', DATE '1982-01-15', DATE '2026-04-10', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02537', 'Amelia Tan', 'FEMALE', DATE '1980-03-10', DATE '2026-03-25', 'SILVER', DATE '2026-05-19')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02538', 'Faiz Ng', 'MALE', DATE '2000-02-26', DATE '2026-03-14', 'SILVER', DATE '2026-05-06')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02539', 'Tanisha Ong', 'FEMALE', DATE '1950-12-10', DATE '2026-01-04', 'GOLD', DATE '2026-02-14')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02540', 'Kumar Kumar', 'MALE', DATE '1988-03-17', DATE '2026-01-24', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02537', 'Amelia Tan', 'FEMALE', DATE '1980-03-10', DATE '2026-03-25', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02538', 'Faiz Ng', 'MALE', DATE '2000-02-26', DATE '2026-03-14', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02539', 'Tanisha Ong', 'FEMALE', DATE '1950-12-10', DATE '2026-01-28', 'GOLD', DATE '2026-02-14')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02540', 'Kumar Kumar', 'MALE', DATE '1988-03-17', DATE '2026-04-25', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02541', 'Zhi Hao Tan', 'MALE', DATE '1954-05-18', DATE '2026-03-21', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02542', 'Jun Wei Aziz', 'MALE', DATE '2004-03-12', DATE '2026-01-04', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02543', 'Xin Yi Kaur', 'FEMALE', DATE '1974-12-09', DATE '2026-03-18', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02544', 'Alex Ismail', 'OTHER', DATE '2001-12-08', DATE '2026-04-07', 'SILVER', DATE '2026-04-08')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02545', 'Sarah Tan', 'FEMALE', DATE '1964-02-12', DATE '2026-02-09', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02546', 'Kavitha Chong', 'FEMALE', DATE '1960-03-22', DATE '2026-03-28', 'SILVER', DATE '2026-04-27')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02544', 'Alex Ismail', 'OTHER', DATE '2001-12-08', DATE '2026-04-07', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02545', 'Sarah Tan', 'FEMALE', DATE '1964-02-12', DATE '2026-03-12', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02546', 'Kavitha Chong', 'FEMALE', DATE '1960-03-22', DATE '2026-03-28', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02547', 'Cheryl Hassan', 'FEMALE', DATE '1956-12-18', DATE '2026-01-13', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02548', 'Amir Koh', 'MALE', DATE '1992-03-11', DATE '2026-04-13', 'SILVER', DATE '2026-05-14')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02549', 'Samantha Aziz', 'FEMALE', DATE '1993-03-31', DATE '2026-02-07', 'SILVER', DATE '2026-04-03')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02548', 'Amir Koh', 'MALE', DATE '1992-03-11', DATE '2026-04-13', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02549', 'Samantha Aziz', 'FEMALE', DATE '1993-03-31', DATE '2026-03-08', 'SILVER', DATE '2026-04-03')
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02550', 'Farah Ng', 'FEMALE', DATE '1973-10-30', DATE '2026-04-30', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02551', 'Irfan Tan', 'MALE', DATE '1951-04-21', DATE '2026-03-13', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02552', 'Mei Ling Kaur', 'FEMALE', DATE '1954-02-28', DATE '2026-01-22', 'PLATINUM', DATE '2026-03-04')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02553', 'Aiman Ng', 'MALE', DATE '1957-11-07', DATE '2026-02-12', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02554', 'Aiman Koh', 'MALE', DATE '2000-09-21', DATE '2026-01-19', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02555', 'Zhi Hao Rahman', 'MALE', DATE '1971-08-27', DATE '2026-02-10', 'PLATINUM', DATE '2026-04-04')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02556', 'Priya Lee', 'FEMALE', DATE '1992-05-07', DATE '2026-02-09', 'SILVER', DATE '2026-03-17')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02557', 'Rizal Lee', 'MALE', DATE '1968-07-23', DATE '2026-01-22', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02552', 'Mei Ling Kaur', 'FEMALE', DATE '1954-02-28', DATE '2026-03-02', 'PLATINUM', DATE '2026-03-04')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02553', 'Aiman Ng', 'MALE', DATE '1957-11-07', DATE '2026-02-27', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02554', 'Aiman Koh', 'MALE', DATE '2000-09-21', DATE '2026-03-03', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02555', 'Zhi Hao Rahman', 'MALE', DATE '1971-08-27', DATE '2026-03-01', 'PLATINUM', DATE '2026-04-04')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02556', 'Priya Lee', 'FEMALE', DATE '1992-05-07', DATE '2026-03-06', 'SILVER', DATE '2026-03-17')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02557', 'Rizal Lee', 'MALE', DATE '1968-07-23', DATE '2026-03-24', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02558', 'Nazri Goh', 'MALE', DATE '1966-11-06', DATE '2026-03-11', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02559', 'Suresh Kaur', 'MALE', DATE '1953-03-19', DATE '2026-02-02', 'SILVER', DATE '2026-04-01')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02559', 'Suresh Kaur', 'MALE', DATE '1953-03-19', DATE '2026-02-03', 'SILVER', DATE '2026-04-01')
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02560', 'Jia Min Kaur', 'FEMALE', DATE '1997-02-01', DATE '2026-04-05', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02561', 'Tanisha Low', 'FEMALE', DATE '1996-01-18', DATE '2026-04-20', 'SILVER', DATE '2026-05-18')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02561', 'Tanisha Low', 'FEMALE', DATE '1996-01-18', DATE '2026-04-20', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02562', 'Wei Ting Rahman', 'FEMALE', DATE '1967-05-19', DATE '2026-04-09', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02563', 'Xin Yi Tan', 'FEMALE', DATE '1951-04-20', DATE '2026-04-01', 'SILVER', DATE '2026-04-20')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02563', 'Xin Yi Tan', 'FEMALE', DATE '1951-04-20', DATE '2026-04-01', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02564', 'Samantha Koh', 'FEMALE', DATE '1985-06-02', DATE '2026-02-21', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02565', 'Jun Wei Kaur', 'MALE', DATE '1957-04-14', DATE '2026-04-07', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02566', 'Marcus Abdullah', 'MALE', DATE '1967-08-13', DATE '2026-03-19', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02567', 'Sofia Wong', 'FEMALE', DATE '1951-01-26', DATE '2026-04-27', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02568', 'Suresh Wong', 'MALE', DATE '1976-08-27', DATE '2026-02-09', 'SILVER', DATE '2026-04-03')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02568', 'Suresh Wong', 'MALE', DATE '1976-08-27', DATE '2026-03-22', 'SILVER', DATE '2026-04-03')
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02569', 'Lucas Ng', 'MALE', DATE '1975-01-02', DATE '2026-04-10', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02570', 'Irfan Koh', 'MALE', DATE '1953-05-21', DATE '2026-03-31', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02571', 'Wei Ting Abdullah', 'FEMALE', DATE '1950-09-30', DATE '2026-03-16', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02572', 'Zhi Hao Wong', 'MALE', DATE '2004-05-27', DATE '2026-03-05', 'SILVER', DATE '2026-04-19')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02573', 'Nadia Tan', 'FEMALE', DATE '1968-04-11', DATE '2026-02-23', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02572', 'Zhi Hao Wong', 'MALE', DATE '2004-05-27', DATE '2026-03-05', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02573', 'Nadia Tan', 'FEMALE', DATE '1968-04-11', DATE '2026-03-05', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02574', 'Nadia Singh', 'FEMALE', DATE '1997-06-08', DATE '2026-03-03', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02575', 'Yasmin Aziz', 'FEMALE', DATE '1952-11-11', DATE '2026-02-07', 'SILVER', DATE '2026-03-24')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02575', 'Yasmin Aziz', 'FEMALE', DATE '1952-11-11', DATE '2026-05-06', 'SILVER', DATE '2026-05-07')
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02576', 'Jun Wei Ahmad', 'MALE', DATE '1973-10-17', DATE '2026-03-10', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02577', 'Jia Min Rahman', 'FEMALE', DATE '1987-03-15', DATE '2026-04-15', 'SILVER', DATE '2026-05-03')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02577', 'Jia Min Rahman', 'FEMALE', DATE '1987-03-15', DATE '2026-04-15', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02578', 'Wei Jian Tan', 'MALE', DATE '1978-04-17', DATE '2026-02-27', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02579', 'Sofia Koh', 'FEMALE', DATE '1977-12-14', DATE '2026-01-03', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02579', 'Sofia Koh', 'FEMALE', DATE '1977-12-14', DATE '2026-01-30', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02580', 'Amelia Ong', 'FEMALE', DATE '1984-01-17', DATE '2026-04-10', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02581', 'Kumar Kumar', 'MALE', DATE '1971-08-28', DATE '2026-02-03', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02582', 'Lucas Wong', 'MALE', DATE '1964-09-29', DATE '2026-03-31', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02583', 'Marcus Ng', 'MALE', DATE '1978-07-22', DATE '2026-04-26', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02584', 'Arif Goh', 'MALE', DATE '1955-12-28', DATE '2026-04-10', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02585', 'Arif Chong', 'MALE', DATE '1991-05-13', DATE '2026-01-12', 'GOLD', DATE '2026-02-25')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02586', 'Faiz Hassan', 'MALE', DATE '1977-02-21', DATE '2026-03-04', 'SILVER', DATE '2026-04-17')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02587', 'Sarah Chong', 'FEMALE', DATE '1991-07-12', DATE '2026-01-21', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02588', 'Amelia Goh', 'FEMALE', DATE '1971-09-12', DATE '2026-02-25', 'SILVER', DATE '2026-03-25')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02585', 'Arif Chong', 'MALE', DATE '1991-05-13', DATE '2026-05-04', 'GOLD', DATE '2026-05-05')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02586', 'Faiz Hassan', 'MALE', DATE '1977-02-21', DATE '2026-03-04', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02587', 'Sarah Chong', 'FEMALE', DATE '1991-07-12', DATE '2026-04-13', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02588', 'Amelia Goh', 'FEMALE', DATE '1971-09-12', DATE '2026-04-13', 'SILVER', DATE '2026-04-14')
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02589', 'Jason Lim', 'MALE', DATE '1987-07-17', DATE '2026-04-12', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02590', 'Jia Min Ahmad', 'FEMALE', DATE '1966-07-16', DATE '2026-01-27', 'SILVER', DATE '2026-03-21')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02591', 'Zhi Hao Aziz', 'MALE', DATE '1953-11-24', DATE '2026-04-15', 'SILVER', DATE '2026-04-25')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02590', 'Jia Min Ahmad', 'FEMALE', DATE '1966-07-16', DATE '2026-03-14', 'SILVER', DATE '2026-03-21')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02591', 'Zhi Hao Aziz', 'MALE', DATE '1953-11-24', DATE '2026-04-15', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02592', 'Marcus Low', 'MALE', DATE '1964-07-29', DATE '2026-04-29', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02593', 'Hafiz Ismail', 'MALE', DATE '1990-04-03', DATE '2026-02-07', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02594', 'Nadia Ahmad', 'FEMALE', DATE '1976-08-16', DATE '2026-02-04', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02595', 'Mei Ling Aziz', 'FEMALE', DATE '2000-11-05', DATE '2026-03-05', 'SILVER', DATE '2026-05-03')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02596', 'Daniel Low', 'MALE', DATE '1996-08-25', DATE '2026-01-05', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02597', 'Daniel Koh', 'MALE', DATE '1977-05-31', DATE '2026-01-23', 'SILVER', DATE '2026-02-01')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02598', 'Amelia Kumar', 'FEMALE', DATE '1971-03-13', DATE '2026-02-23', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02593', 'Hafiz Ismail', 'MALE', DATE '1990-04-03', DATE '2026-04-25', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02594', 'Nadia Ahmad', 'FEMALE', DATE '1976-08-16', DATE '2026-02-08', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02595', 'Mei Ling Aziz', 'FEMALE', DATE '2000-11-05', DATE '2026-03-05', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02596', 'Daniel Low', 'MALE', DATE '1996-08-25', DATE '2026-02-13', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02597', 'Daniel Koh', 'MALE', DATE '1977-05-31', DATE '2026-02-24', 'SILVER', DATE '2026-02-25')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02598', 'Amelia Kumar', 'FEMALE', DATE '1971-03-13', DATE '2026-05-02', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02599', 'Alicia Wong', 'FEMALE', DATE '1992-10-16', DATE '2026-01-12', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02600', 'Priya Kumar', 'FEMALE', DATE '1984-03-13', DATE '2026-02-17', 'NON_MEMBER', NULL)
 SELECT 1 FROM DUAL;
 INSERT ALL
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02601', 'Hannah Kumar', 'FEMALE', DATE '1961-05-15', DATE '2026-02-09', 'SILVER', DATE '2026-02-09')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02602', 'Daniel Ibrahim', 'MALE', DATE '1989-01-24', DATE '2026-02-17', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02601', 'Hannah Kumar', 'FEMALE', DATE '1961-05-15', DATE '2026-03-05', 'SILVER', DATE '2026-03-06')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02602', 'Daniel Ibrahim', 'MALE', DATE '1989-01-24', DATE '2026-05-15', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02603', 'Marcus Kaur', 'MALE', DATE '1982-06-05', DATE '2026-03-19', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02604', 'Alicia Abdullah', 'FEMALE', DATE '1998-12-07', DATE '2026-01-05', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02605', 'Hafiz Wong', 'MALE', DATE '2001-03-02', DATE '2026-01-22', 'PLATINUM', DATE '2026-02-05')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02606', 'Aiman Chong', 'MALE', DATE '1985-03-24', DATE '2026-02-11', 'SILVER', DATE '2026-02-12')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02607', 'Hafiz Kaur', 'MALE', DATE '1950-08-27', DATE '2026-02-19', 'GOLD', DATE '2026-04-13')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02604', 'Alicia Abdullah', 'FEMALE', DATE '1998-12-07', DATE '2026-04-29', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02605', 'Hafiz Wong', 'MALE', DATE '2001-03-02', DATE '2026-04-26', 'PLATINUM', DATE '2026-04-27')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02606', 'Aiman Chong', 'MALE', DATE '1985-03-24', DATE '2026-02-13', 'SILVER', DATE '2026-02-14')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02607', 'Hafiz Kaur', 'MALE', DATE '1950-08-27', DATE '2026-03-09', 'GOLD', DATE '2026-04-13')
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02608', 'Yasmin Low', 'FEMALE', DATE '1988-06-19', DATE '2026-03-07', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02609', 'Amelia Ng', 'FEMALE', DATE '1982-11-20', DATE '2026-04-29', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02610', 'Yasmin Abdullah', 'FEMALE', DATE '1990-05-25', DATE '2026-03-29', 'GOLD', DATE '2026-05-18')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02611', 'Faiz Kaur', 'MALE', DATE '1955-02-08', DATE '2026-02-18', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02612', 'Hannah Wong', 'FEMALE', DATE '1963-05-03', DATE '2026-01-13', 'SILVER', DATE '2026-01-26')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02610', 'Yasmin Abdullah', 'FEMALE', DATE '1990-05-25', DATE '2026-03-29', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02611', 'Faiz Kaur', 'MALE', DATE '1955-02-08', DATE '2026-02-27', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02612', 'Hannah Wong', 'FEMALE', DATE '1963-05-03', DATE '2026-01-13', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02613', 'Aiman Kaur', 'MALE', DATE '1993-08-19', DATE '2026-03-16', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02614', 'Mei Ling Lim', 'FEMALE', DATE '1959-11-30', DATE '2026-01-27', 'SILVER', DATE '2026-03-28')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02615', 'Nazri Lee', 'MALE', DATE '1982-09-16', DATE '2026-03-08', 'SILVER', DATE '2026-04-05')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02614', 'Mei Ling Lim', 'FEMALE', DATE '1959-11-30', DATE '2026-05-21', 'SILVER', DATE '2026-05-22')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02615', 'Nazri Lee', 'MALE', DATE '1982-09-16', DATE '2026-03-08', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02616', 'Alicia Hassan', 'FEMALE', DATE '1992-08-18', DATE '2026-02-05', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02617', 'Amir Lee', 'MALE', DATE '1989-08-01', DATE '2026-02-24', 'SILVER', DATE '2026-04-04')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02617', 'Amir Lee', 'MALE', DATE '1989-08-01', DATE '2026-02-24', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02618', 'Irfan Kumar', 'MALE', DATE '1961-06-05', DATE '2026-04-20', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02619', 'Daniel Goh', 'MALE', DATE '2000-04-27', DATE '2026-02-24', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02620', 'Aiman Ng', 'MALE', DATE '1958-03-02', DATE '2026-01-17', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02620', 'Aiman Ng', 'MALE', DATE '1958-03-02', DATE '2026-01-22', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02621', 'Hannah Ahmad', 'FEMALE', DATE '1993-05-19', DATE '2026-02-05', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02622', 'Tanisha Kumar', 'FEMALE', DATE '1970-01-09', DATE '2026-03-05', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02623', 'Nazri Ng', 'MALE', DATE '1977-11-24', DATE '2026-02-06', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02624', 'Priya Ibrahim', 'FEMALE', DATE '1961-11-22', DATE '2026-03-02', 'SILVER', DATE '2026-04-18')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02625', 'Aisyah Wong', 'FEMALE', DATE '1978-02-11', DATE '2026-02-18', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02624', 'Priya Ibrahim', 'FEMALE', DATE '1961-11-22', DATE '2026-03-02', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02625', 'Aisyah Wong', 'FEMALE', DATE '1978-02-11', DATE '2026-03-02', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02626', 'Aisyah Lee', 'FEMALE', DATE '2001-06-14', DATE '2026-02-08', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02627', 'Rizal Ong', 'MALE', DATE '1994-06-10', DATE '2026-01-08', 'SILVER', DATE '2026-03-09')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02628', 'Zhi Hao Kumar', 'MALE', DATE '1977-09-09', DATE '2026-01-10', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02629', 'Irfan Rahman', 'MALE', DATE '1970-01-02', DATE '2026-01-10', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02630', 'Aiman Aziz', 'MALE', DATE '1954-07-26', DATE '2026-01-25', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02627', 'Rizal Ong', 'MALE', DATE '1994-06-10', DATE '2026-02-22', 'SILVER', DATE '2026-03-09')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02628', 'Zhi Hao Kumar', 'MALE', DATE '1977-09-09', DATE '2026-02-12', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02629', 'Irfan Rahman', 'MALE', DATE '1970-01-02', DATE '2026-03-10', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02630', 'Aiman Aziz', 'MALE', DATE '1954-07-26', DATE '2026-05-26', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02631', 'Priya Wong', 'FEMALE', DATE '1972-12-31', DATE '2026-02-17', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02632', 'Sarah Wong', 'FEMALE', DATE '1963-10-12', DATE '2026-04-14', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02633', 'Siti Wong', 'FEMALE', DATE '2005-10-23', DATE '2026-04-12', 'GOLD', DATE '2026-04-12')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02634', 'Hafiz Lee', 'MALE', DATE '1992-10-27', DATE '2026-03-02', 'GOLD', DATE '2026-04-22')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02633', 'Siti Wong', 'FEMALE', DATE '2005-10-23', DATE '2026-04-12', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02634', 'Hafiz Lee', 'MALE', DATE '1992-10-27', DATE '2026-03-02', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02635', 'Rizal Goh', 'MALE', DATE '2000-11-24', DATE '2026-04-08', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02636', 'Suresh Aziz', 'MALE', DATE '1967-08-17', DATE '2026-03-03', 'GOLD', DATE '2026-04-26')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02637', 'Irfan Ng', 'MALE', DATE '1990-08-20', DATE '2026-04-08', 'SILVER', DATE '2026-05-02')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02638', 'Sofia Hassan', 'FEMALE', DATE '1999-09-09', DATE '2026-04-01', 'SILVER', DATE '2026-05-18')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02639', 'Daniel Aziz', 'MALE', DATE '1998-01-26', DATE '2026-04-23', 'PLATINUM', DATE '2026-05-01')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02640', 'Daniel Tan', 'MALE', DATE '1998-11-05', DATE '2026-04-10', 'SILVER', DATE '2026-05-07')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02636', 'Suresh Aziz', 'MALE', DATE '1967-08-17', DATE '2026-03-03', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02637', 'Irfan Ng', 'MALE', DATE '1990-08-20', DATE '2026-04-08', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02638', 'Sofia Hassan', 'FEMALE', DATE '1999-09-09', DATE '2026-04-01', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02639', 'Daniel Aziz', 'MALE', DATE '1998-01-26', DATE '2026-04-23', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02640', 'Daniel Tan', 'MALE', DATE '1998-11-05', DATE '2026-04-10', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02641', 'Aiman Kaur', 'MALE', DATE '1973-09-15', DATE '2026-01-22', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02642', 'Daniel Rahman', 'MALE', DATE '1994-02-01', DATE '2026-01-23', 'SILVER', DATE '2026-02-19')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02643', 'Raymond Ismail', 'MALE', DATE '1978-04-18', DATE '2026-02-02', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02642', 'Daniel Rahman', 'MALE', DATE '1994-02-01', DATE '2026-04-14', 'SILVER', DATE '2026-04-15')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02643', 'Raymond Ismail', 'MALE', DATE '1978-04-18', DATE '2026-03-18', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02644', 'Aisyah Ng', 'FEMALE', DATE '2000-06-18', DATE '2026-03-31', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02645', 'Kumar Wong', 'MALE', DATE '1995-11-15', DATE '2026-01-22', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02646', 'Yasmin Aziz', 'FEMALE', DATE '1973-10-06', DATE '2026-01-08', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02647', 'Rizal Singh', 'MALE', DATE '1975-07-25', DATE '2026-04-13', 'SILVER', DATE '2026-05-27')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02645', 'Kumar Wong', 'MALE', DATE '1995-11-15', DATE '2026-03-04', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02646', 'Yasmin Aziz', 'FEMALE', DATE '1973-10-06', DATE '2026-02-26', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02647', 'Rizal Singh', 'MALE', DATE '1975-07-25', DATE '2026-04-13', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02648', 'Farah Rahman', 'FEMALE', DATE '1969-09-03', DATE '2026-02-02', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02649', 'Nadia Ibrahim', 'FEMALE', DATE '1962-08-12', DATE '2026-01-22', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02650', 'Muhammad Low', 'MALE', DATE '1971-11-08', DATE '2026-04-09', 'SILVER', DATE '2026-04-25')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02649', 'Nadia Ibrahim', 'FEMALE', DATE '1962-08-12', DATE '2026-02-20', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02650', 'Muhammad Low', 'MALE', DATE '1971-11-08', DATE '2026-04-09', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02651', 'Nadia Chong', 'FEMALE', DATE '1992-01-30', DATE '2026-02-14', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02652', 'Hannah Goh', 'FEMALE', DATE '1999-05-12', DATE '2026-02-18', 'SILVER', DATE '2026-02-23')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02653', 'Aisyah Low', 'FEMALE', DATE '1995-08-08', DATE '2026-01-12', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02654', 'Daniel Koh', 'MALE', DATE '2005-08-25', DATE '2026-04-25', 'SILVER', DATE '2026-05-12')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02655', 'Jia Min Low', 'FEMALE', DATE '1982-02-18', DATE '2026-02-26', 'SILVER', DATE '2026-03-04')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02652', 'Hannah Goh', 'FEMALE', DATE '1999-05-12', DATE '2026-02-18', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02653', 'Aisyah Low', 'FEMALE', DATE '1995-08-08', DATE '2026-03-27', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02654', 'Daniel Koh', 'MALE', DATE '2005-08-25', DATE '2026-04-25', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02655', 'Jia Min Low', 'FEMALE', DATE '1982-02-18', DATE '2026-04-17', 'SILVER', DATE '2026-04-18')
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02656', 'Jun Wei Ismail', 'MALE', DATE '1991-06-26', DATE '2026-04-14', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02657', 'Rizal Rahman', 'MALE', DATE '2003-02-11', DATE '2026-02-27', 'PLATINUM', DATE '2026-03-11')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02658', 'Raymond Goh', 'MALE', DATE '1954-06-02', DATE '2026-02-11', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02659', 'Aiman Ong', 'MALE', DATE '1965-12-24', DATE '2026-04-14', 'GOLD', DATE '2026-04-23')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02657', 'Rizal Rahman', 'MALE', DATE '2003-02-11', DATE '2026-03-21', 'PLATINUM', DATE '2026-03-22')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02658', 'Raymond Goh', 'MALE', DATE '1954-06-02', DATE '2026-02-21', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02659', 'Aiman Ong', 'MALE', DATE '1965-12-24', DATE '2026-04-14', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02660', 'Nazri Tan', 'MALE', DATE '1981-03-14', DATE '2026-03-10', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02661', 'Raymond Abdullah', 'MALE', DATE '1960-02-21', DATE '2026-01-30', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02662', 'Irfan Goh', 'MALE', DATE '2003-10-12', DATE '2026-04-27', 'PLATINUM', DATE '2026-05-20')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02663', 'Kavitha Ismail', 'FEMALE', DATE '1993-12-25', DATE '2026-02-10', 'SILVER', DATE '2026-04-02')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02661', 'Raymond Abdullah', 'MALE', DATE '1960-02-21', DATE '2026-03-01', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02662', 'Irfan Goh', 'MALE', DATE '2003-10-12', DATE '2026-04-27', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02663', 'Kavitha Ismail', 'FEMALE', DATE '1993-12-25', DATE '2026-02-10', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02664', 'Hannah Goh', 'FEMALE', DATE '1970-09-02', DATE '2026-04-22', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02665', 'Daniel Kumar', 'MALE', DATE '1988-07-25', DATE '2026-03-17', 'SILVER', DATE '2026-04-06')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02665', 'Daniel Kumar', 'MALE', DATE '1988-07-25', DATE '2026-03-17', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02666', 'Sofia Lee', 'FEMALE', DATE '2000-06-17', DATE '2026-04-14', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02667', 'Nadia Ismail', 'FEMALE', DATE '1986-01-29', DATE '2026-03-26', 'GOLD', DATE '2026-05-15')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02668', 'Sofia Low', 'FEMALE', DATE '1985-06-07', DATE '2026-02-09', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02669', 'Wei Ting Ong', 'FEMALE', DATE '1995-07-09', DATE '2026-01-01', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02670', 'Zhi Hao Rahman', 'MALE', DATE '1961-03-10', DATE '2026-04-28', 'SILVER', DATE '2026-05-03')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02671', 'Wei Ting Aziz', 'FEMALE', DATE '1953-03-31', DATE '2026-02-17', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02672', 'Marcus Lim', 'MALE', DATE '1982-04-16', DATE '2026-02-09', 'SILVER', DATE '2026-03-11')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02667', 'Nadia Ismail', 'FEMALE', DATE '1986-01-29', DATE '2026-03-26', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02668', 'Sofia Low', 'FEMALE', DATE '1985-06-07', DATE '2026-03-08', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02669', 'Wei Ting Ong', 'FEMALE', DATE '1995-07-09', DATE '2026-04-09', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02670', 'Zhi Hao Rahman', 'MALE', DATE '1961-03-10', DATE '2026-04-28', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02671', 'Wei Ting Aziz', 'FEMALE', DATE '1953-03-31', DATE '2026-05-25', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02672', 'Marcus Lim', 'MALE', DATE '1982-04-16', DATE '2026-03-07', 'SILVER', DATE '2026-03-11')
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02673', 'Nadia Ibrahim', 'FEMALE', DATE '1954-04-01', DATE '2026-04-11', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02674', 'Mei Ling Singh', 'FEMALE', DATE '1967-03-25', DATE '2026-04-11', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02675', 'Jason Lim', 'MALE', DATE '1984-02-17', DATE '2026-02-02', 'SILVER', DATE '2026-02-19')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02676', 'Kumar Ong', 'MALE', DATE '2003-07-06', DATE '2026-01-16', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02677', 'Kavitha Tan', 'FEMALE', DATE '1963-04-19', DATE '2026-04-11', 'GOLD', DATE '2026-04-24')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02678', 'Kumar Hassan', 'MALE', DATE '1976-04-01', DATE '2026-01-01', 'GOLD', DATE '2026-01-24')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02679', 'Hafiz Kumar', 'MALE', DATE '1988-09-06', DATE '2026-01-12', 'SILVER', DATE '2026-03-03')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02680', 'Suresh Koh', 'MALE', DATE '1967-04-29', DATE '2026-01-04', 'SILVER', DATE '2026-02-20')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02681', 'Priya Lee', 'FEMALE', DATE '2000-07-17', DATE '2026-01-20', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02682', 'Jason Ong', 'MALE', DATE '1950-09-10', DATE '2026-01-14', 'GOLD', DATE '2026-01-27')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02683', 'Amelia Koh', 'FEMALE', DATE '1964-06-12', DATE '2026-04-30', 'PLATINUM', DATE '2026-05-15')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02684', 'Farah Goh', 'FEMALE', DATE '1981-05-10', DATE '2026-01-22', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02685', 'Wei Jian Ong', 'MALE', DATE '1959-11-13', DATE '2026-04-13', 'SILVER', DATE '2026-05-25')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02686', 'Zhi Hao Koh', 'MALE', DATE '1959-11-28', DATE '2026-01-25', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02675', 'Jason Lim', 'MALE', DATE '1984-02-17', DATE '2026-02-02', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02676', 'Kumar Ong', 'MALE', DATE '2003-07-06', DATE '2026-04-14', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02677', 'Kavitha Tan', 'FEMALE', DATE '1963-04-19', DATE '2026-04-11', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02678', 'Kumar Hassan', 'MALE', DATE '1976-04-01', DATE '2026-02-26', 'GOLD', DATE '2026-02-27')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02679', 'Hafiz Kumar', 'MALE', DATE '1988-09-06', DATE '2026-05-15', 'SILVER', DATE '2026-05-16')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02680', 'Suresh Koh', 'MALE', DATE '1967-04-29', DATE '2026-03-15', 'SILVER', DATE '2026-03-16')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02681', 'Priya Lee', 'FEMALE', DATE '2000-07-17', DATE '2026-02-08', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02682', 'Jason Ong', 'MALE', DATE '1950-09-10', DATE '2026-01-28', 'GOLD', DATE '2026-01-29')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02683', 'Amelia Koh', 'FEMALE', DATE '1964-06-12', DATE '2026-04-30', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02684', 'Farah Goh', 'FEMALE', DATE '1981-05-10', DATE '2026-04-14', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02685', 'Wei Jian Ong', 'MALE', DATE '1959-11-13', DATE '2026-04-13', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02686', 'Zhi Hao Koh', 'MALE', DATE '1959-11-28', DATE '2026-04-19', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02687', 'Aiman Koh', 'MALE', DATE '1963-12-11', DATE '2026-04-03', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02688', 'Nurul Ng', 'FEMALE', DATE '1961-10-06', DATE '2026-04-03', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02689', 'Mei Ling Koh', 'FEMALE', DATE '1998-07-25', DATE '2026-01-12', 'SILVER', DATE '2026-02-12')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02690', 'Jason Kumar', 'MALE', DATE '1993-08-18', DATE '2026-02-28', 'SILVER', DATE '2026-03-28')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02691', 'Sofia Goh', 'FEMALE', DATE '1979-03-04', DATE '2026-03-22', 'SILVER', DATE '2026-05-06')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02692', 'Aiman Low', 'MALE', DATE '2005-02-23', DATE '2026-04-24', 'SILVER', DATE '2026-05-13')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02693', 'Wei Jian Chong', 'MALE', DATE '1988-02-21', DATE '2026-04-12', 'GOLD', DATE '2026-04-29')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02690', 'Jason Kumar', 'MALE', DATE '1993-08-18', DATE '2026-03-12', 'SILVER', DATE '2026-03-28')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02691', 'Sofia Goh', 'FEMALE', DATE '1979-03-04', DATE '2026-03-22', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02692', 'Aiman Low', 'MALE', DATE '2005-02-23', DATE '2026-04-24', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02693', 'Wei Jian Chong', 'MALE', DATE '1988-02-21', DATE '2026-04-12', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02694', 'Samantha Ahmad', 'FEMALE', DATE '1987-04-24', DATE '2026-03-08', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02695', 'Yasmin Low', 'FEMALE', DATE '1979-09-09', DATE '2026-04-25', 'SILVER', DATE '2026-05-22')
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02696', 'Priya Ahmad', 'FEMALE', DATE '2005-12-15', DATE '2026-01-01', 'SILVER', DATE '2026-01-10')
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02695', 'Yasmin Low', 'FEMALE', DATE '1979-09-09', DATE '2026-04-25', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02696', 'Priya Ahmad', 'FEMALE', DATE '2005-12-15', DATE '2026-03-10', 'SILVER', DATE '2026-03-11')
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02697', 'Amelia Hassan', 'FEMALE', DATE '2000-12-11', DATE '2026-03-25', 'NON_MEMBER', NULL)
-  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02698', 'Hakim Lee', 'MALE', DATE '1952-11-03', DATE '2026-01-19', 'NON_MEMBER', NULL)
+  INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02698', 'Hakim Lee', 'MALE', DATE '1952-11-03', DATE '2026-02-11', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02699', 'Jia Min Rahman', 'FEMALE', DATE '1976-08-08', DATE '2026-02-11', 'NON_MEMBER', NULL)
   INTO CUSTOMERS (CustomerID, CustomerName, Gender, DateOfBirth, RegisteredDate, MembershipTier, MembershipJoinDate) VALUES ('C02700', 'Wei Jian Wong', 'MALE', DATE '1982-07-13', DATE '2026-01-23', 'NON_MEMBER', NULL)
 SELECT 1 FROM DUAL;
@@ -297,76 +297,76 @@ UPDATE CUSTOMERS SET MembershipTier = 'SILVER', MembershipJoinDate = DATE '2026-
 UPDATE CUSTOMERS SET MembershipTier = 'SILVER', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00760';
 UPDATE CUSTOMERS SET MembershipTier = 'SILVER', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01727';
 UPDATE CUSTOMERS SET MembershipTier = 'SILVER', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00518';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2020-09-27' WHERE CustomerID = 'C01896';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2017-12-19' WHERE CustomerID = 'C00527';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2019-06-18' WHERE CustomerID = 'C02012';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2017-03-01' WHERE CustomerID = 'C02301';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2020-09-16' WHERE CustomerID = 'C00948';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2023-08-08' WHERE CustomerID = 'C01307';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2019-09-17' WHERE CustomerID = 'C00034';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2024-08-19' WHERE CustomerID = 'C00320';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2020-02-15' WHERE CustomerID = 'C00736';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2020-07-24' WHERE CustomerID = 'C01130';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2021-10-30' WHERE CustomerID = 'C01499';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2020-08-31' WHERE CustomerID = 'C01767';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2018-09-06' WHERE CustomerID = 'C00998';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2020-01-29' WHERE CustomerID = 'C00439';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2021-05-11' WHERE CustomerID = 'C01083';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2018-07-30' WHERE CustomerID = 'C01300';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2021-04-22' WHERE CustomerID = 'C02009';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2020-04-21' WHERE CustomerID = 'C02067';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2019-03-10' WHERE CustomerID = 'C00041';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2023-12-25' WHERE CustomerID = 'C01612';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2020-04-10' WHERE CustomerID = 'C02031';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2020-01-07' WHERE CustomerID = 'C00739';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2020-04-30' WHERE CustomerID = 'C00419';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2020-10-24' WHERE CustomerID = 'C00064';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2021-10-01' WHERE CustomerID = 'C01642';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2017-05-24' WHERE CustomerID = 'C00391';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2023-03-04' WHERE CustomerID = 'C01955';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2019-04-19' WHERE CustomerID = 'C01144';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2023-12-06' WHERE CustomerID = 'C02351';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2023-08-29' WHERE CustomerID = 'C00546';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2018-12-10' WHERE CustomerID = 'C02309';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2018-07-28' WHERE CustomerID = 'C00918';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2019-09-05' WHERE CustomerID = 'C00221';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2023-07-14' WHERE CustomerID = 'C01611';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2017-05-16' WHERE CustomerID = 'C01461';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2023-07-27' WHERE CustomerID = 'C00655';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2019-03-28' WHERE CustomerID = 'C01077';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2020-10-23' WHERE CustomerID = 'C01490';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2019-07-16' WHERE CustomerID = 'C00507';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2020-10-07' WHERE CustomerID = 'C00723';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2020-03-03' WHERE CustomerID = 'C00612';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2022-03-02' WHERE CustomerID = 'C00754';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2019-08-05' WHERE CustomerID = 'C02371';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2025-01-22' WHERE CustomerID = 'C01508';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2019-06-07' WHERE CustomerID = 'C00121';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2020-01-06' WHERE CustomerID = 'C01943';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2019-03-10' WHERE CustomerID = 'C02112';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2017-10-10' WHERE CustomerID = 'C00758';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2017-06-08' WHERE CustomerID = 'C00326';
-UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2020-04-26' WHERE CustomerID = 'C00024';
-UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2019-04-07' WHERE CustomerID = 'C00062';
-UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2019-12-11' WHERE CustomerID = 'C01996';
-UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2020-06-07' WHERE CustomerID = 'C01966';
-UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2017-12-09' WHERE CustomerID = 'C00141';
-UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2024-04-02' WHERE CustomerID = 'C01806';
-UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2020-02-23' WHERE CustomerID = 'C01522';
-UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2018-11-19' WHERE CustomerID = 'C00155';
-UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2021-01-29' WHERE CustomerID = 'C00605';
-UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2018-03-22' WHERE CustomerID = 'C00746';
-UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2019-05-25' WHERE CustomerID = 'C02054';
-UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2019-09-26' WHERE CustomerID = 'C00524';
-UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2018-01-25' WHERE CustomerID = 'C01978';
-UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2019-05-05' WHERE CustomerID = 'C02107';
-UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2025-03-05' WHERE CustomerID = 'C01464';
-UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2022-06-08' WHERE CustomerID = 'C00279';
-UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2020-12-04' WHERE CustomerID = 'C02455';
-UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2021-06-29' WHERE CustomerID = 'C00578';
-UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2020-01-26' WHERE CustomerID = 'C00921';
-UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2020-10-03' WHERE CustomerID = 'C01337';
-UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2018-09-06' WHERE CustomerID = 'C00093';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01896';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00527';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C02012';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C02301';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00948';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01307';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00034';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00320';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00736';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01130';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01499';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01767';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00998';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00439';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01083';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01300';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C02009';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C02067';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00041';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01612';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C02031';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00739';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00419';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00064';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01642';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00391';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01955';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01144';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C02351';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00546';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C02309';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00918';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00221';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01611';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01461';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00655';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01077';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01490';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00507';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00723';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00612';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00754';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C02371';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01508';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00121';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01943';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C02112';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00758';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00326';
+UPDATE CUSTOMERS SET MembershipTier = 'GOLD', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00024';
+UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00062';
+UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01996';
+UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01966';
+UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00141';
+UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01806';
+UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01522';
+UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00155';
+UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00605';
+UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00746';
+UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C02054';
+UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00524';
+UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01978';
+UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C02107';
+UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01464';
+UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00279';
+UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C02455';
+UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00578';
+UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00921';
+UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C01337';
+UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '2026-01-05' WHERE CustomerID = 'C00093';
 COMMIT;
 
 PROMPT Applying STAFF source changes for STAFF_DIM Type 2
