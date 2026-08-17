@@ -4,13 +4,14 @@ SET VERIFY OFF
 SET FEEDBACK ON
 SET ECHO OFF
 SET TAB OFF
+SET DEFINE ON
 CLEAR COLUMNS
 CLEAR BREAKS
 CLEAR COMPUTES
 TTITLE OFF
 
-ACCEPT p_start_year NUMBER PROMPT 'Enter campaign start year (e.g. 2020): '
-ACCEPT p_end_year   NUMBER PROMPT 'Enter campaign end year (e.g. 2026): '
+ACCEPT p_start_year CHAR PROMPT 'Enter campaign start year (e.g. 2020): '
+ACCEPT p_end_year   CHAR PROMPT 'Enter campaign end year (e.g. 2026): '
 
 COLUMN run_dt NOPRINT NEW_VALUE run_dt
 SELECT TO_CHAR(SYSDATE,'DD-MON-YY') AS run_dt FROM dual;
@@ -18,8 +19,8 @@ SELECT TO_CHAR(SYSDATE,'DD-MON-YY') AS run_dt FROM dual;
 -- Remove SQL*Plus numeric left-padding from the title years.
 COLUMN title_start_year NOPRINT NEW_VALUE title_start_year
 COLUMN title_end_year   NOPRINT NEW_VALUE title_end_year
-SELECT TO_CHAR(TO_NUMBER('&p_start_year'),'FM9999') AS title_start_year,
-       TO_CHAR(TO_NUMBER('&p_end_year'),'FM9999')   AS title_end_year
+SELECT TO_CHAR('&p_start_year','FM9999') AS title_start_year,
+       TO_CHAR('&p_end_year','FM9999')   AS title_end_year
 FROM dual;
 
 -- ============================================================
