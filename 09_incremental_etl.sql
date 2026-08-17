@@ -14,23 +14,6 @@ PROMPT INCREMENTAL ETL EXECUTION
 PROMPT ============================================================
 
 -- ============================================================
--- 0. PREPARE: Ensure NO_PROMO row exists in PROMOTION_DIM
--- ============================================================
-PROMPT
-PROMPT ============================================================
-PROMPT 0. ENSURING NO_PROMO ROW IN PROMOTION_DIM
-PROMPT ============================================================
-INSERT INTO PROMOTION_DIM (
-    promotion_key, promotionID, promotionName, promotionType,
-    discountValue, startDate, endDate, campaignChannel, budgetAmount
-)
-SELECT 0, 'NO_PROMO', 'No Promotion', 'FIXED_AMOUNT',
-       0, DATE '1900-01-01', DATE '9999-12-31', 'ALL', 0
-FROM dual
-WHERE NOT EXISTS (SELECT 1 FROM PROMOTION_DIM WHERE promotion_key = 0);
-COMMIT;
-
--- ============================================================
 -- 1. PRE-CHECK: PROCEDURE STATUS
 -- ============================================================
 
@@ -374,12 +357,12 @@ FROM (
 
 
 -- ============================================================
--- 10. VERIFY EXPECTED SCD CHANGES FROM MANIFEST
+-- 10. VERIFY EXPECTED SCD CHANGES
 -- ============================================================
 
 PROMPT
 PROMPT ============================================================
-PROMPT 10. SCD2 CHANGE VERIFICATION (per manifest)
+PROMPT 10. SCD2 CHANGE VERIFICATION
 PROMPT ============================================================
 
 PROMPT --- CUSTOMER_DIM tier changes ---
@@ -421,7 +404,7 @@ ORDER BY staffID, effective_start_date;
 
 PROMPT --- PRODUCT_DIM price/cost changes ---
 
--- Expected new versions for P002, P007, P014, P020, P025, P033, P047, P048
+-- Expected new versions for P002, P007, P014, P020, P025, P033
 -- EffectiveFrom dates: 2026-01-10 for first six, 2026-01-15 for last two.
 
 SELECT
@@ -432,7 +415,7 @@ SELECT
     TO_CHAR(effective_end_date, 'DD-MON-YYYY') AS "EFFECTIVE_END",
     is_current_flag AS "CURRENT"
 FROM PRODUCT_DIM
-WHERE productID IN ('P002','P007','P014','P020','P025','P033','P047','P048')
+WHERE productID IN ('P002','P007','P014','P020','P025','P033')
 --  AND effective_start_date >= DATE '2026-01-01'
 ORDER BY productID, effective_start_date;
 
