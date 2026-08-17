@@ -31,7 +31,7 @@ COLUMN nonpromo_margin_pct HEADING 'NON-PROMO|MARGIN|(%)' FORMAT 990.0 NULL '   
 COLUMN top_tier          HEADING 'TOP TIER' FORMAT A12
 COLUMN tier_share_pct    HEADING 'TIER SHARE|(%)' FORMAT 990.0 NULL '         -'
 
-BREAK ON REPORT
+BREAK ON profit_rank ON REPORT
 COMPUTE SUM LABEL 'TOTAL' OF units_sold net_revenue total_cost gross_profit ON REPORT
 
 TTITLE ON
@@ -160,7 +160,7 @@ PROMPT ============================================================
 ACCEPT p_category CHAR PROMPT 'Enter category name exactly as shown above: '
 
 CLEAR COLUMNS
-COLUMN product_rank      HEADING 'RANK' FORMAT 999
+COLUMN product_rank      HEADING 'RANK ' FORMAT 999
 COLUMN product_id        HEADING 'PRODUCT ID' FORMAT A14
 COLUMN product_name      HEADING 'PRODUCT' FORMAT A30
 COLUMN units_sold        HEADING 'UNITS' FORMAT 999,999,990
@@ -171,6 +171,7 @@ COLUMN promo_margin_pct  HEADING 'PROMO|MARGIN|(%)' FORMAT 990.0 NULL '     -'
 COLUMN top_tier          HEADING 'TOP TIER' FORMAT A12
 COLUMN top_branch        HEADING 'TOP BRANCH' FORMAT A24
 
+BREAK ON product_rank ON REPORT
 TTITLE LEFT '+----------------------------------------------------------------------------------------------------------------------------------------------------+' SKIP 1 -
        CENTER 'PRODUCT PROFITABILITY DRILL-DOWN - &p_category (Year: &title_year)' SKIP 1 -
        LEFT '+----------------------------------------------------------------------------------------------------------------------------------------------------+' SKIP 1 -
