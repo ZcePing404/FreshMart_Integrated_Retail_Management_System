@@ -172,7 +172,7 @@ BEGIN
                 IF v_current.role <> rec.Role OR v_current.branchID <> rec.BranchID THEN
                     -- Expire old version
                     UPDATE STAFF_DIM
-                    SET effective_end_date = SYSDATE - 1,
+                    SET effective_end_date = DATE '2025-12-31',
                         is_current_flag = 'N'
                     WHERE staff_key = v_current.staff_key;
 
@@ -186,7 +186,7 @@ BEGIN
                         STAFF_DIM_SEQ.NEXTVAL,
                         rec.StaffID, rec.StaffName, rec.StaffEmail, v_cleaned_phone,
                         rec.Role, rec.HireDate, rec.ResignedDate, rec.BranchID,
-                        SYSDATE, DATE '9999-12-31', 'Y'
+                        DATE '2026-01-01', DATE '9999-12-31', 'Y'
                     );
                     v_rows_update := v_rows_update + 1;
                 END IF;
