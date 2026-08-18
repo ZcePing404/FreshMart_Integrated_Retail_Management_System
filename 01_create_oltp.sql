@@ -97,6 +97,7 @@ CREATE TABLE STAFFS (
     StaffEmail              VARCHAR2(150)   NOT NULL,
     StaffPhoneNum           VARCHAR2(30)    NOT NULL,
     Role                    VARCHAR2(30)    NOT NULL,
+    MonthlySalary           NUMBER(10,2)    NOT NULL,
     HireDate                DATE            NOT NULL,
     ResignedDate            DATE,
     BranchID                VARCHAR2(20)    NOT NULL,
@@ -104,6 +105,7 @@ CREATE TABLE STAFFS (
     CONSTRAINT UQ_STAFF_EMAIL UNIQUE (StaffEmail),
     CONSTRAINT FK_STAFF_BRANCH FOREIGN KEY (BranchID) REFERENCES BRANCHES (BranchID),
     CONSTRAINT CK_STAFF_ROLE CHECK (Role IN ('MANAGER','CASHIER','STOCK_STAFF','ADMIN')),
+    CONSTRAINT CK_STAFF_SALARY CHECK ((Role = 'MANAGER' AND MonthlySalary >= 3000) OR (Role <> 'MANAGER' AND MonthlySalary >= 1700)),
     CONSTRAINT CK_STAFF_DATES CHECK (ResignedDate IS NULL OR ResignedDate >= HireDate)
 );
 

@@ -4,6 +4,15 @@ SET FEEDBACK ON
 SET PAGESIZE 100
 SET LINESIZE 220
 
+PROMPT
+PROMPT ============================================================
+PROMPT FRESHMART ETL SOURCE VIEWS
+PROMPT ============================================================
+PROMPT These views simplify the OLTP source for the OLAP ETL.
+PROMPT DATE_DIM is generated separately, so there is no VW_DATE.
+PROMPT ============================================================
+
+
 -- ============================================================
 -- 1. CUSTOMER
 -- Source: CUSTOMERS
@@ -53,6 +62,7 @@ SELECT
     StaffEmail,
     StaffPhoneNum,
     Role,
+    MonthlySalary,
     HireDate,
     ResignedDate,
     BranchID
@@ -387,5 +397,5 @@ SELECT 'VW_RETURN', COUNT(*) FROM VW_RETURN;
 
 PROMPT
 PROMPT ============================================================
-PROMPT CREATE VIEWS COMPLETE
+PROMPT FRESHMART ETL SOURCE VIEWS COMPLETE
 PROMPT ============================================================

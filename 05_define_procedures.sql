@@ -6,7 +6,11 @@ WHENEVER SQLERROR CONTINUE NONE
 
 PROMPT
 PROMPT ============================================================
-PROMPT INITIAL ETL PROCEDURE DEFINITIONS
+PROMPT FRESHMART INITIAL ETL PROCEDURE DEFINITIONS
+PROMPT ============================================================
+PROMPT This file DEFINES the procedures only.
+PROMPT It does NOT execute the initial ETL.
+PROMPT Run 06_initial_etl.sql later to execute PR_INITIAL_ETL.
 PROMPT ============================================================
 
 
@@ -236,6 +240,7 @@ BEGIN
         staffEmail,
         staffPhoneNum,
         role,
+        monthlySalary,
         hireDate,
         resignedDate,
         branchID,
@@ -250,6 +255,7 @@ BEGIN
         'unknown@freshmart.invalid',
         'N/A',
         'ADMIN',
+        0,
         DATE '1900-01-01',
         NULL,
         'UNKNOWN',
@@ -272,6 +278,7 @@ BEGIN
         staffEmail,
         staffPhoneNum,
         role,
+        monthlySalary,
         hireDate,
         resignedDate,
         branchID,
@@ -286,6 +293,7 @@ BEGIN
         s.StaffEmail,
         s.StaffPhoneNum,
         s.Role,
+        s.MonthlySalary,
         s.HireDate,
         s.ResignedDate,
         s.BranchID,
@@ -972,4 +980,6 @@ ORDER BY object_name;
 PROMPT
 PROMPT ============================================================
 PROMPT PROCEDURES DEFINED.
+PROMPT No ETL has been executed yet.
+PROMPT Next step: run 06_initial_etl.sql
 PROMPT ============================================================

@@ -2,11 +2,10 @@ SET DEFINE OFF
 SET SQLBLANKLINES ON
 SET SERVEROUTPUT ON SIZE UNLIMITED
 SET FEEDBACK ON
-WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
+WHENEVER SQLERROR CONTINUE NONE
 
-PROMPT ============================================================
-PROMPT FRESHMART OLTP SUBSEQUENT / INCREMENTAL SOURCE DATA (TASK 2B)
-PROMPT ============================================================
+
+PROMPT OLTP SUBSEQUENT SOURCE DATA
 
 -- Generated with seed 3003. Expected new ORDERS in this batch: 5450.
 -- Run only AFTER the initial source data and initial OLAP ETL have completed.
@@ -221,11 +220,11 @@ COMMIT;
 
 PROMPT Loading STAFFS: 5 row(s)
 INSERT ALL
-  INTO STAFFS (StaffID, StaffName, StaffEmail, StaffPhoneNum, Role, HireDate, ResignedDate, BranchID) VALUES ('S077', 'Nurul Ong', 'nurul.ong.s077@freshmart.example', '+6011-6101473', 'CASHIER', DATE '2026-01-17', NULL, 'B003')
-  INTO STAFFS (StaffID, StaffName, StaffEmail, StaffPhoneNum, Role, HireDate, ResignedDate, BranchID) VALUES ('S078', 'Aisyah Ibrahim', 'aisyah.ibrahim.s078@freshmart.example', '+6012-7209120', 'STOCK_STAFF', DATE '2026-02-14', NULL, 'B006')
-  INTO STAFFS (StaffID, StaffName, StaffEmail, StaffPhoneNum, Role, HireDate, ResignedDate, BranchID) VALUES ('S079', 'Hannah Kumar', 'hannah.kumar.s079@freshmart.example', '+6010-6283345', 'CASHIER', DATE '2026-02-07', NULL, 'B002')
-  INTO STAFFS (StaffID, StaffName, StaffEmail, StaffPhoneNum, Role, HireDate, ResignedDate, BranchID) VALUES ('S080', 'Samantha Chong', 'samantha.chong.s080@freshmart.example', '+6017-2248279', 'CASHIER', DATE '2026-02-01', NULL, 'B004')
-  INTO STAFFS (StaffID, StaffName, StaffEmail, StaffPhoneNum, Role, HireDate, ResignedDate, BranchID) VALUES ('S081', 'Priya Ismail', 'priya.ismail.s081@freshmart.example', '+6014-6302733', 'CASHIER', DATE '2026-02-15', NULL, 'B001')
+  INTO STAFFS (StaffID, StaffName, StaffEmail, StaffPhoneNum, Role, MonthlySalary, HireDate, ResignedDate, BranchID) VALUES ('S077', 'Nurul Ong', 'nurul.ong.s077@freshmart.example', '+6011-6101473', 'CASHIER', 1900.00, DATE '2026-01-17', NULL, 'B003')
+  INTO STAFFS (StaffID, StaffName, StaffEmail, StaffPhoneNum, Role, MonthlySalary, HireDate, ResignedDate, BranchID) VALUES ('S078', 'Aisyah Ibrahim', 'aisyah.ibrahim.s078@freshmart.example', '+6012-7209120', 'STOCK_STAFF', 2100.00, DATE '2026-02-14', NULL, 'B006')
+  INTO STAFFS (StaffID, StaffName, StaffEmail, StaffPhoneNum, Role, MonthlySalary, HireDate, ResignedDate, BranchID) VALUES ('S079', 'Hannah Kumar', 'hannah.kumar.s079@freshmart.example', '+6010-6283345', 'CASHIER', 2100.00, DATE '2026-02-07', NULL, 'B002')
+  INTO STAFFS (StaffID, StaffName, StaffEmail, StaffPhoneNum, Role, MonthlySalary, HireDate, ResignedDate, BranchID) VALUES ('S080', 'Samantha Chong', 'samantha.chong.s080@freshmart.example', '+6017-2248279', 'CASHIER', 1700.00, DATE '2026-02-01', NULL, 'B004')
+  INTO STAFFS (StaffID, StaffName, StaffEmail, StaffPhoneNum, Role, MonthlySalary, HireDate, ResignedDate, BranchID) VALUES ('S081', 'Priya Ismail', 'priya.ismail.s081@freshmart.example', '+6014-6302733', 'CASHIER', 1800.00, DATE '2026-02-15', NULL, 'B001')
 SELECT 1 FROM DUAL;
 COMMIT;
 
@@ -370,9 +369,9 @@ UPDATE CUSTOMERS SET MembershipTier = 'PLATINUM', MembershipJoinDate = DATE '202
 COMMIT;
 
 PROMPT Applying STAFF source changes for STAFF_DIM Type 2
-UPDATE STAFFS SET Role = 'MANAGER', BranchID = 'B001' WHERE StaffID = 'S003';
+UPDATE STAFFS SET Role = 'MANAGER', MonthlySalary = 3600.00, BranchID = 'B001' WHERE StaffID = 'S003';
 UPDATE STAFFS SET Role = 'CASHIER', BranchID = 'B006' WHERE StaffID = 'S025';
-UPDATE STAFFS SET Role = 'ADMIN', BranchID = 'B002' WHERE StaffID = 'S019';
+UPDATE STAFFS SET Role = 'ADMIN', MonthlySalary = 2900.00, BranchID = 'B002' WHERE StaffID = 'S019';
 UPDATE STAFFS SET ResignedDate = DATE '2026-01-31' WHERE StaffID = 'S036';
 UPDATE STAFFS SET ResignedDate = DATE '2026-01-31' WHERE StaffID = 'S064';
 COMMIT;

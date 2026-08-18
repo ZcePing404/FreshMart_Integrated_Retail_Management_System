@@ -174,6 +174,7 @@ CREATE TABLE STAFF_DIM (
     staffEmail              VARCHAR2(150)   NOT NULL,
     staffPhoneNum           VARCHAR2(30)    NOT NULL,
     role                    VARCHAR2(30)    NOT NULL,
+    monthlySalary           NUMBER(10,2)    NOT NULL,
     hireDate                DATE            NOT NULL,
     resignedDate            DATE,
     branchID                VARCHAR2(20)    NOT NULL,
@@ -183,6 +184,7 @@ CREATE TABLE STAFF_DIM (
     CONSTRAINT PK_STAFF_DIM PRIMARY KEY (staff_key),
     CONSTRAINT UQ_STAFF_DIM_VER UNIQUE (staffID, effective_start_date),
     CONSTRAINT CK_SD_ROLE CHECK (role IN ('MANAGER','CASHIER','STOCK_STAFF','ADMIN','UNKNOWN')),
+    CONSTRAINT CK_SD_SALARY CHECK ((staffID = 'UNKNOWN' AND monthlySalary = 0) OR (staffID <> 'UNKNOWN' AND ((role = 'MANAGER' AND monthlySalary >= 3000) OR (role <> 'MANAGER' AND monthlySalary >= 1700)))),
     CONSTRAINT CK_SD_DATES CHECK (resignedDate IS NULL OR resignedDate >= hireDate),
     CONSTRAINT CK_SD_CURRENT CHECK (is_current_flag IN ('Y','N')),
     CONSTRAINT CK_SD_PERIOD CHECK (effective_end_date >= effective_start_date)

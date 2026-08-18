@@ -127,7 +127,7 @@ SHOW ERRORS
 
 -- ============================================================
 -- 2. PR_INCREMENTAL_STAFF
---    Type 2 SCD for Role or BranchID changes, with cleaning.
+--    Type 2 SCD for Role, BranchID or MonthlySalary changes, with cleaning.
 -- ============================================================
 CREATE OR REPLACE PROCEDURE PR_INCREMENTAL_STAFF
 AS
@@ -157,19 +157,19 @@ BEGIN
                 -- New staff
                 INSERT INTO STAFF_DIM (
                     staff_key, staffID, staffName, staffEmail, staffPhoneNum,
-                    role, hireDate, resignedDate, branchID,
+                    role, monthlySalary, hireDate, resignedDate, branchID,
                     effective_start_date, effective_end_date, is_current_flag
                 )
                 VALUES (
                     STAFF_DIM_SEQ.NEXTVAL,
                     rec.StaffID, rec.StaffName, rec.StaffEmail, v_cleaned_phone,
-                    rec.Role, rec.HireDate, rec.ResignedDate, rec.BranchID,
+                    rec.Role, rec.MonthlySalary, rec.HireDate, rec.ResignedDate, rec.BranchID,
                     rec.HireDate, DATE '9999-12-31', 'Y'
                 );
                 v_rows_insert := v_rows_insert + 1;
             ELSE
                 -- Check for changes in Role or BranchID
-                IF v_current.role <> rec.Role OR v_current.branchID <> rec.BranchID THEN
+                IF v_current.role <> rec.Role OR v_current.branchID <> rec.BranchID OR v_current.monthlySalary <> rec.MonthlySalary THEN
                     -- Expire old version
                     UPDATE STAFF_DIM
                     SET effective_end_date = DATE '2025-12-31',
@@ -179,13 +179,13 @@ BEGIN
                     -- Insert new version
                     INSERT INTO STAFF_DIM (
                         staff_key, staffID, staffName, staffEmail, staffPhoneNum,
-                        role, hireDate, resignedDate, branchID,
+                        role, monthlySalary, hireDate, resignedDate, branchID,
                         effective_start_date, effective_end_date, is_current_flag
                     )
                     VALUES (
                         STAFF_DIM_SEQ.NEXTVAL,
                         rec.StaffID, rec.StaffName, rec.StaffEmail, v_cleaned_phone,
-                        rec.Role, rec.HireDate, rec.ResignedDate, rec.BranchID,
+                        rec.Role, rec.MonthlySalary, rec.HireDate, rec.ResignedDate, rec.BranchID,
                         DATE '2026-01-01', DATE '9999-12-31', 'Y'
                     );
                     v_rows_update := v_rows_update + 1;
