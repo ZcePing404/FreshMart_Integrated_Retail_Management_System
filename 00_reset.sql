@@ -87,6 +87,6 @@ BEGIN
         EXECUTE IMMEDIATE 'DROP SEQUENCE ' || r.sequence_name;
     END LOOP;
 
-    DBMS_OUTPUT.PUT_LINE('FreshMart reset completed.');
+    DBMS_OUTPUT.PUT_LINE('Reset completed.');
 END;
 /

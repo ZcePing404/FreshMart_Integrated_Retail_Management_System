@@ -218,6 +218,7 @@ BEGIN
             WHERE d.productID = p.ProductID
               AND d.effective_start_date = p.EffectiveFrom
         )
+        ORDER BY p.ProductID, p.EffectiveFrom
     ) LOOP
         DECLARE
             v_old_current PRODUCT_DIM%ROWTYPE;
