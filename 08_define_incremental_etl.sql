@@ -254,7 +254,7 @@ BEGIN
             VALUES (
                 PRODUCT_DIM_SEQ.NEXTVAL,
                 rec.ProductID,
-                INITCAP(TRIM(rec.ProductName)),
+                INITCAP(REGEXP_REPLACE(TRIM(rec.ProductName), '[[:space:]]+', ' ')),
                 rec.CategoryID,
                 rec.CategoryName,
                 rec.UnitMeasure,

@@ -87,6 +87,7 @@ SELECT
     effective_start_date,
     effective_end_date,
     is_current_flag,
+    ROW_NUMBER() OVER (PARTITION BY product_id ORDER BY effective_start_date) AS price_period_no,
     CASE
         WHEN is_current_flag = 'Y'
         THEN

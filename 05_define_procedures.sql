@@ -317,6 +317,7 @@ SHOW ERRORS
 -- ============================================================
 -- 5. LOAD PRODUCT_DIM
 -- One PRODUCT_PRICE_HISTORY version becomes one PRODUCT_DIM SCD2 row.
+-- ProductName is standardized consistently from the initial load onward.
 -- ============================================================
 
 CREATE OR REPLACE PROCEDURE PR_LOAD_PRODUCT
@@ -341,7 +342,7 @@ BEGIN
     SELECT
         PRODUCT_DIM_SEQ.NEXTVAL,
         p.ProductID,
-        p.ProductName,
+        INITCAP(REGEXP_REPLACE(TRIM(p.ProductName), '[[:space:]]+', ' ')),
         p.CategoryID,
         p.CategoryName,
         p.UnitMeasure,
