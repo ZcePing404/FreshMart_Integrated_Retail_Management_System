@@ -31,6 +31,7 @@ CURRENT_BRANCH AS
                 THEN 'EAST MALAYSIA'
             ELSE 'OTHER'
         END AS region,
+        BD.OpeningDate AS opening_date,
         COUNT(DISTINCT SF.orderID) AS completed_orders,
         SUM(SF.netSalesAmount) AS net_sales,
         SUM(SF.grossProfitAmount) AS gross_profit
@@ -43,6 +44,7 @@ CURRENT_BRANCH AS
         BD.branchName,
         BD.city,
         BD.state,
+        BD.OpeningDate,
         CASE
             WHEN UPPER(BD.state) IN
                  ('KUALA LUMPUR', 'SELANGOR')
@@ -89,7 +91,14 @@ SELECT
     ROUND(CB.gross_profit / NULLIF(CB.net_sales, 0) * 100, 2) AS gp_margin_pct,
     ROUND(CB.net_sales / NULLIF(CB.completed_orders, 0), 2) AS avg_order_value,
     ROUND(CB.net_sales / NULLIF(SUM(CB.net_sales) OVER (PARTITION BY CB.report_year), 0) * 100, 2) AS sales_contribution_pct,
-    ROUND((CB.net_sales - PB.previous_sales) / NULLIF(PB.previous_sales, 0) * 100, 2) AS yoy_sales_growth_pct
+    CASE
+        WHEN PB.previous_sales IS NULL
+        THEN NULL
+        WHEN CB.opening_date > ADD_MONTHS(DR.period_start, -12)
+        THEN NULL
+        ELSE ROUND((CB.net_sales - PB.previous_sales) / NULLIF(PB.previous_sales, 0) * 100, 2)
+    END AS yoy_sales_growth_pct
 FROM CURRENT_BRANCH CB
+JOIN DATA_RANGE DR ON DR.report_year = CB.report_year
 LEFT JOIN PREVIOUS_BRANCH PB ON PB.report_year = CB.report_year
    AND PB.branch_id = CB.branch_id;

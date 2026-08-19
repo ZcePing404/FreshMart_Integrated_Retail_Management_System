@@ -95,9 +95,15 @@ BRANCH_METRICS AS
         ROUND(CB.gross_profit / NULLIF(CB.net_sales,0) * 100, 2) AS margin_pct,
         ROUND(CB.net_sales / NULLIF(CB.completed_orders,0), 2) AS avg_order_value,
         ROUND(CB.net_sales / NULLIF(SUM(CB.net_sales) OVER (),0) * 100, 2) AS sales_contribution_pct,
-        ROUND((CB.net_sales - PB.previous_sales) / NULLIF(PB.previous_sales,0) * 100, 2) AS sales_growth_pct
+        CASE
+            WHEN BD.OpeningDate >
+                ADD_MONTHS(TRUNC(SR.period_start, 'YEAR'), -12)
+            THEN NULL
+            ELSE ROUND((CB.net_sales - PB.previous_sales) / NULLIF(PB.previous_sales, 0) * 100, 2)
+        END AS sales_growth_pct
     FROM CURRENT_BRANCH CB
     JOIN BRANCH_DIM BD ON CB.branch_key = BD.branch_key
+    CROSS JOIN SELECTED_RANGE SR
     LEFT JOIN PREVIOUS_BRANCH PB ON BD.branchID = PB.branchID
 )
 SELECT
