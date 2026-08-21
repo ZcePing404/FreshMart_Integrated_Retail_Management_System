@@ -4,18 +4,19 @@ SET VERIFY OFF
 SET FEEDBACK ON
 SET ECHO OFF
 SET TAB OFF
+SET DEFINE ON
 CLEAR COLUMNS
 CLEAR BREAKS
 CLEAR COMPUTES
 TTITLE OFF
 
-ACCEPT p_report_year NUMBER PROMPT 'Enter report year (e.g. 2025): '
+ACCEPT p_report_year CHAR PROMPT 'Enter report year (e.g. 2025): '
 
 COLUMN run_dt NOPRINT NEW_VALUE run_dt
 SELECT TO_CHAR(SYSDATE,'DD-MON-YY') AS run_dt FROM dual;
 
 COLUMN title_year NOPRINT NEW_VALUE title_year
-SELECT TO_CHAR(TO_NUMBER('&p_report_year'), 'FM9999') AS title_year
+SELECT TO_CHAR('&p_report_year','FM9999') AS title_year
 FROM dual;
 
 COLUMN profit_rank       HEADING 'RANK ' FORMAT 999
