@@ -207,7 +207,7 @@ COLUMN tier_share_pct HEADING 'TIER SALES SHARE (%)' FORMAT 990.0
 COLUMN top_channel HEADING 'TOP CHANNEL' FORMAT A14
 
 BREAK ON age_group SKIP 1 ON REPORT
-COMPUTE SUM LABEL 'TOTAL' OF customers net_sales ON REPORT
+COMPUTE SUM LABEL 'TOTAL' OF net_sales ON REPORT
 
 TTITLE LEFT '+----------------------------------------------------------------------------------------------------------------------+' SKIP 1 -
        CENTER 'DEMOGRAPHIC DRILL-DOWN - &p_tier TIER (&title_start_year-&title_end_year)' SKIP 1 -
@@ -216,47 +216,47 @@ TTITLE LEFT '+------------------------------------------------------------------
 
 -- ============================================================
 -- DRILL-DOWN REPORT
--- Fixed age group as of the SAME report-end date.
+-- Age group is calculated at the TRANSACTION DATE.
 --
 -- Example:
--- A customer aged 22 in 2020 and 28 in 2026 is placed only in
--- 26-35 for the whole selected 2020-2026 analysis.
--- Therefore the customer is counted in only one age band.
+-- A customer aged 17 in 2020 and 23 in 2026 contributes 2020
+-- transactions to <18 and later transactions to 18-25.
+-- This matches historical demographic/channel analysis.
+--
+-- IMPORTANT:
+-- Because one customer can cross an age-band boundary during
+-- the selected period, CUSTOMER counts across age groups must
+-- NOT be added together. Therefore only NET SALES is totalled
+-- at the bottom of this drill-down report.
 -- ============================================================
 
-WITH report_end AS (
-    SELECT MAX(dd.cal_date) AS as_of_date
-    FROM sales_fact sf
-    JOIN date_dim dd
-      ON dd.date_key = sf.date_key
-    WHERE dd.cal_year BETWEEN &p_start_year AND &p_end_year
-),
-base AS (
+WITH base AS (
     SELECT cd.customerID,
            cd.membershipTier,
            cd.gender,
+           dd.cal_date,
            sf.orderID,
            sf.salesChannel,
            sf.netSalesAmount,
            CASE
                WHEN FLOOR(
-                        MONTHS_BETWEEN(re.as_of_date, cd.dateOfBirth) / 12
+                        MONTHS_BETWEEN(dd.cal_date, cd.dateOfBirth) / 12
                     ) < 18
                THEN '<18'
                WHEN FLOOR(
-                        MONTHS_BETWEEN(re.as_of_date, cd.dateOfBirth) / 12
+                        MONTHS_BETWEEN(dd.cal_date, cd.dateOfBirth) / 12
                     ) < 26
                THEN '18-25'
                WHEN FLOOR(
-                        MONTHS_BETWEEN(re.as_of_date, cd.dateOfBirth) / 12
+                        MONTHS_BETWEEN(dd.cal_date, cd.dateOfBirth) / 12
                     ) < 36
                THEN '26-35'
                WHEN FLOOR(
-                        MONTHS_BETWEEN(re.as_of_date, cd.dateOfBirth) / 12
+                        MONTHS_BETWEEN(dd.cal_date, cd.dateOfBirth) / 12
                     ) < 46
                THEN '36-45'
                WHEN FLOOR(
-                        MONTHS_BETWEEN(re.as_of_date, cd.dateOfBirth) / 12
+                        MONTHS_BETWEEN(dd.cal_date, cd.dateOfBirth) / 12
                     ) < 56
                THEN '46-55'
                ELSE '56+'
@@ -266,7 +266,6 @@ base AS (
       ON dd.date_key = sf.date_key
     JOIN customer_dim cd
       ON cd.customer_key = sf.customer_key
-    CROSS JOIN report_end re
     WHERE dd.cal_year BETWEEN &p_start_year AND &p_end_year
       AND UPPER(cd.membershipTier) = UPPER('&p_tier')
 ),
