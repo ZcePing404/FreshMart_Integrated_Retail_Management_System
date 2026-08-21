@@ -5,20 +5,12 @@ SET FEEDBACK ON
 WHENEVER SQLERROR CONTINUE NONE
 
 PROMPT
-PROMPT ============================================================
-PROMPT FRESHMART INITIAL ETL PROCEDURE DEFINITIONS
-PROMPT ============================================================
-PROMPT This file DEFINES the procedures only.
-PROMPT It does NOT execute the initial ETL.
-PROMPT Run 06_initial_etl.sql later to execute PR_INITIAL_ETL.
+PROMPT INITIAL ETL PROCEDURE DEFINITIONS
 PROMPT ============================================================
 
 
--- ============================================================
--- 1. LOAD DATE_DIM
--- Calendar covers 2020-01-01 through 2026-12-31.
--- Festive/business periods align with the demand patterns in the source data.
--- ============================================================
+
+-- LOAD DATE_DIM
 
 CREATE OR REPLACE PROCEDURE PR_LOAD_DATE
 AS
@@ -134,11 +126,9 @@ END;
 SHOW ERRORS
 
 
--- ============================================================
--- 2. LOAD CUSTOMER_DIM
--- Initial load creates one current SCD2 version per customer.
--- Later incremental ETL will detect MembershipTier changes.
--- ============================================================
+
+-- LOAD CUSTOMER_DIM
+-- Basic cleansing: normalize customer name spacing/case and standardize coded attributes.
 
 CREATE OR REPLACE PROCEDURE PR_LOAD_CUSTOMER
 AS
@@ -160,11 +150,11 @@ BEGIN
     SELECT
         CUSTOMER_DIM_SEQ.NEXTVAL,
         c.CustomerID,
-        c.CustomerName,
-        c.Gender,
+        INITCAP(REGEXP_REPLACE(TRIM(c.CustomerName), '[[:space:]]+', ' ')),
+        UPPER(TRIM(c.Gender)),
         c.DateOfBirth,
         c.RegisteredDate,
-        c.MembershipTier,
+        UPPER(TRIM(c.MembershipTier)),
         c.MembershipJoinDate,
         c.RegisteredDate,
         DATE '9999-12-31',
@@ -183,9 +173,9 @@ END;
 SHOW ERRORS
 
 
--- ============================================================
--- 3. LOAD BRANCH_DIM
--- ============================================================
+
+-- LOAD BRANCH_DIM
+-- Basic cleansing: normalize branch name, city and state spacing/case.
 
 CREATE OR REPLACE PROCEDURE PR_LOAD_BRANCH
 AS
@@ -203,9 +193,9 @@ BEGIN
     SELECT
         BRANCH_DIM_SEQ.NEXTVAL,
         b.BranchID,
-        b.BranchName,
-        b.City,
-        b.State,
+        INITCAP(REGEXP_REPLACE(TRIM(b.BranchName), '[[:space:]]+', ' ')),
+        INITCAP(REGEXP_REPLACE(TRIM(b.City), '[[:space:]]+', ' ')),
+        INITCAP(REGEXP_REPLACE(TRIM(b.State), '[[:space:]]+', ' ')),
         b.OpeningDate,
         b.ClosingDate
     FROM VW_BRANCH b
@@ -222,12 +212,9 @@ END;
 SHOW ERRORS
 
 
--- ============================================================
--- 4. LOAD STAFF_DIM
--- staff_key = 0 is the special UNKNOWN / NOT_APPLICABLE member.
--- Initial source rows become current SCD2 versions.
--- Later incremental ETL will detect Role / BranchID changes.
--- ============================================================
+
+-- LOAD STAFF_DIM
+-- Basic cleansing: normalize staff text, lowercase email, trim phone and standardize role.
 
 CREATE OR REPLACE PROCEDURE PR_LOAD_STAFF
 AS
@@ -289,10 +276,10 @@ BEGIN
     SELECT
         STAFF_DIM_SEQ.NEXTVAL,
         s.StaffID,
-        s.StaffName,
-        s.StaffEmail,
-        s.StaffPhoneNum,
-        s.Role,
+        INITCAP(REGEXP_REPLACE(TRIM(s.StaffName), '[[:space:]]+', ' ')),
+        LOWER(TRIM(s.StaffEmail)),
+        REGEXP_REPLACE(TRIM(s.StaffPhoneNum), '[[:space:]]+', ' '),
+        UPPER(TRIM(s.Role)),
         s.MonthlySalary,
         s.HireDate,
         s.ResignedDate,
@@ -314,11 +301,9 @@ END;
 SHOW ERRORS
 
 
--- ============================================================
--- 5. LOAD PRODUCT_DIM
--- One PRODUCT_PRICE_HISTORY version becomes one PRODUCT_DIM SCD2 row.
--- ProductName is standardized consistently from the initial load onward.
--- ============================================================
+
+-- LOAD PRODUCT_DIM
+-- Basic cleansing: normalize product/category names and standardize unit measure.
 
 CREATE OR REPLACE PROCEDURE PR_LOAD_PRODUCT
 AS
@@ -344,8 +329,8 @@ BEGIN
         p.ProductID,
         INITCAP(REGEXP_REPLACE(TRIM(p.ProductName), '[[:space:]]+', ' ')),
         p.CategoryID,
-        p.CategoryName,
-        p.UnitMeasure,
+        INITCAP(REGEXP_REPLACE(TRIM(p.CategoryName), '[[:space:]]+', ' ')),
+        UPPER(TRIM(p.UnitMeasure)),
         p.LaunchDate,
         p.DiscontinuedDate,
         p.SellingPrice,
@@ -368,10 +353,9 @@ END;
 SHOW ERRORS
 
 
--- ============================================================
--- 6. LOAD PROMOTION_DIM
--- promotion_key = 0 represents orders without a promotion.
--- ============================================================
+
+-- LOAD PROMOTION_DIM
+-- Basic cleansing: trim promotion name and standardize type/channel codes.
 
 CREATE OR REPLACE PROCEDURE PR_LOAD_PROMOTION
 AS
@@ -421,12 +405,12 @@ BEGIN
     SELECT
         PROMOTION_DIM_SEQ.NEXTVAL,
         p.PromotionID,
-        p.PromotionName,
-        p.PromotionType,
+        REGEXP_REPLACE(TRIM(p.PromotionName), '[[:space:]]+', ' '),
+        UPPER(TRIM(p.PromotionType)),
         p.DiscountValue,
         p.StartDate,
         p.EndDate,
-        p.CampaignChannel,
+        UPPER(TRIM(p.CampaignChannel)),
         p.BudgetAmount
     FROM VW_PROMOTION p
     WHERE NOT EXISTS (
@@ -442,9 +426,9 @@ END;
 SHOW ERRORS
 
 
--- ============================================================
--- 7. LOAD SUPPLIER_DIM
--- ============================================================
+
+-- LOAD SUPPLIER_DIM
+-- Basic cleansing: normalize supplier text, lowercase email and trim phone.
 
 CREATE OR REPLACE PROCEDURE PR_LOAD_SUPPLIER
 AS
@@ -462,11 +446,11 @@ BEGIN
     SELECT
         SUPPLIER_DIM_SEQ.NEXTVAL,
         s.SupplierID,
-        s.SupplierName,
-        s.SupplierEmail,
-        s.SupplierPhoneNum,
-        s.City,
-        s.State
+        INITCAP(REGEXP_REPLACE(TRIM(s.SupplierName), '[[:space:]]+', ' ')),
+        LOWER(TRIM(s.SupplierEmail)),
+        REGEXP_REPLACE(TRIM(s.SupplierPhoneNum), '[[:space:]]+', ' '),
+        INITCAP(REGEXP_REPLACE(TRIM(s.City), '[[:space:]]+', ' ')),
+        INITCAP(REGEXP_REPLACE(TRIM(s.State), '[[:space:]]+', ' '))
     FROM VW_SUPPLIER s
     WHERE NOT EXISTS (
         SELECT 1
@@ -481,13 +465,8 @@ END;
 SHOW ERRORS
 
 
--- ============================================================
--- 8. LOAD SALES_FACT
--- Grain: one completed ORDER_ITEM.
--- SCD2 dimensions are looked up using the order date.
--- NULL StaffID -> staff_key 0.
--- NULL PromotionID -> promotion_key 0.
--- ============================================================
+
+-- LOAD SALES_FACT
 
 CREATE OR REPLACE PROCEDURE PR_LOAD_SALES
 AS
@@ -539,31 +518,22 @@ BEGIN
         s.CostAmount,
         s.GrossProfitAmount
     FROM VW_SALES s
-    JOIN DATE_DIM dd
-      ON dd.cal_date = s.OrderDate
-    JOIN CUSTOMER_DIM cd
-      ON cd.customerID = s.CustomerID
-     AND s.OrderDate BETWEEN cd.effective_start_date
-                         AND cd.effective_end_date
-    JOIN PRODUCT_DIM pd
-      ON pd.productID = s.ProductID
-     AND s.OrderDate BETWEEN pd.effective_start_date
-                         AND pd.effective_end_date
-    JOIN BRANCH_DIM bd
-      ON bd.branchID = s.BranchID
-    LEFT JOIN STAFF_DIM sd
-      ON sd.staffID = s.StaffID
-     AND s.OrderDate BETWEEN sd.effective_start_date
-                         AND sd.effective_end_date
-    LEFT JOIN PROMOTION_DIM pmd
-      ON pmd.promotionID = s.PromotionID
+    JOIN DATE_DIM dd ON dd.cal_date = s.OrderDate
+    JOIN CUSTOMER_DIM cd ON cd.customerID = s.CustomerID
+        AND s.OrderDate BETWEEN cd.effective_start_date AND cd.effective_end_date
+    JOIN PRODUCT_DIM pd ON pd.productID = s.ProductID
+        AND s.OrderDate BETWEEN pd.effective_start_date AND pd.effective_end_date
+    JOIN BRANCH_DIM bd ON bd.branchID = s.BranchID
+    LEFT JOIN STAFF_DIM sd ON sd.staffID = s.StaffID
+        AND s.OrderDate BETWEEN sd.effective_start_date AND sd.effective_end_date
+    LEFT JOIN PROMOTION_DIM pmd ON pmd.promotionID = s.PromotionID
     WHERE NOT EXISTS (
         SELECT 1
         FROM SALES_FACT f
         WHERE f.orderItemID = s.OrderItemID
     )
-      AND (s.StaffID IS NULL OR sd.staff_key IS NOT NULL)
-      AND (s.PromotionID IS NULL OR pmd.promotion_key IS NOT NULL);
+    AND (s.StaffID IS NULL OR sd.staff_key IS NOT NULL)
+    AND (s.PromotionID IS NULL OR pmd.promotion_key IS NOT NULL);
 
     v_rows := SQL%ROWCOUNT;
     DBMS_OUTPUT.PUT_LINE('PR_LOAD_SALES: ' || v_rows || ' row(s) inserted.');
@@ -572,11 +542,8 @@ END;
 SHOW ERRORS
 
 
--- ============================================================
--- 9. LOAD PURCHASE_FACT
--- Grain: one purchase-order product line.
--- Product / staff SCD2 versions are looked up using OrderDate.
--- ============================================================
+
+-- LOAD PURCHASE_FACT
 
 CREATE OR REPLACE PROCEDURE PR_LOAD_PURCHASE
 AS
@@ -612,27 +579,19 @@ BEGIN
         p.PurchaseLineAmount,
         p.LeadTimeDays
     FROM VW_PURCHASE p
-    JOIN DATE_DIM od
-      ON od.cal_date = p.OrderDate
-    LEFT JOIN DATE_DIM rd
-      ON rd.cal_date = p.ReceivedDate
-    JOIN SUPPLIER_DIM sp
-      ON sp.supplierID = p.SupplierID
-    JOIN PRODUCT_DIM pd
-      ON pd.productID = p.ProductID
-     AND p.OrderDate BETWEEN pd.effective_start_date
-                         AND pd.effective_end_date
-    JOIN BRANCH_DIM bd
-      ON bd.branchID = p.BranchID
-    JOIN STAFF_DIM sd
-      ON sd.staffID = p.StaffID
-     AND p.OrderDate BETWEEN sd.effective_start_date
-                         AND sd.effective_end_date
+    JOIN DATE_DIM od ON od.cal_date = p.OrderDate
+    LEFT JOIN DATE_DIM rd ON rd.cal_date = p.ReceivedDate
+    JOIN SUPPLIER_DIM sp ON sp.supplierID = p.SupplierID
+    JOIN PRODUCT_DIM pd ON pd.productID = p.ProductID
+        AND p.OrderDate BETWEEN pd.effective_start_date AND pd.effective_end_date
+    JOIN BRANCH_DIM bd ON bd.branchID = p.BranchID
+    JOIN STAFF_DIM sd ON sd.staffID = p.StaffID
+        AND p.OrderDate BETWEEN sd.effective_start_date AND sd.effective_end_date
     WHERE NOT EXISTS (
         SELECT 1
         FROM PURCHASE_FACT f
         WHERE f.purchaseOrderID = p.PurchaseOrderID
-          AND f.product_key = pd.product_key
+        AND f.product_key = pd.product_key
     );
 
     v_rows := SQL%ROWCOUNT;
@@ -642,16 +601,8 @@ END;
 SHOW ERRORS
 
 
--- ============================================================
--- 10. LOAD INVENTORY_FACT
--- Grain: one Product x Branch x Date.
---
--- VW_INVENTORY gives daily movements.
--- This procedure expands each stocked Branch/Product pair across
--- every calendar day and calculates opening / closing balances.
--- It stops at the latest inventory date currently present in OLTP,
--- preventing future 2026 snapshots from being loaded during Task 2(a).
--- ============================================================
+
+-- LOAD INVENTORY_FACT
 
 CREATE OR REPLACE PROCEDURE PR_LOAD_INVENTORY
 AS
@@ -699,14 +650,12 @@ BEGIN
               - NVL(m.SoldQuantity, 0) AS NetChange
         FROM stocked_pairs sp
         CROSS JOIN max_source_date mx
-        JOIN DATE_DIM d
-          ON d.cal_date >= sp.StockedFromDate
-         AND d.cal_date <= mx.max_date
-         AND d.cal_date <= NVL(sp.StockedUntilDate, mx.max_date)
-        LEFT JOIN VW_INVENTORY m
-          ON m.InventoryDate = d.cal_date
-         AND m.BranchID = sp.BranchID
-         AND m.ProductID = sp.ProductID
+        JOIN DATE_DIM d ON d.cal_date >= sp.StockedFromDate
+            AND d.cal_date <= mx.max_date
+            AND d.cal_date <= NVL(sp.StockedUntilDate, mx.max_date)
+        LEFT JOIN VW_INVENTORY m ON m.InventoryDate = d.cal_date
+            AND m.BranchID = sp.BranchID
+            AND m.ProductID = sp.ProductID
     ),
     balances AS (
         SELECT
@@ -738,20 +687,16 @@ BEGIN
         b.ReorderLevel,
         b.ReorderQuantity
     FROM balances b
-    JOIN DATE_DIM dd
-      ON dd.cal_date = b.cal_date
-    JOIN BRANCH_DIM bd
-      ON bd.branchID = b.BranchID
-    JOIN PRODUCT_DIM pd
-      ON pd.productID = b.ProductID
-     AND b.cal_date BETWEEN pd.effective_start_date
-                        AND pd.effective_end_date
+    JOIN DATE_DIM dd ON dd.cal_date = b.cal_date
+    JOIN BRANCH_DIM bd ON bd.branchID = b.BranchID
+    JOIN PRODUCT_DIM pd ON pd.productID = b.ProductID
+        AND b.cal_date BETWEEN pd.effective_start_date AND pd.effective_end_date
     WHERE NOT EXISTS (
         SELECT 1
         FROM INVENTORY_FACT f
         WHERE f.date_key = dd.date_key
-          AND f.branch_key = bd.branch_key
-          AND f.product_key = pd.product_key
+            AND f.branch_key = bd.branch_key
+            AND f.product_key = pd.product_key
     );
 
     v_rows := SQL%ROWCOUNT;
@@ -761,11 +706,8 @@ END;
 SHOW ERRORS
 
 
--- ============================================================
--- 11. LOAD PRODUCT_RATING_FACT
--- Grain: one ORDER_ITEM_RATINGS row.
--- Customer and Product SCD2 versions are looked up using RatingDate.
--- ============================================================
+
+-- LOAD PRODUCT_RATING_FACT
 
 CREATE OR REPLACE PROCEDURE PR_LOAD_RATING
 AS
@@ -791,18 +733,12 @@ BEGIN
         r.OrderItemID,
         r.RatingScore
     FROM VW_RATING r
-    JOIN DATE_DIM dd
-      ON dd.cal_date = r.RatingDate
-    JOIN CUSTOMER_DIM cd
-      ON cd.customerID = r.CustomerID
-     AND r.RatingDate BETWEEN cd.effective_start_date
-                          AND cd.effective_end_date
-    JOIN PRODUCT_DIM pd
-      ON pd.productID = r.ProductID
-     AND r.RatingDate BETWEEN pd.effective_start_date
-                          AND pd.effective_end_date
-    JOIN BRANCH_DIM bd
-      ON bd.branchID = r.BranchID
+    JOIN DATE_DIM dd ON dd.cal_date = r.RatingDate
+    JOIN CUSTOMER_DIM cd ON cd.customerID = r.CustomerID
+        AND r.RatingDate BETWEEN cd.effective_start_date AND cd.effective_end_date
+    JOIN PRODUCT_DIM pd ON pd.productID = r.ProductID
+        AND r.RatingDate BETWEEN pd.effective_start_date AND pd.effective_end_date
+    JOIN BRANCH_DIM bd ON bd.branchID = r.BranchID
     WHERE NOT EXISTS (
         SELECT 1
         FROM PRODUCT_RATING_FACT f
@@ -816,13 +752,8 @@ END;
 SHOW ERRORS
 
 
--- ============================================================
--- 12. LOAD RETURN_FACT
--- Grain: one RETURN_ITEMS row.
--- Customer/Product versions are tied to the original sale date.
--- Staff version is tied to the return request date.
--- NULL return StaffID -> staff_key 0.
--- ============================================================
+
+-- LOAD RETURN_FACT
 
 CREATE OR REPLACE PROCEDURE PR_LOAD_RETURN
 AS
@@ -865,30 +796,21 @@ BEGIN
         r.RefundAmount,
         r.DaysFromSaleToReturn
     FROM VW_RETURN r
-    JOIN DATE_DIM rd
-      ON rd.cal_date = r.RequestDate
-    LEFT JOIN DATE_DIM pdte
-      ON pdte.cal_date = r.ProcessedDate
-    JOIN CUSTOMER_DIM cd
-      ON cd.customerID = r.CustomerID
-     AND r.OriginalOrderDate BETWEEN cd.effective_start_date
-                                 AND cd.effective_end_date
-    JOIN PRODUCT_DIM prod
-      ON prod.productID = r.ProductID
-     AND r.OriginalOrderDate BETWEEN prod.effective_start_date
-                                 AND prod.effective_end_date
-    JOIN BRANCH_DIM bd
-      ON bd.branchID = r.BranchID
-    LEFT JOIN STAFF_DIM sd
-      ON sd.staffID = r.StaffID
-     AND r.RequestDate BETWEEN sd.effective_start_date
-                           AND sd.effective_end_date
+    JOIN DATE_DIM rd ON rd.cal_date = r.RequestDate
+    LEFT JOIN DATE_DIM pdte ON pdte.cal_date = r.ProcessedDate
+    JOIN CUSTOMER_DIM cd ON cd.customerID = r.CustomerID
+        AND r.OriginalOrderDate BETWEEN cd.effective_start_date AND cd.effective_end_date
+    JOIN PRODUCT_DIM prod ON prod.productID = r.ProductID
+        AND r.OriginalOrderDate BETWEEN prod.effective_start_date AND prod.effective_end_date
+    JOIN BRANCH_DIM bd ON bd.branchID = r.BranchID
+    LEFT JOIN STAFF_DIM sd ON sd.staffID = r.StaffID
+        AND r.RequestDate BETWEEN sd.effective_start_date AND sd.effective_end_date
     WHERE NOT EXISTS (
         SELECT 1
         FROM RETURN_FACT f
         WHERE f.returnItemID = r.ReturnItemID
     )
-      AND (r.StaffID IS NULL OR sd.staff_key IS NOT NULL);
+    AND (r.StaffID IS NULL OR sd.staff_key IS NOT NULL);
 
     v_rows := SQL%ROWCOUNT;
     DBMS_OUTPUT.PUT_LINE('PR_LOAD_RETURN: ' || v_rows || ' row(s) inserted.');
@@ -897,22 +819,13 @@ END;
 SHOW ERRORS
 
 
--- ============================================================
--- 13. MASTER INITIAL ETL PROCEDURE
---
--- Correct load order:
---   DATE -> Dimensions -> Facts
---
--- A single COMMIT is issued only after the complete initial load.
--- If any procedure fails, the complete ETL transaction is rolled back.
--- ============================================================
+
+-- MASTER INITIAL ETL PROCEDURE
 
 CREATE OR REPLACE PROCEDURE PR_INITIAL_ETL
 AS
 BEGIN
-    DBMS_OUTPUT.PUT_LINE('========================================');
-    DBMS_OUTPUT.PUT_LINE('FRESHMART INITIAL ETL STARTED');
-    DBMS_OUTPUT.PUT_LINE('========================================');
+    DBMS_OUTPUT.PUT_LINE('INITIAL ETL STARTED');
 
     -- Dimensions first
     PR_LOAD_DATE;
@@ -932,9 +845,7 @@ BEGIN
 
     COMMIT;
 
-    DBMS_OUTPUT.PUT_LINE('========================================');
-    DBMS_OUTPUT.PUT_LINE('FRESHMART INITIAL ETL COMPLETED');
-    DBMS_OUTPUT.PUT_LINE('========================================');
+    DBMS_OUTPUT.PUT_LINE('INITIAL ETL COMPLETED');
 
 EXCEPTION
     WHEN OTHERS THEN
@@ -948,7 +859,6 @@ SHOW ERRORS
 
 
 PROMPT
-PROMPT ============================================================
 PROMPT PROCEDURE CREATION STATUS
 PROMPT ============================================================
 
@@ -979,8 +889,5 @@ ORDER BY object_name;
 
 
 PROMPT
-PROMPT ============================================================
 PROMPT PROCEDURES DEFINED.
-PROMPT No ETL has been executed yet.
-PROMPT Next step: run 06_initial_etl.sql
 PROMPT ============================================================

@@ -140,7 +140,6 @@ SELECT CustomerID, CustomerName, DateOfBirth FROM CUSTOMERS WHERE DateOfBirth > 
 SELECT SupplierID, SupplierEmail, City FROM SUPPLIERS WHERE SupplierID = 'SUP03';
 SELECT ProductID, ProductName FROM PRODUCTS WHERE ProductID = 'P032';
 SELECT BranchID, City FROM BRANCHES WHERE BranchID = 'B002';
-
-PROMPT ============================================================
+    
 PROMPT END DATA VALIDATION
 PROMPT ============================================================

@@ -9,176 +9,130 @@ SET TIMING ON
 WHENEVER SQLERROR CONTINUE NONE
 
 PROMPT
-PROMPT ============================================================
 PROMPT INCREMENTAL ETL EXECUTION
 PROMPT ============================================================
 
--- ============================================================
--- 1. PRE-CHECK: PROCEDURE STATUS
--- ============================================================
+
+-- ================================================================
+-- PRE-CHECK: PROCEDURE / FUNCTION STATUS
+-- ================================================================
 
 PROMPT
-PROMPT ============================================================
-PROMPT 1. PROCEDURE STATUS BEFORE INCREMENTAL ETL
+PROMPT PROCEDURE / FUNCTION STATUS BEFORE INCREMENTAL ETL
 PROMPT ============================================================
 
 COLUMN object_name FORMAT A28
+COLUMN object_type FORMAT A12
 COLUMN status FORMAT A10
 
-SELECT
-    object_name,
-    status
+SELECT object_name, object_type, status
 FROM user_objects
-WHERE object_type = 'PROCEDURE'
-  AND object_name IN (
-        'PR_INCREMENTAL_CUSTOMER',
-        'PR_INCREMENTAL_STAFF',
-        'PR_INCREMENTAL_PRODUCT',
-        'PR_INCREMENTAL_BRANCH',
-        'PR_INCREMENTAL_SUPPLIER',
-        'PR_INCREMENTAL_ETL'
-  )
-ORDER BY object_name;
+WHERE (object_type = 'PROCEDURE' AND object_name IN (
+          'PR_INCREMENTAL_CUSTOMER',
+          'PR_INCREMENTAL_STAFF',
+          'PR_INCREMENTAL_PRODUCT',
+          'PR_INCREMENTAL_BRANCH',
+          'PR_INCREMENTAL_SUPPLIER',
+          'PR_INCREMENTAL_ETL'
+      ))
+   OR (object_type = 'FUNCTION' AND object_name = 'CLEAN_PHONE')
+ORDER BY object_type, object_name;
 
 
--- ============================================================
--- 2. PRE-CHECK: OLAP ROW COUNTS BEFORE INCREMENTAL ETL
--- ============================================================
+-- ================================================================
+-- PRE-CHECK: OLAP ROW COUNTS
+-- ================================================================
 
 PROMPT
-PROMPT ============================================================
-PROMPT 2. OLAP ROW COUNTS BEFORE INCREMENTAL ETL
+PROMPT OLAP ROW COUNTS BEFORE INCREMENTAL ETL
 PROMPT ============================================================
 
 COLUMN table_name FORMAT A28
 COLUMN row_count FORMAT 999999999
 
 SELECT 'DATE_DIM' table_name, COUNT(*) row_count FROM DATE_DIM
-UNION ALL
-SELECT 'CUSTOMER_DIM', COUNT(*) FROM CUSTOMER_DIM
-UNION ALL
-SELECT 'BRANCH_DIM', COUNT(*) FROM BRANCH_DIM
-UNION ALL
-SELECT 'STAFF_DIM', COUNT(*) FROM STAFF_DIM
-UNION ALL
-SELECT 'PRODUCT_DIM', COUNT(*) FROM PRODUCT_DIM
-UNION ALL
-SELECT 'PROMOTION_DIM', COUNT(*) FROM PROMOTION_DIM
-UNION ALL
-SELECT 'SUPPLIER_DIM', COUNT(*) FROM SUPPLIER_DIM
-UNION ALL
-SELECT 'SALES_FACT', COUNT(*) FROM SALES_FACT
-UNION ALL
-SELECT 'PURCHASE_FACT', COUNT(*) FROM PURCHASE_FACT
-UNION ALL
-SELECT 'INVENTORY_FACT', COUNT(*) FROM INVENTORY_FACT
-UNION ALL
-SELECT 'PRODUCT_RATING_FACT', COUNT(*) FROM PRODUCT_RATING_FACT
-UNION ALL
-SELECT 'RETURN_FACT', COUNT(*) FROM RETURN_FACT;
+UNION ALL SELECT 'CUSTOMER_DIM', COUNT(*) FROM CUSTOMER_DIM
+UNION ALL SELECT 'BRANCH_DIM', COUNT(*) FROM BRANCH_DIM
+UNION ALL SELECT 'STAFF_DIM', COUNT(*) FROM STAFF_DIM
+UNION ALL SELECT 'PRODUCT_DIM', COUNT(*) FROM PRODUCT_DIM
+UNION ALL SELECT 'PROMOTION_DIM', COUNT(*) FROM PROMOTION_DIM
+UNION ALL SELECT 'SUPPLIER_DIM', COUNT(*) FROM SUPPLIER_DIM
+UNION ALL SELECT 'SALES_FACT', COUNT(*) FROM SALES_FACT
+UNION ALL SELECT 'PURCHASE_FACT', COUNT(*) FROM PURCHASE_FACT
+UNION ALL SELECT 'INVENTORY_FACT', COUNT(*) FROM INVENTORY_FACT
+UNION ALL SELECT 'PRODUCT_RATING_FACT', COUNT(*) FROM PRODUCT_RATING_FACT
+UNION ALL SELECT 'RETURN_FACT', COUNT(*) FROM RETURN_FACT;
 
-
--- ============================================================
--- 3. SOURCE VIEW ROW COUNTS (Total after initial + subsequent)
--- ============================================================
 
 PROMPT
-PROMPT ============================================================
-PROMPT 3. SOURCE VIEW ROW COUNTS (TOTAL)
+PROMPT SOURCE VIEW ROW COUNTS (TOTAL AFTER INITIAL + SUBSEQUENT)
 PROMPT ============================================================
 
 COLUMN view_name FORMAT A24
 COLUMN row_count FORMAT 999999999
 
 SELECT 'VW_CUSTOMER' view_name, COUNT(*) row_count FROM VW_CUSTOMER
-UNION ALL
-SELECT 'VW_BRANCH', COUNT(*) FROM VW_BRANCH
-UNION ALL
-SELECT 'VW_STAFF', COUNT(*) FROM VW_STAFF
-UNION ALL
-SELECT 'VW_PRODUCT', COUNT(*) FROM VW_PRODUCT
-UNION ALL
-SELECT 'VW_PROMOTION', COUNT(*) FROM VW_PROMOTION
-UNION ALL
-SELECT 'VW_SUPPLIER', COUNT(*) FROM VW_SUPPLIER
-UNION ALL
-SELECT 'VW_SALES', COUNT(*) FROM VW_SALES
-UNION ALL
-SELECT 'VW_PURCHASE', COUNT(*) FROM VW_PURCHASE
-UNION ALL
-SELECT 'VW_INVENTORY', COUNT(*) FROM VW_INVENTORY
-UNION ALL
-SELECT 'VW_RATING', COUNT(*) FROM VW_RATING
-UNION ALL
-SELECT 'VW_RETURN', COUNT(*) FROM VW_RETURN;
+UNION ALL SELECT 'VW_BRANCH', COUNT(*) FROM VW_BRANCH
+UNION ALL SELECT 'VW_STAFF', COUNT(*) FROM VW_STAFF
+UNION ALL SELECT 'VW_PRODUCT', COUNT(*) FROM VW_PRODUCT
+UNION ALL SELECT 'VW_PROMOTION', COUNT(*) FROM VW_PROMOTION
+UNION ALL SELECT 'VW_SUPPLIER', COUNT(*) FROM VW_SUPPLIER
+UNION ALL SELECT 'VW_SALES', COUNT(*) FROM VW_SALES
+UNION ALL SELECT 'VW_PURCHASE', COUNT(*) FROM VW_PURCHASE
+UNION ALL SELECT 'VW_INVENTORY', COUNT(*) FROM VW_INVENTORY
+UNION ALL SELECT 'VW_RATING', COUNT(*) FROM VW_RATING
+UNION ALL SELECT 'VW_RETURN', COUNT(*) FROM VW_RETURN;
 
 
--- ============================================================
--- 4. EXECUTE THE MASTER INCREMENTAL ETL PROCEDURE
--- ============================================================
+-- ================================================================
+-- EXECUTE MASTER INCREMENTAL ETL
+-- ================================================================
 
 PROMPT
-PROMPT ============================================================
-PROMPT 4. EXECUTING PR_INCREMENTAL_ETL
+PROMPT EXECUTING PR_INCREMENTAL_ETL
 PROMPT ============================================================
 
 EXEC PR_INCREMENTAL_ETL;
 
 
--- ============================================================
--- 5. OLAP ROW COUNTS AFTER INCREMENTAL ETL
--- ============================================================
+-- ================================================================
+-- POST-LOAD ROW COUNTS
+-- ================================================================
 
 PROMPT
-PROMPT ============================================================
-PROMPT 5. OLAP ROW COUNTS AFTER INCREMENTAL ETL
+PROMPT OLAP ROW COUNTS AFTER INCREMENTAL ETL
 PROMPT ============================================================
 
 SELECT 'DATE_DIM' table_name, COUNT(*) row_count FROM DATE_DIM
-UNION ALL
-SELECT 'CUSTOMER_DIM', COUNT(*) FROM CUSTOMER_DIM
-UNION ALL
-SELECT 'BRANCH_DIM', COUNT(*) FROM BRANCH_DIM
-UNION ALL
-SELECT 'STAFF_DIM', COUNT(*) FROM STAFF_DIM
-UNION ALL
-SELECT 'PRODUCT_DIM', COUNT(*) FROM PRODUCT_DIM
-UNION ALL
-SELECT 'PROMOTION_DIM', COUNT(*) FROM PROMOTION_DIM
-UNION ALL
-SELECT 'SUPPLIER_DIM', COUNT(*) FROM SUPPLIER_DIM
-UNION ALL
-SELECT 'SALES_FACT', COUNT(*) FROM SALES_FACT
-UNION ALL
-SELECT 'PURCHASE_FACT', COUNT(*) FROM PURCHASE_FACT
-UNION ALL
-SELECT 'INVENTORY_FACT', COUNT(*) FROM INVENTORY_FACT
-UNION ALL
-SELECT 'PRODUCT_RATING_FACT', COUNT(*) FROM PRODUCT_RATING_FACT
-UNION ALL
-SELECT 'RETURN_FACT', COUNT(*) FROM RETURN_FACT;
+UNION ALL SELECT 'CUSTOMER_DIM', COUNT(*) FROM CUSTOMER_DIM
+UNION ALL SELECT 'BRANCH_DIM', COUNT(*) FROM BRANCH_DIM
+UNION ALL SELECT 'STAFF_DIM', COUNT(*) FROM STAFF_DIM
+UNION ALL SELECT 'PRODUCT_DIM', COUNT(*) FROM PRODUCT_DIM
+UNION ALL SELECT 'PROMOTION_DIM', COUNT(*) FROM PROMOTION_DIM
+UNION ALL SELECT 'SUPPLIER_DIM', COUNT(*) FROM SUPPLIER_DIM
+UNION ALL SELECT 'SALES_FACT', COUNT(*) FROM SALES_FACT
+UNION ALL SELECT 'PURCHASE_FACT', COUNT(*) FROM PURCHASE_FACT
+UNION ALL SELECT 'INVENTORY_FACT', COUNT(*) FROM INVENTORY_FACT
+UNION ALL SELECT 'PRODUCT_RATING_FACT', COUNT(*) FROM PRODUCT_RATING_FACT
+UNION ALL SELECT 'RETURN_FACT', COUNT(*) FROM RETURN_FACT;
 
 
--- ============================================================
--- 6. DIMENSION RECONCILIATION
---    After incremental, counts reflect SCD history.
---    Compare expected counts based on source views + special rows.
--- ============================================================
+-- ================================================================
+-- DIMENSION RECONCILIATION
+-- ================================================================
 
 PROMPT
-PROMPT ============================================================
-PROMPT 6. DIMENSION RECONCILIATION
+PROMPT DIMENSION RECONCILIATION
 PROMPT ============================================================
 
-COLUMN check_name FORMAT A34
+COLUMN check_name FORMAT A38
 COLUMN source_rows FORMAT 999999999
 COLUMN target_rows FORMAT 999999999
 COLUMN result FORMAT A8
 
--- For SCD2 dimensions, we compare DISTINCT business keys
 WITH src AS (
     SELECT 'CUSTOMER' dim, COUNT(DISTINCT customerID) cnt FROM VW_CUSTOMER UNION ALL
-    SELECT 'BRANCH', COUNT(*) FROM VW_BRANCH UNION ALL
+    SELECT 'BRANCH', COUNT(DISTINCT branchID) FROM VW_BRANCH UNION ALL
     SELECT 'STAFF', COUNT(DISTINCT staffID) FROM VW_STAFF UNION ALL
     SELECT 'PRODUCT', COUNT(DISTINCT productID) FROM VW_PRODUCT UNION ALL
     SELECT 'PROMOTION', COUNT(DISTINCT promotionID) FROM VW_PROMOTION UNION ALL
@@ -187,138 +141,90 @@ WITH src AS (
 tgt AS (
     SELECT 'CUSTOMER' dim, COUNT(DISTINCT customerID) cnt FROM CUSTOMER_DIM UNION ALL
     SELECT 'BRANCH', COUNT(DISTINCT branchID) FROM BRANCH_DIM UNION ALL
-    SELECT 'STAFF', COUNT(DISTINCT staffID) cnt FROM STAFF_DIM WHERE staffID != 'UNKNOWN' UNION ALL
+    SELECT 'STAFF', COUNT(DISTINCT staffID) FROM STAFF_DIM WHERE staffID <> 'UNKNOWN' UNION ALL
     SELECT 'PRODUCT', COUNT(DISTINCT productID) FROM PRODUCT_DIM UNION ALL
-    SELECT 'PROMOTION', COUNT(DISTINCT promotionID) FROM PROMOTION_DIM WHERE promotionID != 'NO_PROMO' UNION ALL
+    SELECT 'PROMOTION', COUNT(DISTINCT promotionID) FROM PROMOTION_DIM WHERE promotionID <> 'NO_PROMO' UNION ALL
     SELECT 'SUPPLIER', COUNT(DISTINCT supplierID) FROM SUPPLIER_DIM
 )
-SELECT
-    src.dim || ' (distinct keys)' check_name,
-    src.cnt source_rows,
-    tgt.cnt target_rows,
-    CASE WHEN src.cnt = tgt.cnt THEN 'PASS' ELSE 'FAIL' END result
+SELECT src.dim || ' (distinct keys)' check_name,
+       src.cnt source_rows,
+       tgt.cnt target_rows,
+       CASE WHEN src.cnt = tgt.cnt THEN 'PASS' ELSE 'FAIL' END result
 FROM src
 JOIN tgt ON src.dim = tgt.dim
 ORDER BY src.dim;
 
-SELECT
-    'STAFF (current only)' check_name,
-    (SELECT COUNT(DISTINCT staffID) FROM VW_STAFF) source_rows,
-    (SELECT COUNT(DISTINCT staffID) FROM STAFF_DIM WHERE is_current_flag = 'Y' AND staffID != 'UNKNOWN') target_rows,
-    CASE
-        WHEN (SELECT COUNT(DISTINCT staffID) FROM VW_STAFF)
-           = (SELECT COUNT(DISTINCT staffID) FROM STAFF_DIM WHERE is_current_flag = 'Y' AND staffID != 'UNKNOWN')
-        THEN 'PASS' ELSE 'FAIL'
-    END result
-FROM dual
 
-UNION ALL
-
-SELECT
-    'PROMOTION (excluding NO_PROMO)',
-    (SELECT COUNT(DISTINCT promotionID) FROM VW_PROMOTION),
-    (SELECT COUNT(DISTINCT promotionID) FROM PROMOTION_DIM WHERE promotionID != 'NO_PROMO'),
-    CASE
-        WHEN (SELECT COUNT(DISTINCT promotionID) FROM VW_PROMOTION)
-           = (SELECT COUNT(DISTINCT promotionID) FROM PROMOTION_DIM WHERE promotionID != 'NO_PROMO')
-        THEN 'PASS' ELSE 'FAIL'
-    END
-FROM dual;
--- Additionally, check that each SCD2 dimension has exactly one current row per key (already covered in Section 9)
-
--- ============================================================
--- 7. FACT RECONCILIATION
---    Source views should match fact tables (after incremental).
--- ============================================================
+-- ================================================================
+-- FACT RECONCILIATION
+-- ================================================================
 
 PROMPT
+PROMPT FACT RECONCILIATION
 PROMPT ============================================================
-PROMPT 7. FACT RECONCILIATION
-PROMPT ============================================================
 
-SELECT
-    'SALES_FACT' check_name,
-    (SELECT COUNT(*) FROM VW_SALES) source_rows,
-    (SELECT COUNT(*) FROM SALES_FACT) target_rows,
-    CASE
-        WHEN (SELECT COUNT(*) FROM VW_SALES) = (SELECT COUNT(*) FROM SALES_FACT)
-        THEN 'PASS' ELSE 'FAIL'
-    END result
+SELECT 'SALES_FACT' check_name,
+       (SELECT COUNT(*) FROM VW_SALES) source_rows,
+       (SELECT COUNT(*) FROM SALES_FACT) target_rows,
+       CASE WHEN (SELECT COUNT(*) FROM VW_SALES) = (SELECT COUNT(*) FROM SALES_FACT)
+            THEN 'PASS' ELSE 'FAIL' END result
 FROM dual
-
 UNION ALL
-
-SELECT
-    'PURCHASE_FACT',
-    (SELECT COUNT(*) FROM VW_PURCHASE),
-    (SELECT COUNT(*) FROM PURCHASE_FACT),
-    CASE
-        WHEN (SELECT COUNT(*) FROM VW_PURCHASE) = (SELECT COUNT(*) FROM PURCHASE_FACT)
-        THEN 'PASS' ELSE 'FAIL'
-    END
+SELECT 'PURCHASE_FACT',
+       (SELECT COUNT(*) FROM VW_PURCHASE),
+       (SELECT COUNT(*) FROM PURCHASE_FACT),
+       CASE WHEN (SELECT COUNT(*) FROM VW_PURCHASE) = (SELECT COUNT(*) FROM PURCHASE_FACT)
+            THEN 'PASS' ELSE 'FAIL' END
 FROM dual
-
 UNION ALL
-
-SELECT
-    'PRODUCT_RATING_FACT',
-    (SELECT COUNT(*) FROM VW_RATING),
-    (SELECT COUNT(*) FROM PRODUCT_RATING_FACT),
-    CASE
-        WHEN (SELECT COUNT(*) FROM VW_RATING) = (SELECT COUNT(*) FROM PRODUCT_RATING_FACT)
-        THEN 'PASS' ELSE 'FAIL'
-    END
+SELECT 'PRODUCT_RATING_FACT',
+       (SELECT COUNT(*) FROM VW_RATING),
+       (SELECT COUNT(*) FROM PRODUCT_RATING_FACT),
+       CASE WHEN (SELECT COUNT(*) FROM VW_RATING) = (SELECT COUNT(*) FROM PRODUCT_RATING_FACT)
+            THEN 'PASS' ELSE 'FAIL' END
 FROM dual
-
 UNION ALL
-
-SELECT
-    'RETURN_FACT',
-    (SELECT COUNT(*) FROM VW_RETURN),
-    (SELECT COUNT(*) FROM RETURN_FACT),
-    CASE
-        WHEN (SELECT COUNT(*) FROM VW_RETURN) = (SELECT COUNT(*) FROM RETURN_FACT)
-        THEN 'PASS' ELSE 'FAIL'
-    END
+SELECT 'RETURN_FACT',
+       (SELECT COUNT(*) FROM VW_RETURN),
+       (SELECT COUNT(*) FROM RETURN_FACT),
+       CASE WHEN (SELECT COUNT(*) FROM VW_RETURN) = (SELECT COUNT(*) FROM RETURN_FACT)
+            THEN 'PASS' ELSE 'FAIL' END
 FROM dual;
 
--- ============================================================
--- 8. DATE_DIM VALIDATION 
--- ============================================================
+
+-- ================================================================
+-- DATE_DIM VALIDATION
+-- ================================================================
 
 PROMPT
-PROMPT ============================================================
-PROMPT 8. DATE_DIM VALIDATION
+PROMPT DATE_DIM VALIDATION
 PROMPT ============================================================
 
-SELECT
-    MIN(cal_date) AS first_date,
-    MAX(cal_date) AS last_date,
-    COUNT(*) AS date_rows,
-    CASE
-        WHEN MIN(cal_date) = DATE '2020-01-01'
-         AND MAX(cal_date) = DATE '2026-12-31'
-         AND COUNT(*) = 2557
-        THEN 'PASS'
-        ELSE 'FAIL'
-    END AS result
+SELECT MIN(cal_date) AS first_date,
+       MAX(cal_date) AS last_date,
+       COUNT(*) AS date_rows,
+       CASE
+           WHEN MIN(cal_date) = DATE '2020-01-01'
+            AND MAX(cal_date) = DATE '2026-12-31'
+            AND COUNT(*) = 2557
+           THEN 'PASS' ELSE 'FAIL'
+       END AS result
 FROM DATE_DIM;
 
 
--- ============================================================
--- 9. TYPE 2 DIMENSION VALIDATION
---    Ensure each business key has exactly one current row.
--- ============================================================
+-- ================================================================
+-- SCD TYPE 2 VALIDATION
+-- ================================================================
 
 PROMPT
-PROMPT ============================================================
-PROMPT 9. TYPE 2 DIMENSION VALIDATION
+PROMPT TYPE 2 DIMENSION VALIDATION
 PROMPT ============================================================
 
-SELECT
-    'CUSTOMER CURRENT DUPLICATES' check_name,
-    COUNT(*) issue_count,
-    CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END result
+COLUMN issue_count FORMAT 999999999
+
+SELECT 'CUSTOMER CURRENT DUPLICATES' check_name,
+       COUNT(*) issue_count,
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END result
 FROM (
     SELECT customerID
     FROM CUSTOMER_DIM
@@ -326,13 +232,9 @@ FROM (
     GROUP BY customerID
     HAVING COUNT(*) > 1
 )
-
 UNION ALL
-
-SELECT
-    'STAFF CURRENT DUPLICATES',
-    COUNT(*),
-    CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
+SELECT 'STAFF CURRENT DUPLICATES', COUNT(*),
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
 FROM (
     SELECT staffID
     FROM STAFF_DIM
@@ -340,13 +242,9 @@ FROM (
     GROUP BY staffID
     HAVING COUNT(*) > 1
 )
-
 UNION ALL
-
-SELECT
-    'PRODUCT CURRENT DUPLICATES',
-    COUNT(*),
-    CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
+SELECT 'PRODUCT CURRENT DUPLICATES', COUNT(*),
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
 FROM (
     SELECT productID
     FROM PRODUCT_DIM
@@ -355,300 +253,382 @@ FROM (
     HAVING COUNT(*) > 1
 );
 
+PROMPT
+PROMPT SCD PERIOD OVERLAP VALIDATION - EXPECT 0 FOR ALL
+PROMPT ============================================================
 
--- ============================================================
--- 10. VERIFY EXPECTED SCD CHANGES
--- ============================================================
+SELECT 'CUSTOMER SCD OVERLAPS' check_name, COUNT(*) issue_count,
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END result
+FROM (
+    SELECT customerID, effective_start_date,
+           LAG(effective_end_date) OVER (
+               PARTITION BY customerID ORDER BY effective_start_date
+           ) prev_end
+    FROM CUSTOMER_DIM
+)
+WHERE prev_end >= effective_start_date
+UNION ALL
+SELECT 'STAFF SCD OVERLAPS', COUNT(*),
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
+FROM (
+    SELECT staffID, effective_start_date,
+           LAG(effective_end_date) OVER (
+               PARTITION BY staffID ORDER BY effective_start_date
+           ) prev_end
+    FROM STAFF_DIM
+    WHERE staffID <> 'UNKNOWN'
+)
+WHERE prev_end >= effective_start_date
+UNION ALL
+SELECT 'PRODUCT SCD OVERLAPS', COUNT(*),
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
+FROM (
+    SELECT productID, effective_start_date,
+           LAG(effective_end_date) OVER (
+               PARTITION BY productID ORDER BY effective_start_date
+           ) prev_end
+    FROM PRODUCT_DIM
+)
+WHERE prev_end >= effective_start_date;
+
+
+-- ================================================================
+-- VERIFY SCD CHANGES
+-- ================================================================
 
 PROMPT
-PROMPT ============================================================
-PROMPT 10. SCD2 CHANGE VERIFICATION
+PROMPT SCD2 CHANGE VERIFICATION
 PROMPT ============================================================
 
-PROMPT --- CUSTOMER_DIM tier changes ---
+PROMPT --- CUSTOMER_DIM: sample 2026 tier changes ---
 
--- Expected: C00715: NON_MEMBER -> SILVER (change date 2026-01-05)
--- C00221: SILVER -> GOLD (change date 2026-01-05)
--- C00524: GOLD -> PLATINUM (change date 2026-01-05)
 COLUMN "CUSTOMER_ID" FORMAT A12
 COLUMN "MEMBERSHIP_TIER" FORMAT A18
 COLUMN "EFFECTIVE_START" FORMAT A18
 COLUMN "EFFECTIVE_END" FORMAT A18
 COLUMN "CURRENT" FORMAT A7
-SELECT
-    customerID AS "CUSTOMER_ID",
-    membershipTier AS "MEMBERSHIP_TIER",
-    TO_CHAR(effective_start_date, 'DD-MON-YYYY') AS "EFFECTIVE_START",
-    TO_CHAR(effective_end_date, 'DD-MON-YYYY') AS "EFFECTIVE_END",
-    is_current_flag AS "CURRENT"
-FROM CUSTOMER_DIM
-WHERE customerID IN ('C00715','C00221','C00524')
-ORDER BY customerID, effective_start_date;
 
-PROMPT --- STAFF_DIM role/branch changes ---
+WITH sample_customer AS (
+    SELECT customerID
+    FROM (
+        SELECT DISTINCT customerID
+        FROM CUSTOMER_DIM
+        WHERE effective_start_date = DATE '2026-01-01'
+        ORDER BY customerID
+    )
+    WHERE ROWNUM <= 5
+)
+SELECT d.customerID AS "CUSTOMER_ID",
+       d.membershipTier AS "MEMBERSHIP_TIER",
+       TO_CHAR(d.effective_start_date, 'DD-MON-YYYY') AS "EFFECTIVE_START",
+       TO_CHAR(d.effective_end_date, 'DD-MON-YYYY') AS "EFFECTIVE_END",
+       d.is_current_flag AS "CURRENT"
+FROM CUSTOMER_DIM d
+JOIN sample_customer s ON s.customerID = d.customerID
+ORDER BY d.customerID, d.effective_start_date;
 
--- Expected: S003: CASHIER -> MANAGER (same branch B001) change 2026-01-01
--- S025: CASHIER (B003) -> CASHIER (B006) change 2026-01-01
--- S019: STOCK_STAFF (B002) -> ADMIN (B002) change 2026-01-01
+PROMPT --- STAFF_DIM: known 2026 SCD2 changes ---
 
-SELECT
-    staffID AS "STAFF_ID",
-    role AS "ROLE",
-    branchID AS "BRANCH_ID",
-    TO_CHAR(effective_start_date, 'DD-MON-YYYY') AS "EFFECTIVE_START",
-    TO_CHAR(effective_end_date, 'DD-MON-YYYY') AS "EFFECTIVE_END",
-    is_current_flag AS "CURRENT"
+COLUMN "STAFF_ID" FORMAT A10
+COLUMN "ROLE" FORMAT A14
+COLUMN "BRANCH_ID" FORMAT A10
+
+SELECT staffID AS "STAFF_ID",
+       role AS "ROLE",
+       branchID AS "BRANCH_ID",
+       monthlySalary AS "SALARY",
+       TO_CHAR(effective_start_date, 'DD-MON-YYYY') AS "EFFECTIVE_START",
+       TO_CHAR(effective_end_date, 'DD-MON-YYYY') AS "EFFECTIVE_END",
+       is_current_flag AS "CURRENT"
 FROM STAFF_DIM
-WHERE staffID IN ('S003','S025','S019')
+WHERE staffID IN ('S003','S025','S019','S056','S063','S065')
 ORDER BY staffID, effective_start_date;
 
-PROMPT --- PRODUCT_DIM price/cost changes ---
+PROMPT --- PRODUCT_DIM: sample 2026 price/cost versions ---
 
--- Expected new versions for P002, P007, P014, P020, P025, P033
--- EffectiveFrom dates: 2026-01-10 for first six, 2026-01-15 for last two.
+COLUMN "PRODUCT_ID" FORMAT A12
 
-SELECT
-    productID AS "PRODUCT_ID",
-    standardSellingPrice AS "SELLING_PRICE",
-    standardUnitCost AS "UNIT_COST",
-    TO_CHAR(effective_start_date, 'DD-MON-YYYY') AS "EFFECTIVE_START",
-    TO_CHAR(effective_end_date, 'DD-MON-YYYY') AS "EFFECTIVE_END",
-    is_current_flag AS "CURRENT"
+SELECT productID AS "PRODUCT_ID",
+       standardSellingPrice AS "SELLING_PRICE",
+       standardUnitCost AS "UNIT_COST",
+       TO_CHAR(effective_start_date, 'DD-MON-YYYY') AS "EFFECTIVE_START",
+       TO_CHAR(effective_end_date, 'DD-MON-YYYY') AS "EFFECTIVE_END",
+       is_current_flag AS "CURRENT"
 FROM PRODUCT_DIM
 WHERE productID IN ('P002','P007','P014','P020','P025','P033')
---  AND effective_start_date >= DATE '2026-01-01'
 ORDER BY productID, effective_start_date;
 
 
--- ============================================================
--- 11. DATA CLEANING VALIDATION
--- ============================================================
+-- ================================================================
+-- GENERAL CLEANSING / STANDARDIZATION VALIDATION
+-- ================================================================
+-- These checks mirror the standards established in the revised
+-- initial ETL and confirm that the subsequent ETL maintains them.
 
 PROMPT
-PROMPT ============================================================
-PROMPT 11. DATA CLEANING VALIDATION
+PROMPT GENERAL DATA CLEANSING VALIDATION - EXPECT 0 FOR ALL
 PROMPT ============================================================
 
+SELECT 'CUSTOMER CLEANING ISSUES' check_name, COUNT(*) issue_count,
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END result
+FROM CUSTOMER_DIM
+WHERE customerName <> INITCAP(REGEXP_REPLACE(TRIM(customerName), '[[:space:]]+', ' '))
+   OR gender <> UPPER(TRIM(gender))
+   OR membershipTier <> UPPER(TRIM(membershipTier))
+UNION ALL
+SELECT 'BRANCH CLEANING ISSUES', COUNT(*),
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
+FROM BRANCH_DIM
+WHERE branchName <> INITCAP(REGEXP_REPLACE(TRIM(branchName), '[[:space:]]+', ' '))
+   OR city <> INITCAP(REGEXP_REPLACE(TRIM(city), '[[:space:]]+', ' '))
+   OR state <> INITCAP(REGEXP_REPLACE(TRIM(state), '[[:space:]]+', ' '))
+UNION ALL
+SELECT 'STAFF CLEANING ISSUES', COUNT(*),
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
+FROM STAFF_DIM
+WHERE staffID <> 'UNKNOWN'
+  AND (staffName <> INITCAP(REGEXP_REPLACE(TRIM(staffName), '[[:space:]]+', ' '))
+    OR staffEmail <> LOWER(TRIM(staffEmail))
+    OR role <> UPPER(TRIM(role))
+    OR staffPhoneNum <> clean_phone(staffPhoneNum))
+UNION ALL
+SELECT 'PRODUCT CLEANING ISSUES', COUNT(*),
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
+FROM PRODUCT_DIM
+WHERE productName <> INITCAP(REGEXP_REPLACE(TRIM(productName), '[[:space:]]+', ' '))
+   OR categoryName <> INITCAP(REGEXP_REPLACE(TRIM(categoryName), '[[:space:]]+', ' '))
+   OR unitMeasure <> UPPER(TRIM(unitMeasure))
+UNION ALL
+SELECT 'PROMOTION CLEANING ISSUES', COUNT(*),
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
+FROM PROMOTION_DIM
+WHERE promotionID <> 'NO_PROMO'
+  AND (promotionName <> REGEXP_REPLACE(TRIM(promotionName), '[[:space:]]+', ' ')
+    OR promotionType <> UPPER(TRIM(promotionType))
+    OR campaignChannel <> UPPER(TRIM(campaignChannel)))
+UNION ALL
+SELECT 'SUPPLIER CLEANING ISSUES', COUNT(*),
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
+FROM SUPPLIER_DIM
+WHERE supplierName <> INITCAP(REGEXP_REPLACE(TRIM(supplierName), '[[:space:]]+', ' '))
+   OR supplierEmail <> LOWER(TRIM(supplierEmail))
+   OR supplierPhoneNum <> clean_phone(supplierPhoneNum)
+   OR city <> INITCAP(REGEXP_REPLACE(TRIM(city), '[[:space:]]+', ' '))
+   OR state <> INITCAP(REGEXP_REPLACE(TRIM(state), '[[:space:]]+', ' '));
 
--- ------------------------------------------------------------
--- CUSTOMER cleaning (C02502)
--- Name: TRIM + INITCAP
--- DOB: NULL if future date
--- ------------------------------------------------------------
+
+-- ================================================================
+-- SHOW THE DELIBERATELY DIRTY SUBSEQUENT-DATA EXAMPLES AFTER CLEANING
+-- ================================================================
 
 PROMPT
-PROMPT === CUSTOMER cleaning (C02502) ===
+PROMPT DIRTY-DATA EXAMPLES AFTER TRANSFORMATION
+PROMPT ============================================================
 
-COLUMN "CUSTOMER_ID"      FORMAT A12
-COLUMN "CUSTOMER_NAME"    FORMAT A25
-COLUMN "DATE_OF_BIRTH"    FORMAT A15
-COLUMN "REGISTERED_DATE"  FORMAT A15
-COLUMN "MEMBERSHIP_TIER"  FORMAT A18
-
-SELECT
-    customerID AS "CUSTOMER_ID",
-    customerName AS "CUSTOMER_NAME",
-    TO_CHAR(dateOfBirth, 'DD-MON-YYYY') AS "DATE_OF_BIRTH",
-    TO_CHAR(registeredDate, 'DD-MON-YYYY') AS "REGISTERED_DATE",
-    membershipTier AS "MEMBERSHIP_TIER"
+PROMPT --- Customer C02502: name cleaned, future DOB replaced ---
+SELECT customerID, customerName,
+       TO_CHAR(dateOfBirth, 'DD-MON-YYYY') AS date_of_birth,
+       membershipTier
 FROM CUSTOMER_DIM
 WHERE customerID = 'C02502'
   AND is_current_flag = 'Y';
 
-
--- ------------------------------------------------------------
--- BRANCH cleaning (B002)
--- City/State: TRIM + normalize internal whitespace + INITCAP
--- ------------------------------------------------------------
-
-PROMPT
-PROMPT === BRANCH cleaning (B002) ===
-
-COLUMN "BRANCH_ID"    FORMAT A12
-COLUMN "BRANCH_NAME"  FORMAT A25
-COLUMN "CITY"         FORMAT A20
-COLUMN "STATE"        FORMAT A15
-
-SELECT
-    branchID AS "BRANCH_ID",
-    branchName AS "BRANCH_NAME",
-    city AS "CITY",
-    state AS "STATE"
+PROMPT --- Branch B002: city spacing/case cleaned ---
+SELECT branchID, branchName, city, state
 FROM BRANCH_DIM
 WHERE branchID = 'B002';
 
-
--- ------------------------------------------------------------
--- SUPPLIER cleaning (SUP03)
--- Email: NULL if invalid
--- City/State: TRIM + normalize internal whitespace + INITCAP
--- ------------------------------------------------------------
-
-PROMPT
-PROMPT === SUPPLIER cleaning (SUP03) ===
-
-COLUMN "SUPPLIER_ID"     FORMAT A15
-COLUMN "SUPPLIER_NAME"   FORMAT A30
-COLUMN "SUPPLIER_EMAIL"  FORMAT A25
-COLUMN "CITY"            FORMAT A20
-COLUMN "STATE"           FORMAT A15
-
-SELECT
-    supplierID AS "SUPPLIER_ID",
-    supplierName AS "SUPPLIER_NAME",
-    supplierEmail AS "SUPPLIER_EMAIL",
-    city AS "CITY",
-    state AS "STATE"
+PROMPT --- Supplier SUP03: malformed email handled, city cleaned ---
+SELECT supplierID, supplierName, supplierEmail, city, state
 FROM SUPPLIER_DIM
 WHERE supplierID = 'SUP03';
 
-
--- ------------------------------------------------------------
--- STAFF phone cleaning (S025)
--- Phone: formatted as +601X-XXXXXXX
--- ------------------------------------------------------------
-
-PROMPT
-PROMPT === STAFF phone cleaning (S025) ===
-
-COLUMN "STAFF_ID"        FORMAT A12
-COLUMN "STAFF_NAME"      FORMAT A25
-COLUMN "STAFF_PHONE"     FORMAT A18
-
-SELECT
-    staffID AS "STAFF_ID",
-    staffName AS "STAFF_NAME",
-    staffPhoneNum AS "STAFF_PHONE"
+PROMPT --- Staff S025: phone normalized ---
+SELECT staffID, staffName, staffPhoneNum, role, branchID
 FROM STAFF_DIM
 WHERE staffID = 'S025'
   AND is_current_flag = 'Y';
 
-
--- ------------------------------------------------------------
--- PRODUCT name cleaning (P032)
--- Name: TRIM + INITCAP
--- ------------------------------------------------------------
-
-PROMPT
-PROMPT === PRODUCT name cleaning (P032) ===
-
-COLUMN "PRODUCT_ID"    FORMAT A12
-COLUMN "PRODUCT_NAME"  FORMAT A30
-
-SELECT
-    productID AS "PRODUCT_ID",
-    productName AS "PRODUCT_NAME"
+PROMPT --- Product P032: name cleaned ---
+SELECT productID, productName, categoryName, unitMeasure
 FROM PRODUCT_DIM
 WHERE productID = 'P032'
   AND is_current_flag = 'Y';
 
 
-
--- ============================================================
--- 12. BASIC FACT QUALITY CHECKS
--- (same as in initial validation)
--- ============================================================
+-- ================================================================
+-- STAFF BUSINESS-RULE VALIDATION
+-- ================================================================
 
 PROMPT
-PROMPT ============================================================
-PROMPT 12. BASIC FACT QUALITY CHECKS
+PROMPT STAFF BUSINESS-RULE VALIDATION
 PROMPT ============================================================
 
-SELECT
-    'SALES NEGATIVE NET AMOUNT' check_name,
-    COUNT(*) issue_count,
-    CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END result
+PROMPT --- Active manager/admin count at latest sales date: EXPECT 0 ROWS ---
+
+WITH cutoff AS (
+    SELECT MAX(dd.cal_date) cutoff_date
+    FROM SALES_FACT sf
+    JOIN DATE_DIM dd ON sf.date_key = dd.date_key
+), active_staff AS (
+    SELECT sd.*
+    FROM STAFF_DIM sd
+    CROSS JOIN cutoff c
+    WHERE sd.is_current_flag = 'Y'
+      AND sd.staffID <> 'UNKNOWN'
+      AND sd.hireDate <= c.cutoff_date
+      AND (sd.resignedDate IS NULL OR sd.resignedDate >= c.cutoff_date)
+)
+SELECT branchID,
+       SUM(CASE WHEN role = 'MANAGER' THEN 1 ELSE 0 END) manager_count,
+       SUM(CASE WHEN role = 'ADMIN' THEN 1 ELSE 0 END) admin_count
+FROM active_staff
+GROUP BY branchID
+HAVING SUM(CASE WHEN role = 'MANAGER' THEN 1 ELSE 0 END) <> 1
+    OR SUM(CASE WHEN role = 'ADMIN' THEN 1 ELSE 0 END) <> 1;
+
+PROMPT --- 2026 downsized branch headcount targets ---
+
+WITH cutoff AS (
+    SELECT MAX(dd.cal_date) cutoff_date
+    FROM SALES_FACT sf
+    JOIN DATE_DIM dd ON sf.date_key = dd.date_key
+), counts AS (
+    SELECT sd.branchID,
+           SUM(CASE WHEN sd.role = 'CASHIER' THEN 1 ELSE 0 END) cashier_count,
+           SUM(CASE WHEN sd.role = 'STOCK_STAFF' THEN 1 ELSE 0 END) stock_count
+    FROM STAFF_DIM sd
+    CROSS JOIN cutoff c
+    WHERE sd.is_current_flag = 'Y'
+      AND sd.staffID <> 'UNKNOWN'
+      AND sd.hireDate <= c.cutoff_date
+      AND (sd.resignedDate IS NULL OR sd.resignedDate >= c.cutoff_date)
+      AND sd.branchID IN ('B003','B006','B007')
+    GROUP BY sd.branchID
+)
+SELECT branchID, cashier_count, stock_count,
+       CASE
+           WHEN branchID IN ('B003','B006') AND cashier_count = 1 AND stock_count = 1 THEN 'PASS'
+           WHEN branchID = 'B007' AND cashier_count = 1 AND stock_count = 2 THEN 'PASS'
+           ELSE 'FAIL'
+       END result
+FROM counts
+ORDER BY branchID;
+
+PROMPT --- Invalid staff dates: EXPECT 0 ---
+SELECT COUNT(*) invalid_staff_dates,
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END result
+FROM STAFF_DIM
+WHERE staffID <> 'UNKNOWN'
+  AND resignedDate IS NOT NULL
+  AND resignedDate < hireDate;
+
+PROMPT --- Sales outside staff employment / branch: EXPECT 0 FOR BOTH ---
+
+SELECT 'SALES OUTSIDE EMPLOYMENT' check_name, COUNT(*) issue_count,
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END result
+FROM SALES_FACT sf
+JOIN DATE_DIM dd ON sf.date_key = dd.date_key
+JOIN STAFF_DIM sd ON sf.staff_key = sd.staff_key
+WHERE sd.staffID <> 'UNKNOWN'
+  AND (dd.cal_date < sd.hireDate
+       OR (sd.resignedDate IS NOT NULL AND dd.cal_date > sd.resignedDate))
+UNION ALL
+SELECT 'SALES STAFF WRONG BRANCH', COUNT(*),
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
+FROM SALES_FACT sf
+JOIN STAFF_DIM sd ON sf.staff_key = sd.staff_key
+JOIN BRANCH_DIM bd ON sf.branch_key = bd.branch_key
+WHERE sd.staffID <> 'UNKNOWN'
+  AND sd.branchID <> bd.branchID;
+
+PROMPT --- Purchases outside staff employment / branch: EXPECT 0 FOR BOTH ---
+
+SELECT 'PURCHASE OUTSIDE EMPLOYMENT' check_name, COUNT(*) issue_count,
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END result
+FROM PURCHASE_FACT pf
+JOIN DATE_DIM dd ON pf.order_date_key = dd.date_key
+JOIN STAFF_DIM sd ON pf.staff_key = sd.staff_key
+WHERE sd.staffID <> 'UNKNOWN'
+  AND (dd.cal_date < sd.hireDate
+       OR (sd.resignedDate IS NOT NULL AND dd.cal_date > sd.resignedDate))
+UNION ALL
+SELECT 'PURCHASE STAFF WRONG BRANCH', COUNT(*),
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
+FROM PURCHASE_FACT pf
+JOIN STAFF_DIM sd ON pf.staff_key = sd.staff_key
+JOIN BRANCH_DIM bd ON pf.branch_key = bd.branch_key
+WHERE sd.staffID <> 'UNKNOWN'
+  AND sd.branchID <> bd.branchID;
+
+
+-- ================================================================
+-- BASIC FACT QUALITY CHECKS
+-- ================================================================
+
+PROMPT
+PROMPT BASIC FACT QUALITY CHECKS
+PROMPT ============================================================
+
+SELECT 'SALES NEGATIVE NET AMOUNT' check_name, COUNT(*) issue_count,
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END result
 FROM SALES_FACT
 WHERE netSalesAmount < 0
-
 UNION ALL
-
-SELECT
-    'SALES NONPOSITIVE QUANTITY',
-    COUNT(*),
-    CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
+SELECT 'SALES NONPOSITIVE QUANTITY', COUNT(*),
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
 FROM SALES_FACT
 WHERE quantitySold <= 0
-
 UNION ALL
-
-SELECT
-    'PURCHASE RECEIVED > ORDERED',
-    COUNT(*),
-    CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
+SELECT 'PURCHASE RECEIVED > ORDERED', COUNT(*),
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
 FROM PURCHASE_FACT
 WHERE quantityReceived > quantityOrdered
-
 UNION ALL
-
-SELECT
-    'RATING OUTSIDE 1-5',
-    COUNT(*),
-    CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
+SELECT 'RATING OUTSIDE 1-5', COUNT(*),
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
 FROM PRODUCT_RATING_FACT
 WHERE ratingScore NOT BETWEEN 1 AND 5
-
 UNION ALL
-
-SELECT
-    'RETURN NONPOSITIVE QUANTITY',
-    COUNT(*),
-    CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
+SELECT 'RETURN NONPOSITIVE QUANTITY', COUNT(*),
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
 FROM RETURN_FACT
 WHERE quantityReturned <= 0
-
 UNION ALL
-
-SELECT
-    'RETURN NEGATIVE REFUND',
-    COUNT(*),
-    CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
+SELECT 'RETURN NEGATIVE REFUND', COUNT(*),
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
 FROM RETURN_FACT
 WHERE refundAmount < 0;
 
 
--- ============================================================
--- 13. INVENTORY FACT VALIDATION
--- ============================================================
+-- ================================================================
+-- INVENTORY FACT VALIDATION
+-- ================================================================
 
 PROMPT
-PROMPT ============================================================
-PROMPT 13. INVENTORY FACT VALIDATION
+PROMPT INVENTORY FACT VALIDATION
 PROMPT ============================================================
 
-SELECT
-    COUNT(*) AS invalid_balance_rows,
-    CASE
-        WHEN COUNT(*) = 0 THEN 'PASS'
-        ELSE 'FAIL'
-    END AS result
+SELECT COUNT(*) AS invalid_balance_rows,
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS result
 FROM INVENTORY_FACT
 WHERE closingQuantity <>
-      openingQuantity
-      + receivedQuantity
-      + returnInQuantity
-      - soldQuantity;
+      openingQuantity + receivedQuantity + returnInQuantity - soldQuantity;
 
-SELECT
-    COUNT(*) AS negative_closing_rows,
-    CASE
-        WHEN COUNT(*) = 0 THEN 'PASS'
-        ELSE 'FAIL'
-    END AS result
+SELECT COUNT(*) AS negative_closing_rows,
+       CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS result
 FROM INVENTORY_FACT
 WHERE closingQuantity < 0;
 
 
--- ============================================================
--- 14. SAMPLE OLAP OUTPUT (recently added data)
--- ============================================================
+-- ================================================================
+-- SAMPLE RECENT OLAP OUTPUT
+-- ================================================================
 
 PROMPT
-PROMPT ============================================================
-PROMPT 14. SAMPLE OLAP OUTPUT (latest records)
+PROMPT SAMPLE OLAP OUTPUT (LATEST RECORDS)
 PROMPT ============================================================
 
--- Set formatting for SALES_FACT sample
 CLEAR COLUMNS
 COLUMN orderID FORMAT A12 HEADING 'Order ID'
 COLUMN orderItemID FORMAT A16 HEADING 'Order Item'
@@ -660,58 +640,15 @@ COLUMN quantitySold FORMAT 9,990 HEADING 'Qty'
 COLUMN netSalesAmount FORMAT 9,990.99 HEADING 'Net Sales'
 COLUMN grossProfitAmount FORMAT 9,990.99 HEADING 'Profit'
 
-PROMPT
-PROMPT SAMPLE SALES_FACT (new orders from subsequent batch)
-PROMPT
-
 SELECT *
 FROM (
-SELECT
-    orderID,
-    orderItemID,
-    date_key,
-    customer_key,
-    product_key,
-    branch_key,
-    quantitySold,
-    netSalesAmount,
-    grossProfitAmount
-FROM SALES_FACT
+    SELECT orderID, orderItemID, date_key, customer_key, product_key,
+           branch_key, quantitySold, netSalesAmount, grossProfitAmount
+    FROM SALES_FACT
     ORDER BY date_key DESC, orderID
 )
 WHERE ROWNUM <= 10;
 
 PROMPT
-PROMPT ============================================================
-PROMPT SAMPLE CUSTOMER_DIM (showing current rows only)
-PROMPT ============================================================
-
-COLUMN "CUSTOMER_KEY"       FORMAT 999999
-COLUMN "CUSTOMER_ID"        FORMAT A12
-COLUMN "CUSTOMER_NAME"      FORMAT A25
-COLUMN "MEMBERSHIP_TIER"    FORMAT A18
-COLUMN "EFFECTIVE_START"    FORMAT A18
-COLUMN "EFFECTIVE_END"      FORMAT A18
-COLUMN "IS_CURRENT"         FORMAT A10
-
-SELECT *
-FROM (
-    SELECT
-        customer_key AS "CUSTOMER_KEY",
-        customerID AS "CUSTOMER_ID",
-        customerName AS "CUSTOMER_NAME",
-        membershipTier AS "MEMBERSHIP_TIER",
-        TO_CHAR(effective_start_date, 'DD-MON-YYYY') AS "EFFECTIVE_START",
-        TO_CHAR(effective_end_date, 'DD-MON-YYYY') AS "EFFECTIVE_END",
-        is_current_flag AS "IS_CURRENT"
-    FROM CUSTOMER_DIM
-    WHERE is_current_flag = 'Y'
-    ORDER BY customer_key DESC
-)
-WHERE ROWNUM <= 5;
-
-
-PROMPT
-PROMPT ============================================================
 PROMPT INCREMENTAL ETL SCRIPT FINISHED
 PROMPT ============================================================

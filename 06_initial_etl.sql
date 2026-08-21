@@ -9,18 +9,16 @@ SET TIMING ON
 WHENEVER SQLERROR CONTINUE NONE
 
 PROMPT
-PROMPT ============================================================
 PROMPT INITIAL ETL EXECUTION
 PROMPT ============================================================
 
 
--- ============================================================
--- 1. PRE-CHECK: PROCEDURE STATUS
--- ============================================================
+
+-- PRE-CHECK: PROCEDURE STATUS
+
 
 PROMPT
-PROMPT ============================================================
-PROMPT 1. PROCEDURE STATUS BEFORE INITIAL ETL
+PROMPT PROCEDURE STATUS BEFORE INITIAL ETL
 PROMPT ============================================================
 
 COLUMN object_name FORMAT A28
@@ -31,7 +29,7 @@ SELECT
     status
 FROM user_objects
 WHERE object_type = 'PROCEDURE'
-  AND object_name IN (
+    AND object_name IN (
         'PR_LOAD_DATE',
         'PR_LOAD_CUSTOMER',
         'PR_LOAD_BRANCH',
@@ -45,18 +43,16 @@ WHERE object_type = 'PROCEDURE'
         'PR_LOAD_RATING',
         'PR_LOAD_RETURN',
         'PR_INITIAL_ETL'
-  )
+    )
 ORDER BY object_name;
 
 
--- ============================================================
--- 2. PRE-CHECK: OLAP ROW COUNTS
--- Expected to be zero on a clean first run.
--- ============================================================
+
+-- PRE-CHECK: OLAP ROW COUNTS
+
 
 PROMPT
-PROMPT ============================================================
-PROMPT 2. OLAP ROW COUNTS BEFORE INITIAL ETL
+PROMPT OLAP ROW COUNTS BEFORE INITIAL ETL
 PROMPT ============================================================
 
 COLUMN table_name FORMAT A28
@@ -87,14 +83,11 @@ UNION ALL
 SELECT 'RETURN_FACT', COUNT(*) FROM RETURN_FACT;
 
 
--- ============================================================
--- 3. SOURCE VIEW ROW COUNTS
--- These are the rows available for the initial ETL.
--- ============================================================
+
+-- SOURCE VIEW ROW COUNTS
 
 PROMPT
-PROMPT ============================================================
-PROMPT 3. SOURCE VIEW ROW COUNTS
+PROMPT SOURCE VIEW ROW COUNTS
 PROMPT ============================================================
 
 COLUMN view_name FORMAT A24
@@ -122,25 +115,23 @@ UNION ALL
 SELECT 'VW_RETURN', COUNT(*) FROM VW_RETURN;
 
 
--- ============================================================
--- 4. EXECUTE THE MASTER INITIAL ETL PROCEDURE
--- ============================================================
+
+-- EXECUTE THE MASTER INITIAL ETL PROCEDURE
+
 
 PROMPT
-PROMPT ============================================================
-PROMPT 4. EXECUTING PR_INITIAL_ETL
+PROMPT EXECUTING PR_INITIAL_ETL
 PROMPT ============================================================
 
 EXEC PR_INITIAL_ETL;
 
 
--- ============================================================
--- 5. OLAP ROW COUNTS AFTER INITIAL ETL
--- ============================================================
+
+-- OLAP ROW COUNTS AFTER INITIAL ETL
+
 
 PROMPT
-PROMPT ============================================================
-PROMPT 5. OLAP ROW COUNTS AFTER INITIAL ETL
+PROMPT OLAP ROW COUNTS AFTER INITIAL ETL
 PROMPT ============================================================
 
 SELECT 'DATE_DIM' table_name, COUNT(*) row_count FROM DATE_DIM
@@ -168,18 +159,11 @@ UNION ALL
 SELECT 'RETURN_FACT', COUNT(*) FROM RETURN_FACT;
 
 
--- ============================================================
--- 6. DIMENSION RECONCILIATION
---
--- STAFF_DIM has one additional UNKNOWN / NOT_APPLICABLE row.
--- PROMOTION_DIM has one additional NO_PROMO row.
--- PRODUCT_DIM count should match VW_PRODUCT because each historical
--- price/cost version is loaded as one Type 2 product-dimension row.
--- ============================================================
+
+-- DIMENSION RECONCILIATION
 
 PROMPT
-PROMPT ============================================================
-PROMPT 6. DIMENSION RECONCILIATION
+PROMPT DIMENSION RECONCILIATION
 PROMPT ============================================================
 
 COLUMN check_name FORMAT A34
@@ -264,19 +248,12 @@ SELECT
 FROM dual;
 
 
--- ============================================================
--- 7. FACT RECONCILIATION
---
--- SALES, PURCHASE, RATING and RETURN source-view grains are designed
--- to correspond directly to the target fact grains.
---
--- INVENTORY is not compared by row count because the ETL expands
--- movement data into daily Product x Branch x Date snapshots.
--- ============================================================
+
+-- FACT RECONCILIATION
+
 
 PROMPT
-PROMPT ============================================================
-PROMPT 7. FACT RECONCILIATION
+PROMPT FACT RECONCILIATION
 PROMPT ============================================================
 
 SELECT
@@ -330,14 +307,12 @@ SELECT
 FROM dual;
 
 
--- ============================================================
--- 8. DATE_DIM VALIDATION
--- 2020-01-01 to 2026-12-31 inclusive = 2,557 dates.
--- ============================================================
+
+-- DATE_DIM VALIDATION
+
 
 PROMPT
-PROMPT ============================================================
-PROMPT 8. DATE_DIM VALIDATION
+PROMPT DATE_DIM VALIDATION
 PROMPT ============================================================
 
 SELECT
@@ -346,27 +321,20 @@ SELECT
     COUNT(*) AS date_rows,
     CASE
         WHEN MIN(cal_date) = DATE '2020-01-01'
-         AND MAX(cal_date) = DATE '2026-12-31'
-         AND COUNT(*) = 2557
+        AND MAX(cal_date) = DATE '2026-12-31'
+        AND COUNT(*) = 2557
         THEN 'PASS'
         ELSE 'FAIL'
     END AS result
 FROM DATE_DIM;
 
 
--- ============================================================
--- 9. TYPE 2 DIMENSION VALIDATION
---
--- During the initial load:
--- - CUSTOMER_DIM should have one current row per CustomerID.
--- - STAFF_DIM should have one current row per StaffID.
--- - PRODUCT_DIM may have multiple historical rows per ProductID,
---   but exactly one current row per ProductID.
--- ============================================================
+
+-- TYPE 2 DIMENSION VALIDATION
+
 
 PROMPT
-PROMPT ============================================================
-PROMPT 9. TYPE 2 DIMENSION VALIDATION
+PROMPT TYPE 2 DIMENSION VALIDATION
 PROMPT ============================================================
 
 SELECT
@@ -426,13 +394,174 @@ GROUP BY productID
 ORDER BY productID;
 
 
--- ============================================================
--- 10. SPECIAL DIMENSION MEMBERS
--- ============================================================
+
+-- DIMENSION CLEANSING / STANDARDIZATION VALIDATION
+
 
 PROMPT
+PROMPT DIMENSION CLEANSING / STANDARDIZATION VALIDATION
 PROMPT ============================================================
-PROMPT 10. SPECIAL DIMENSION MEMBERS
+
+SELECT
+    'CUSTOMER TEXT STANDARDIZATION' check_name,
+    COUNT(*) issue_count,
+    CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END result
+FROM CUSTOMER_DIM
+WHERE customerName <> TRIM(customerName)
+   OR REGEXP_LIKE(customerName, '[[:space:]]{2,}')
+   OR gender <> UPPER(TRIM(gender))
+   OR membershipTier <> UPPER(TRIM(membershipTier))
+
+UNION ALL
+
+SELECT
+    'BRANCH TEXT STANDARDIZATION',
+    COUNT(*),
+    CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
+FROM BRANCH_DIM
+WHERE branchName <> TRIM(branchName)
+   OR city <> TRIM(city)
+   OR state <> TRIM(state)
+   OR REGEXP_LIKE(branchName, '[[:space:]]{2,}')
+   OR REGEXP_LIKE(city, '[[:space:]]{2,}')
+   OR REGEXP_LIKE(state, '[[:space:]]{2,}')
+
+UNION ALL
+
+SELECT
+    'STAFF TEXT STANDARDIZATION',
+    COUNT(*),
+    CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
+FROM STAFF_DIM
+WHERE staffID <> 'UNKNOWN'
+  AND (staffName <> TRIM(staffName)
+       OR staffEmail <> LOWER(TRIM(staffEmail))
+       OR staffPhoneNum <> TRIM(staffPhoneNum)
+       OR role <> UPPER(TRIM(role))
+       OR REGEXP_LIKE(staffName, '[[:space:]]{2,}'))
+
+UNION ALL
+
+SELECT
+    'PRODUCT TEXT STANDARDIZATION',
+    COUNT(*),
+    CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
+FROM PRODUCT_DIM
+WHERE productName <> TRIM(productName)
+   OR categoryName <> TRIM(categoryName)
+   OR unitMeasure <> UPPER(TRIM(unitMeasure))
+   OR REGEXP_LIKE(productName, '[[:space:]]{2,}')
+   OR REGEXP_LIKE(categoryName, '[[:space:]]{2,}')
+
+UNION ALL
+
+SELECT
+    'PROMOTION TEXT STANDARDIZATION',
+    COUNT(*),
+    CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
+FROM PROMOTION_DIM
+WHERE promotionName <> TRIM(promotionName)
+   OR promotionType <> UPPER(TRIM(promotionType))
+   OR campaignChannel <> UPPER(TRIM(campaignChannel))
+   OR REGEXP_LIKE(promotionName, '[[:space:]]{2,}')
+
+UNION ALL
+
+SELECT
+    'SUPPLIER TEXT STANDARDIZATION',
+    COUNT(*),
+    CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END
+FROM SUPPLIER_DIM
+WHERE supplierName <> TRIM(supplierName)
+   OR supplierEmail <> LOWER(TRIM(supplierEmail))
+   OR supplierPhoneNum <> TRIM(supplierPhoneNum)
+   OR city <> TRIM(city)
+   OR state <> TRIM(state)
+   OR REGEXP_LIKE(supplierName, '[[:space:]]{2,}')
+   OR REGEXP_LIKE(city, '[[:space:]]{2,}')
+   OR REGEXP_LIKE(state, '[[:space:]]{2,}');
+
+
+
+-- STAFF BUSINESS-RULE VALIDATION
+
+
+PROMPT
+PROMPT STAFF BUSINESS-RULE VALIDATION
+PROMPT ============================================================
+
+PROMPT
+PROMPT ACTIVE MANAGER / ADMIN DUPLICATES AT HISTORICAL CUTOFF: EXPECT 0 ROWS
+PROMPT
+
+WITH cutoff AS (
+    SELECT MAX(OrderDate) AS cutoff_date
+    FROM VW_SALES
+)
+SELECT
+    sd.branchID,
+    SUM(CASE WHEN sd.role = 'MANAGER' THEN 1 ELSE 0 END) AS manager_count,
+    SUM(CASE WHEN sd.role = 'ADMIN' THEN 1 ELSE 0 END) AS admin_count
+FROM STAFF_DIM sd
+CROSS JOIN cutoff c
+WHERE sd.staffID <> 'UNKNOWN'
+  AND sd.hireDate <= c.cutoff_date
+  AND (sd.resignedDate IS NULL OR sd.resignedDate >= c.cutoff_date)
+GROUP BY sd.branchID
+HAVING SUM(CASE WHEN sd.role = 'MANAGER' THEN 1 ELSE 0 END) > 1
+    OR SUM(CASE WHEN sd.role = 'ADMIN' THEN 1 ELSE 0 END) > 1
+ORDER BY sd.branchID;
+
+
+PROMPT
+PROMPT STAFF EMPLOYMENT DATE VALIDATION: EXPECT 0
+PROMPT
+
+SELECT
+    COUNT(*) AS invalid_staff_dates,
+    CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS result
+FROM STAFF_DIM
+WHERE staffID <> 'UNKNOWN'
+  AND resignedDate IS NOT NULL
+  AND resignedDate < hireDate;
+
+
+PROMPT
+PROMPT SALES ASSIGNED OUTSIDE STAFF EMPLOYMENT: EXPECT 0
+PROMPT
+
+SELECT
+    COUNT(*) AS invalid_staff_sales,
+    CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS result
+FROM SALES_FACT sf
+JOIN DATE_DIM dd ON sf.date_key = dd.date_key
+JOIN STAFF_DIM sd ON sf.staff_key = sd.staff_key
+WHERE sd.staffID <> 'UNKNOWN'
+  AND (dd.cal_date < sd.hireDate
+       OR (sd.resignedDate IS NOT NULL AND dd.cal_date > sd.resignedDate));
+
+
+PROMPT
+PROMPT PURCHASES ASSIGNED OUTSIDE STAFF EMPLOYMENT: EXPECT 0
+PROMPT
+
+SELECT
+    COUNT(*) AS invalid_staff_purchases,
+    CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END AS result
+FROM PURCHASE_FACT pf
+JOIN DATE_DIM dd ON pf.order_date_key = dd.date_key
+JOIN STAFF_DIM sd ON pf.staff_key = sd.staff_key
+WHERE sd.staffID <> 'UNKNOWN'
+  AND (dd.cal_date < sd.hireDate
+       OR (sd.resignedDate IS NOT NULL AND dd.cal_date > sd.resignedDate));
+
+
+
+-- SPECIAL DIMENSION MEMBERS
+
+
+PROMPT
+PROMPT SPECIAL DIMENSION MEMBERS
 PROMPT ============================================================
 
 SELECT
@@ -452,17 +581,11 @@ FROM PROMOTION_DIM
 WHERE promotion_key = 0;
 
 
--- ============================================================
--- 11. INVENTORY FACT VALIDATION
---
--- Required accounting identity:
--- Closing =
--- Opening + Received + Return In - Sold
--- ============================================================
+
+-- INVENTORY FACT VALIDATION
 
 PROMPT
-PROMPT ============================================================
-PROMPT 11. INVENTORY FACT VALIDATION
+PROMPT INVENTORY FACT VALIDATION
 PROMPT ============================================================
 
 SELECT
@@ -489,13 +612,12 @@ FROM INVENTORY_FACT
 WHERE closingQuantity < 0;
 
 
--- ============================================================
--- 12. BASIC FACT QUALITY CHECKS
--- ============================================================
+
+-- BASIC FACT QUALITY CHECKS
+
 
 PROMPT
-PROMPT ============================================================
-PROMPT 12. BASIC FACT QUALITY CHECKS
+PROMPT BASIC FACT QUALITY CHECKS
 PROMPT ============================================================
 
 SELECT
@@ -551,14 +673,11 @@ FROM RETURN_FACT
 WHERE refundAmount < 0;
 
 
--- ============================================================
--- 13. SAMPLE OLAP OUTPUT
--- Small samples prove that records now exist in the warehouse.
--- ============================================================
+
+-- SAMPLE OLAP OUTPUT
 
 PROMPT
-PROMPT ============================================================
-PROMPT 13. SAMPLE OLAP OUTPUT
+PROMPT SAMPLE OLAP OUTPUT
 PROMPT ============================================================
 
 PROMPT
@@ -625,6 +744,5 @@ WHERE ROWNUM <= 10;
 
 
 PROMPT
-PROMPT ============================================================
 PROMPT INITIAL ETL SCRIPT FINISHED
 PROMPT ============================================================

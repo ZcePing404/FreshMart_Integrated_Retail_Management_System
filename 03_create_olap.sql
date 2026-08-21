@@ -6,8 +6,7 @@ WHENEVER SQLERROR CONTINUE NONE
 
 
 PROMPT
-PROMPT ============================================================
-PROMPT RESET OLAP: DROP EXISTING TARGET TABLES
+PROMPT DROP EXISTING TARGET TABLES
 PROMPT ============================================================
 
 DECLARE
@@ -47,8 +46,7 @@ END;
 /
 
 PROMPT
-PROMPT ============================================================
-PROMPT RESET OLAP: DROP EXISTING SURROGATE-KEY SEQUENCES
+PROMPT DROP EXISTING SURROGATE-KEY SEQUENCES
 PROMPT ============================================================
 
 DECLARE
@@ -82,13 +80,11 @@ END;
 /
 
 PROMPT
-PROMPT ============================================================
-PROMPT CREATE FRESHMART OLAP SEQUENCES, DIMENSIONS AND FACTS
+PROMPT CREATE OLAP SEQUENCES, DIMENSIONS AND FACTS
 PROMPT ============================================================
 
--- ============================================================
+
 -- DIMENSION SURROGATE-KEY SEQUENCES
--- ============================================================
 
 CREATE SEQUENCE DATE_SEQ START WITH 100001 INCREMENT BY 1 NOCACHE NOCYCLE;
 CREATE SEQUENCE CUSTOMER_DIM_SEQ START WITH 1001 INCREMENT BY 1 NOCACHE NOCYCLE;
@@ -98,9 +94,9 @@ CREATE SEQUENCE PRODUCT_DIM_SEQ START WITH 1001 INCREMENT BY 1 NOCACHE NOCYCLE;
 CREATE SEQUENCE PROMOTION_DIM_SEQ START WITH 1001 INCREMENT BY 1 NOCACHE NOCYCLE;
 CREATE SEQUENCE SUPPLIER_DIM_SEQ START WITH 1001 INCREMENT BY 1 NOCACHE NOCYCLE;
 
--- ============================================================
--- A. DIMENSIONS
--- ============================================================
+
+
+-- DIMENSIONS
 
 CREATE TABLE DATE_DIM (
     date_key                NUMBER(10)      NOT NULL,
@@ -246,9 +242,9 @@ CREATE TABLE SUPPLIER_DIM (
     CONSTRAINT UQ_SUPPLIER_DIM_BK UNIQUE (supplierID)
 );
 
--- ============================================================
--- B. FACT TABLES
--- ============================================================
+
+
+-- FACT TABLES
 
 -- SALES_FACT grain: one ORDER_ITEM from one COMPLETED order.
 CREATE TABLE SALES_FACT (
@@ -402,10 +398,8 @@ CREATE TABLE RETURN_FACT (
     CONSTRAINT CK_RF_DAYS CHECK (daysFromSaleToReturn >= 0)
 );
 
--- ============================================================
--- C. SUPPORTING INDEXES FOR SCD LOOKUPS, ETL AND REPORTING
--- Avoid duplicate indexes on columns already protected by UNIQUE.
--- ============================================================
+
+-- SUPPORTING INDEXES FOR SCD LOOKUPS, ETL AND REPORTING
 
 CREATE INDEX IX_CD_CURRENT ON CUSTOMER_DIM (customerID, is_current_flag);
 CREATE INDEX IX_SD_CURRENT ON STAFF_DIM (staffID, is_current_flag);
@@ -417,18 +411,11 @@ CREATE INDEX IX_RF_RETURN ON RETURN_FACT (returnID);
 CREATE INDEX IX_RF_ORDER ON RETURN_FACT (orderID);
 CREATE INDEX IX_RF_ORDER_ITEM ON RETURN_FACT (orderItemID);
 
--- ============================================================
--- D. ETL SPECIAL-ROW REMINDERS
--- ============================================================
--- Load these rows before fact loading:
---   STAFF_DIM:     staff_key = 0, staffID = 'UNKNOWN'
---   PROMOTION_DIM: promotion_key = 0, promotionID = 'NO_PROMO'
--- NULL source StaffID / PromotionID values map to these special keys,
--- because the corresponding fact composite-PK columns are NOT NULL.
+
+-- ETL SPECIAL-ROW REMINDERS
 
 PROMPT
-PROMPT ============================================================
-PROMPT FRESHMART OLAP TABLE CREATION STATUS
+PROMPT OLAP TABLE CREATION STATUS
 PROMPT ============================================================
 
 COLUMN table_name FORMAT A30
@@ -465,8 +452,7 @@ SELECT e.table_name,
            ELSE 'FAILED / MISSING'
        END AS create_status
 FROM expected e
-LEFT JOIN user_tables t
-       ON t.table_name = e.table_name
+LEFT JOIN user_tables t ON t.table_name = e.table_name
 ORDER BY e.seq_no;
 
 PROMPT
@@ -501,11 +487,9 @@ SELECT COUNT(*) AS expected_tables,
        COUNT(t.table_name) AS successful_tables,
        COUNT(*) - COUNT(t.table_name) AS failed_tables
 FROM expected e
-LEFT JOIN user_tables t
-       ON t.table_name = e.table_name;
+LEFT JOIN user_tables t ON t.table_name = e.table_name;
 
 PROMPT
-PROMPT ============================================================
 PROMPT OLAP SEQUENCE CREATION STATUS
 PROMPT ============================================================
 
@@ -533,8 +517,7 @@ SELECT e.sequence_name,
            ELSE 'FAILED / MISSING'
        END AS create_status
 FROM expected e
-LEFT JOIN user_sequences s
-       ON s.sequence_name = e.sequence_name
+LEFT JOIN user_sequences s ON s.sequence_name = e.sequence_name
 ORDER BY e.seq_no;
 
 PROMPT
@@ -559,12 +542,8 @@ SELECT COUNT(*) AS expected_sequences,
        COUNT(s.sequence_name) AS successful_sequences,
        COUNT(*) - COUNT(s.sequence_name) AS failed_sequences
 FROM expected e
-LEFT JOIN user_sequences s
-       ON s.sequence_name = e.sequence_name;
+LEFT JOIN user_sequences s ON s.sequence_name = e.sequence_name;
 
 PROMPT
-PROMPT ============================================================
-PROMPT END CREATE OLAP 
-PROMPT If FAILED_TABLES = 0, all 12 OLAP tables were created.
-PROMPT If FAILED_SEQUENCES = 0, all 7 OLAP sequences were created.
+PROMPT END CREATE OLAP
 PROMPT ============================================================

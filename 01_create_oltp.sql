@@ -6,8 +6,7 @@ WHENEVER SQLERROR CONTINUE NONE
 
 
 PROMPT
-PROMPT ============================================================
-PROMPT RESET OLTP: DROP EXISTING TARGET TABLES
+PROMPT DROP EXISTING TARGET TABLES
 PROMPT ============================================================
 
 DECLARE
@@ -53,13 +52,12 @@ END;
 /
 
 PROMPT
-PROMPT ============================================================
-PROMPT CREATE FRESHMART OLTP TABLES
+PROMPT CREATE OLTP TABLES
 PROMPT ============================================================
 
--- ============================================================
--- A. CUSTOMER
--- ============================================================
+
+-- CUSTOMER
+
 
 CREATE TABLE CUSTOMERS (
     CustomerID              VARCHAR2(20)    NOT NULL,
@@ -76,9 +74,9 @@ CREATE TABLE CUSTOMERS (
     CONSTRAINT CK_CUST_MEMBER_JOIN CHECK ((MembershipTier = 'NON_MEMBER' AND MembershipJoinDate IS NULL) OR (MembershipTier <> 'NON_MEMBER' AND MembershipJoinDate IS NOT NULL))
 );
 
--- ============================================================
--- B. BRANCH AND STAFF
--- ============================================================
+
+-- BRANCH AND STAFF
+
 
 CREATE TABLE BRANCHES (
     BranchID                VARCHAR2(20)    NOT NULL,
@@ -109,9 +107,9 @@ CREATE TABLE STAFFS (
     CONSTRAINT CK_STAFF_DATES CHECK (ResignedDate IS NULL OR ResignedDate >= HireDate)
 );
 
--- ============================================================
--- C. PRODUCT AND INVENTORY
--- ============================================================
+
+-- PRODUCT AND INVENTORY
+
 
 CREATE TABLE PRODUCT_CATEGORIES (
     CategoryID              VARCHAR2(20)    NOT NULL,
@@ -179,9 +177,9 @@ CREATE TABLE INVENTORY_MOVEMENTS (
     CONSTRAINT CK_IM_QTY CHECK (Quantity > 0)
 );
 
--- ============================================================
--- D. PROMOTION
--- ============================================================
+
+-- PROMOTION
+
 
 CREATE TABLE PROMOTIONS (
     PromotionID             VARCHAR2(20)    NOT NULL,
@@ -208,9 +206,9 @@ CREATE TABLE PROMOTION_PRODUCTS (
     CONSTRAINT FK_PP_PRODUCT FOREIGN KEY (ProductID) REFERENCES PRODUCTS (ProductID)
 );
 
--- ============================================================
--- E. SALES
--- ============================================================
+
+-- SALES
+
 
 CREATE TABLE ORDERS (
     OrderID                 VARCHAR2(24)    NOT NULL,
@@ -259,9 +257,9 @@ CREATE TABLE ORDER_ITEMS (
     CONSTRAINT CK_OI_NET CHECK (NetAmount = ROUND(GrossAmount - DiscountAmount, 2) AND NetAmount >= 0)
 );
 
--- ============================================================
--- F. SUPPLIER AND PROCUREMENT
--- ============================================================
+
+-- SUPPLIER AND PROCUREMENT
+
 
 CREATE TABLE SUPPLIERS (
     SupplierID              VARCHAR2(20)    NOT NULL,
@@ -309,9 +307,9 @@ CREATE TABLE PURCHASE_ORDER_ITEMS (
     CONSTRAINT CK_POI_LINE_TOTAL CHECK (LineTotal = ROUND(QuantityOrdered * UnitPurchaseCost, 2))
 );
 
--- ============================================================
--- G. PRODUCT RATING AND RETURNS
--- ============================================================
+
+-- PRODUCT RATING AND RETURNS
+
 
 CREATE TABLE ORDER_ITEM_RATINGS (
     RatingID                VARCHAR2(24)    NOT NULL,
@@ -354,11 +352,8 @@ CREATE TABLE RETURN_ITEMS (
     CONSTRAINT CK_RETITEM_REFUND CHECK (RefundAmount >= 0)
 );
 
--- ============================================================
--- H. SUPPORTING INDEXES FOR ETL / OPERATIONAL LOOKUPS
--- Primary-key and unique-constraint indexes are created by Oracle.
--- These indexes target frequent non-PK lookup/join columns.
--- ============================================================
+
+-- SUPPORTING INDEXES FOR ETL
 
 CREATE INDEX IX_ORDER_DATE ON ORDERS (OrderDateTime);
 CREATE INDEX IX_ORDER_CUSTOMER ON ORDERS (CustomerID);
@@ -372,8 +367,7 @@ CREATE INDEX IX_RETURN_ORDER ON RETURN_REQUESTS (OrderID);
 CREATE INDEX IX_RETURN_ITEM_ORDERITEM ON RETURN_ITEMS (OrderItemID);
 
 PROMPT
-PROMPT ============================================================
-PROMPT FRESHMART OLTP TABLE CREATION STATUS
+PROMPT OLTP TABLE CREATION STATUS
 PROMPT ============================================================
 
 COLUMN table_name FORMAT A30
@@ -427,7 +421,7 @@ LEFT JOIN user_tables t
 ORDER BY e.seq_no;
 
 PROMPT
-PROMPT --- FRESHMART OLTP TABLE SUMMARY ---
+PROMPT --- OLTP TABLE SUMMARY ---
 
 WITH expected AS (
 SELECT 1 AS seq_no, 'CUSTOMERS' AS table_name FROM dual
@@ -474,7 +468,5 @@ LEFT JOIN user_tables t
        ON t.table_name = e.table_name;
 
 PROMPT
-PROMPT ============================================================
-PROMPT END FRESHMART OLTP REBUILD
-PROMPT If FAILED_TABLES = 0, all 18 OLTP tables were created.
+PROMPT END OLTP REBUILD
 PROMPT ============================================================
