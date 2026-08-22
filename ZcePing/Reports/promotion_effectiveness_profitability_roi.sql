@@ -39,12 +39,6 @@ TTITLE LEFT '+------------------------------------------------------------------
        LEFT '+------------------------------------------------------------------------------------------------------------------------------------------+' SKIP 1 -
        LEFT 'DATE: &run_dt' RIGHT 'PAGE:' FORMAT 999 SQL.PNO SKIP 2
 
-/* ============================================================
-   MAIN REPORT
-
-   The expensive PRE/DURING/POST reconstruction has been removed
-   from the report. It now reads the prepared summary view.
-   ============================================================ */
 SELECT
     RANK() OVER (ORDER BY roi_pct DESC NULLS LAST) AS roi_rank,
     promotion_name,
@@ -88,14 +82,6 @@ TTITLE LEFT '+------------------------------------------------------------------
        LEFT '+------------------------------------------------------------------------------------------------------------+' SKIP 1 -
        LEFT 'DATE: &run_dt' RIGHT 'PAGE:' FORMAT 999 SQL.PNO SKIP 2
 
-/* ============================================================
-   DRILL-DOWN
-
-   This query is limited to ONE selected promotion before it
-   touches the PRE / DURING / POST sales rows. It keeps the exact
-   COUNT(DISTINCT orderID), which cannot safely be derived by
-   summing order counts from product/branch/tier aggregates.
-   ============================================================ */
 WITH
 p AS
 (

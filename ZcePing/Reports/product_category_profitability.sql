@@ -27,8 +27,6 @@ COLUMN total_cost        HEADING 'TOTAL COST|(RM)' FORMAT 999,999,990.99
 COLUMN gross_profit      HEADING 'GROSS PROFIT|(RM)' FORMAT 999,999,990.99
 COLUMN gross_margin_pct  HEADING 'MARGIN|(%)' FORMAT 990.0
 COLUMN yoy_profit_pct    HEADING 'YOY PROFIT|(%)' FORMAT 990.0 NULL '         -'
-COLUMN promo_margin_pct  HEADING 'PROMO|MARGIN|(%)' FORMAT 990.0 NULL '     -'
-COLUMN nonpromo_margin_pct HEADING 'NON-PROMO|MARGIN|(%)' FORMAT 990.0 NULL '        -'
 COLUMN top_tier          HEADING 'TOP TIER' FORMAT A12
 COLUMN tier_share_pct    HEADING 'TIER SHARE|(%)' FORMAT 990.0 NULL '         -'
 
@@ -63,7 +61,6 @@ base AS (
            pd.categoryName,
            cd.membershipTier,
            bd.branchName,
-           sf.promotion_key,
            sf.quantitySold,
            sf.netSalesAmount,
            sf.costAmount,
@@ -82,11 +79,12 @@ current_category AS (
            SUM(b.netSalesAmount) AS net_revenue,
            SUM(b.costAmount) AS total_cost,
            SUM(b.grossProfitAmount) AS gross_profit,
-           ROUND(SUM(b.grossProfitAmount) / NULLIF(SUM(b.netSalesAmount),0) * 100,1) AS gross_margin_pct,
-           ROUND(SUM(CASE WHEN b.promotion_key <> 0 THEN b.grossProfitAmount END)
-                 / NULLIF(SUM(CASE WHEN b.promotion_key <> 0 THEN b.netSalesAmount END),0) * 100,1) AS promo_margin_pct,
-           ROUND(SUM(CASE WHEN b.promotion_key = 0 THEN b.grossProfitAmount END)
-                 / NULLIF(SUM(CASE WHEN b.promotion_key = 0 THEN b.netSalesAmount END),0) * 100,1) AS nonpromo_margin_pct
+           ROUND(
+               SUM(b.grossProfitAmount)
+               / NULLIF(SUM(b.netSalesAmount),0)
+               * 100,
+               1
+           ) AS gross_margin_pct
     FROM base b
     CROSS JOIN periods p
     WHERE b.cal_date BETWEEN p.curr_start AND p.curr_end
@@ -106,12 +104,20 @@ yoy_calc AS (
     SELECT categoryName,
            cal_year,
            gross_profit,
-           LAG(gross_profit) OVER (PARTITION BY categoryName ORDER BY cal_year) AS prior_profit
+           LAG(gross_profit) OVER (
+               PARTITION BY categoryName
+               ORDER BY cal_year
+           ) AS prior_profit
     FROM yearly_profit
 ),
 yoy_end AS (
     SELECT categoryName,
-           ROUND((gross_profit - prior_profit) / NULLIF(prior_profit,0) * 100,1) AS yoy_profit_pct
+           ROUND(
+               (gross_profit - prior_profit)
+               / NULLIF(prior_profit,0)
+               * 100,
+               1
+           ) AS yoy_profit_pct
     FROM yoy_calc
     WHERE cal_year = &p_report_year
 ),
@@ -126,18 +132,30 @@ tier_sales AS (
 ),
 tier_ranked AS (
     SELECT ts.*,
-           SUM(ts.tier_sales) OVER (PARTITION BY ts.categoryName) AS category_sales,
-           ROW_NUMBER() OVER (PARTITION BY ts.categoryName ORDER BY ts.tier_sales DESC, ts.membershipTier) AS rn
+           SUM(ts.tier_sales) OVER (
+               PARTITION BY ts.categoryName
+           ) AS category_sales,
+           ROW_NUMBER() OVER (
+               PARTITION BY ts.categoryName
+               ORDER BY ts.tier_sales DESC, ts.membershipTier
+           ) AS rn
     FROM tier_sales ts
 ),
 top_tier AS (
     SELECT categoryName,
            membershipTier AS top_tier,
-           ROUND(tier_sales / NULLIF(category_sales,0) * 100,1) AS tier_share_pct
+           ROUND(
+               tier_sales
+               / NULLIF(category_sales,0)
+               * 100,
+               1
+           ) AS tier_share_pct
     FROM tier_ranked
     WHERE rn = 1
 )
-SELECT RANK() OVER (ORDER BY c.gross_profit DESC) AS profit_rank,
+SELECT RANK() OVER (
+           ORDER BY c.gross_profit DESC
+       ) AS profit_rank,
        c.categoryName AS category_name,
        c.units_sold,
        c.net_revenue,
@@ -145,13 +163,13 @@ SELECT RANK() OVER (ORDER BY c.gross_profit DESC) AS profit_rank,
        c.gross_profit,
        c.gross_margin_pct,
        y.yoy_profit_pct,
-       c.promo_margin_pct,
-       c.nonpromo_margin_pct,
        t.top_tier,
        t.tier_share_pct
 FROM current_category c
-LEFT JOIN yoy_end y ON y.categoryName = c.categoryName
-LEFT JOIN top_tier t ON t.categoryName = c.categoryName
+LEFT JOIN yoy_end y
+    ON y.categoryName = c.categoryName
+LEFT JOIN top_tier t
+    ON t.categoryName = c.categoryName
 ORDER BY profit_rank, category_name;
 
 PROMPT
@@ -168,11 +186,11 @@ COLUMN units_sold        HEADING 'UNITS' FORMAT 999,999,990
 COLUMN net_revenue       HEADING 'NET REVENUE|(RM)' FORMAT 999,999,990.99
 COLUMN gross_profit      HEADING 'GROSS PROFIT|(RM)' FORMAT 999,999,990.99
 COLUMN gross_margin_pct  HEADING 'MARGIN|(%)' FORMAT 990.0
-COLUMN promo_margin_pct  HEADING 'PROMO|MARGIN|(%)' FORMAT 990.0 NULL '     -'
 COLUMN top_tier          HEADING 'TOP TIER' FORMAT A12
 COLUMN top_branch        HEADING 'TOP BRANCH' FORMAT A24
 
 BREAK ON product_rank ON REPORT
+
 TTITLE LEFT '+----------------------------------------------------------------------------------------------------------------------------------------------------+' SKIP 1 -
        CENTER 'PRODUCT PROFITABILITY DRILL-DOWN - &p_category (Year: &title_year)' SKIP 1 -
        LEFT '+----------------------------------------------------------------------------------------------------------------------------------------------------+' SKIP 1 -
@@ -181,7 +199,9 @@ TTITLE LEFT '+------------------------------------------------------------------
 WITH
 sales_bounds AS (
     SELECT MAX(dd.cal_date) AS max_sales_date
-    FROM sales_fact sf JOIN date_dim dd ON dd.date_key = sf.date_key
+    FROM sales_fact sf
+    JOIN date_dim dd
+        ON dd.date_key = sf.date_key
     WHERE dd.cal_year = &p_report_year
 ),
 periods AS (
@@ -190,54 +210,80 @@ periods AS (
     FROM sales_bounds
 ),
 base AS (
-    SELECT pd.productID, pd.productName, pd.categoryName,
-           cd.membershipTier, bd.branchName, sf.promotion_key,
-           sf.quantitySold, sf.netSalesAmount, sf.grossProfitAmount
+    SELECT pd.productID,
+           pd.productName,
+           pd.categoryName,
+           cd.membershipTier,
+           bd.branchName,
+           sf.quantitySold,
+           sf.netSalesAmount,
+           sf.grossProfitAmount
     FROM sales_fact sf
-    JOIN date_dim dd ON dd.date_key = sf.date_key
-    JOIN product_dim pd ON pd.product_key = sf.product_key
-    JOIN customer_dim cd ON cd.customer_key = sf.customer_key
-    JOIN branch_dim bd ON bd.branch_key = sf.branch_key
+    JOIN date_dim dd
+        ON dd.date_key = sf.date_key
+    JOIN product_dim pd
+        ON pd.product_key = sf.product_key
+    JOIN customer_dim cd
+        ON cd.customer_key = sf.customer_key
+    JOIN branch_dim bd
+        ON bd.branch_key = sf.branch_key
     CROSS JOIN periods p
     WHERE dd.cal_date BETWEEN p.curr_start AND p.curr_end
       AND UPPER(pd.categoryName) = UPPER('&p_category')
 ),
 product_summary AS (
-    SELECT productID, productName,
+    SELECT productID,
+           productName,
            SUM(quantitySold) AS units_sold,
            SUM(netSalesAmount) AS net_revenue,
            SUM(grossProfitAmount) AS gross_profit,
-           ROUND(SUM(grossProfitAmount)/NULLIF(SUM(netSalesAmount),0)*100,1) AS gross_margin_pct,
-           ROUND(SUM(CASE WHEN promotion_key <> 0 THEN grossProfitAmount END)
-                 / NULLIF(SUM(CASE WHEN promotion_key <> 0 THEN netSalesAmount END),0)*100,1) AS promo_margin_pct
+           ROUND(
+               SUM(grossProfitAmount)
+               / NULLIF(SUM(netSalesAmount),0)
+               * 100,
+               1
+           ) AS gross_margin_pct
     FROM base
     GROUP BY productID, productName
 ),
 tier_rank AS (
-    SELECT productID, membershipTier,
-           ROW_NUMBER() OVER (PARTITION BY productID ORDER BY SUM(netSalesAmount) DESC, membershipTier) rn
+    SELECT productID,
+           membershipTier,
+           ROW_NUMBER() OVER (
+               PARTITION BY productID
+               ORDER BY SUM(netSalesAmount) DESC, membershipTier
+           ) AS rn
     FROM base
     GROUP BY productID, membershipTier
 ),
 branch_rank AS (
-    SELECT productID, branchName,
-           ROW_NUMBER() OVER (PARTITION BY productID ORDER BY SUM(netSalesAmount) DESC, branchName) rn
+    SELECT productID,
+           branchName,
+           ROW_NUMBER() OVER (
+               PARTITION BY productID
+               ORDER BY SUM(netSalesAmount) DESC, branchName
+           ) AS rn
     FROM base
     GROUP BY productID, branchName
 )
-SELECT RANK() OVER (ORDER BY ps.gross_profit DESC) AS product_rank,
+SELECT RANK() OVER (
+           ORDER BY ps.gross_profit DESC
+       ) AS product_rank,
        ps.productID AS product_id,
        ps.productName AS product_name,
        ps.units_sold,
        ps.net_revenue,
        ps.gross_profit,
        ps.gross_margin_pct,
-       ps.promo_margin_pct,
        tr.membershipTier AS top_tier,
        br.branchName AS top_branch
 FROM product_summary ps
-LEFT JOIN tier_rank tr ON tr.productID = ps.productID AND tr.rn = 1
-LEFT JOIN branch_rank br ON br.productID = ps.productID AND br.rn = 1
+LEFT JOIN tier_rank tr
+    ON tr.productID = ps.productID
+   AND tr.rn = 1
+LEFT JOIN branch_rank br
+    ON br.productID = ps.productID
+   AND br.rn = 1
 ORDER BY product_rank, product_name;
 
 TTITLE OFF
@@ -247,5 +293,6 @@ CLEAR COMPUTES
 UNDEFINE p_report_year
 UNDEFINE p_category
 SET VERIFY ON
+
 PROMPT
 PROMPT Report complete.

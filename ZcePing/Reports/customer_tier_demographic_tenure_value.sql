@@ -22,21 +22,6 @@ SELECT TO_CHAR('&p_start_year','FM9999') AS title_start_year,
        TO_CHAR('&p_end_year','FM9999') AS title_end_year
 FROM dual;
 
--- ============================================================
--- MAIN REPORT
--- Customer tier + fixed tenure band
---
--- IMPORTANT:
--- Tenure is classified ONCE using the latest transaction date
--- available inside the selected report period.
---
--- Example:
--- Joined in 2020, report ends in 2026 -> customer is classified
--- as 5+ YEARS for ALL selected 2020-2026 transactions.
--- Therefore the same customer does not appear in multiple
--- tenure bands and the CUSTOMER total can be summed correctly.
--- ============================================================
-
 COLUMN membership_tier HEADING 'MEMBERSHIP|TIER' FORMAT A12
 COLUMN tenure_band HEADING 'TENURE BAND' FORMAT A14
 COLUMN customers HEADING 'CUSTOMERS' FORMAT 999,999
@@ -44,7 +29,7 @@ COLUMN orders HEADING 'ORDERS' FORMAT 999,999
 COLUMN order_freq HEADING 'ORDERS / CUSTOMER' FORMAT 990.00
 COLUMN aov HEADING 'AOV (RM)' FORMAT 999,990.99
 COLUMN net_sales HEADING 'NET SALES (RM)' FORMAT 999,999,990.99
-COLUMN sales_share_pct HEADING 'SALES SHARE (%)' FORMAT 990.0
+COLUMN sales_share_pct HEADING 'SALES SHARE (%)' FORMAT 990.00
 COLUMN top_category HEADING 'TOP CATEGORY' FORMAT A20
 COLUMN top_branch HEADING 'TOP BRANCH' FORMAT A20
 
@@ -155,7 +140,7 @@ SELECT ss.membershipTier AS membership_tier,
            ss.net_sales
            / NULLIF(SUM(ss.net_sales) OVER (), 0)
            * 100,
-           1
+           2
        ) AS sales_share_pct,
        cs.categoryName AS top_category,
        bs.branchName AS top_branch
@@ -203,7 +188,7 @@ COLUMN customers HEADING 'CUSTOMERS' FORMAT 999,999
 COLUMN orders_per_customer HEADING 'ORDERS / CUSTOMER' FORMAT 990.00
 COLUMN aov HEADING 'AOV (RM)' FORMAT 999,990.99
 COLUMN net_sales HEADING 'NET SALES (RM)' FORMAT 999,999,990.99
-COLUMN tier_share_pct HEADING 'TIER SALES SHARE (%)' FORMAT 990.0
+COLUMN tier_share_pct HEADING 'TIER SALES SHARE (%)' FORMAT 990.00
 COLUMN top_channel HEADING 'TOP CHANNEL' FORMAT A14
 
 BREAK ON age_group SKIP 1 ON REPORT
@@ -213,22 +198,6 @@ TTITLE LEFT '+------------------------------------------------------------------
        CENTER 'DEMOGRAPHIC DRILL-DOWN - &p_tier TIER (&title_start_year-&title_end_year)' SKIP 1 -
        LEFT '+----------------------------------------------------------------------------------------------------------------------+' SKIP 1 -
        LEFT 'DATE: &run_dt' RIGHT 'PAGE:' FORMAT 999 SQL.PNO SKIP 2
-
--- ============================================================
--- DRILL-DOWN REPORT
--- Age group is calculated at the TRANSACTION DATE.
---
--- Example:
--- A customer aged 17 in 2020 and 23 in 2026 contributes 2020
--- transactions to <18 and later transactions to 18-25.
--- This matches historical demographic/channel analysis.
---
--- IMPORTANT:
--- Because one customer can cross an age-band boundary during
--- the selected period, CUSTOMER counts across age groups must
--- NOT be added together. Therefore only NET SALES is totalled
--- at the bottom of this drill-down report.
--- ============================================================
 
 WITH base AS (
     SELECT cd.customerID,
@@ -310,7 +279,7 @@ SELECT s.age_group,
            s.net_sales
            / NULLIF(SUM(s.net_sales) OVER (), 0)
            * 100,
-           1
+           2
        ) AS tier_share_pct,
        cr.salesChannel AS top_channel
 FROM summary s
