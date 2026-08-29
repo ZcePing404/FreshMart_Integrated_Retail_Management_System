@@ -425,7 +425,7 @@ PROMPT
 PROMPT DIRTY-DATA EXAMPLES AFTER TRANSFORMATION
 PROMPT ============================================================
 
-PROMPT --- Customer C02502: name cleaned, future DOB replaced ---
+PROMPT == Customer C02502: name cleaned, future DOB replaced ==
 SELECT customerID, customerName,
        TO_CHAR(dateOfBirth, 'DD-MON-YYYY') AS date_of_birth,
        membershipTier
@@ -433,23 +433,23 @@ FROM CUSTOMER_DIM
 WHERE customerID = 'C02502'
   AND is_current_flag = 'Y';
 
-PROMPT --- Branch B002: city spacing/case cleaned ---
+PROMPT == Branch B002: city spacing/case cleaned ==
 SELECT branchID, branchName, city, state
 FROM BRANCH_DIM
 WHERE branchID = 'B002';
 
-PROMPT --- Supplier SUP03: malformed email handled, city cleaned ---
+PROMPT == Supplier SUP03: malformed email handled, city cleaned ==
 SELECT supplierID, supplierName, supplierEmail, city, state
 FROM SUPPLIER_DIM
 WHERE supplierID = 'SUP03';
 
-PROMPT --- Staff S025: phone normalized ---
+PROMPT == Staff S025: phone normalized ==
 SELECT staffID, staffName, staffPhoneNum, role, branchID
 FROM STAFF_DIM
 WHERE staffID = 'S025'
   AND is_current_flag = 'Y';
 
-PROMPT --- Product P032: name cleaned ---
+PROMPT == Product P032: name cleaned ==
 SELECT productID, productName, categoryName, unitMeasure
 FROM PRODUCT_DIM
 WHERE productID = 'P032'
@@ -464,7 +464,7 @@ PROMPT
 PROMPT STAFF BUSINESS-RULE VALIDATION
 PROMPT ============================================================
 
-PROMPT --- Active manager/admin count at latest sales date: EXPECT 0 ROWS ---
+PROMPT == Active manager/admin count at latest sales date: EXPECT 0 ROWS ==
 
 WITH cutoff AS (
     SELECT MAX(dd.cal_date) cutoff_date
@@ -487,7 +487,7 @@ GROUP BY branchID
 HAVING SUM(CASE WHEN role = 'MANAGER' THEN 1 ELSE 0 END) <> 1
     OR SUM(CASE WHEN role = 'ADMIN' THEN 1 ELSE 0 END) <> 1;
 
-PROMPT --- 2026 downsized branch headcount targets ---
+PROMPT == 2026 downsized branch headcount targets ===
 
 WITH cutoff AS (
     SELECT MAX(dd.cal_date) cutoff_date
@@ -515,7 +515,7 @@ SELECT branchID, cashier_count, stock_count,
 FROM counts
 ORDER BY branchID;
 
-PROMPT --- Invalid staff dates: EXPECT 0 ---
+PROMPT == Invalid staff dates: EXPECT 0 ===
 SELECT COUNT(*) invalid_staff_dates,
        CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END result
 FROM STAFF_DIM
@@ -523,7 +523,7 @@ WHERE staffID <> 'UNKNOWN'
   AND resignedDate IS NOT NULL
   AND resignedDate < hireDate;
 
-PROMPT --- Sales outside staff employment / branch: EXPECT 0 FOR BOTH ---
+PROMPT == Sales outside staff employment / branch: EXPECT 0 FOR BOTH ===
 
 SELECT 'SALES OUTSIDE EMPLOYMENT' check_name, COUNT(*) issue_count,
        CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END result
@@ -542,7 +542,7 @@ JOIN BRANCH_DIM bd ON sf.branch_key = bd.branch_key
 WHERE sd.staffID <> 'UNKNOWN'
   AND sd.branchID <> bd.branchID;
 
-PROMPT --- Purchases outside staff employment / branch: EXPECT 0 FOR BOTH ---
+PROMPT == Purchases outside staff employment / branch: EXPECT 0 FOR BOTH ===
 
 SELECT 'PURCHASE OUTSIDE EMPLOYMENT' check_name, COUNT(*) issue_count,
        CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END result
