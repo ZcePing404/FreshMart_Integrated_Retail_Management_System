@@ -421,7 +421,7 @@ LEFT JOIN user_tables t
 ORDER BY e.seq_no;
 
 PROMPT
-PROMPT --- OLTP TABLE SUMMARY ---
+PROMPT == OLTP TABLE SUMMARY ==
 
 WITH expected AS (
 SELECT 1 AS seq_no, 'CUSTOMERS' AS table_name FROM dual

@@ -456,7 +456,7 @@ LEFT JOIN user_tables t ON t.table_name = e.table_name
 ORDER BY e.seq_no;
 
 PROMPT
-PROMPT --- FRESHMART OLAP TABLE SUMMARY ---
+PROMPT == FRESHMART OLAP TABLE SUMMARY ==
 
 WITH expected AS (
 SELECT 1 AS seq_no, 'DATE_DIM' AS table_name FROM dual
@@ -521,7 +521,7 @@ LEFT JOIN user_sequences s ON s.sequence_name = e.sequence_name
 ORDER BY e.seq_no;
 
 PROMPT
-PROMPT --- OLAP SEQUENCE SUMMARY ---
+PROMPT == OLAP SEQUENCE SUMMARY ==
 
 WITH expected AS (
 SELECT 1 AS seq_no, 'DATE_SEQ' AS sequence_name FROM dual

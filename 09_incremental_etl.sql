@@ -5,6 +5,7 @@ SET FEEDBACK ON
 SET VERIFY OFF
 SET PAGESIZE 200
 SET LINESIZE 220
+SET TAB OFF
 SET TIMING ON
 WHENEVER SQLERROR CONTINUE NONE
 
@@ -300,7 +301,7 @@ PROMPT
 PROMPT SCD2 CHANGE VERIFICATION
 PROMPT ============================================================
 
-PROMPT --- CUSTOMER_DIM: sample 2026 tier changes ---
+PROMPT == CUSTOMER_DIM: sample 2026 tier changes ==
 
 COLUMN "CUSTOMER_ID" FORMAT A12
 COLUMN "MEMBERSHIP_TIER" FORMAT A18
@@ -327,7 +328,7 @@ FROM CUSTOMER_DIM d
 JOIN sample_customer s ON s.customerID = d.customerID
 ORDER BY d.customerID, d.effective_start_date;
 
-PROMPT --- STAFF_DIM: known 2026 SCD2 changes ---
+PROMPT == STAFF_DIM: known 2026 SCD2 changes ==
 
 COLUMN "STAFF_ID" FORMAT A10
 COLUMN "ROLE" FORMAT A14
@@ -344,7 +345,7 @@ FROM STAFF_DIM
 WHERE staffID IN ('S003','S025','S019','S056','S063','S065')
 ORDER BY staffID, effective_start_date;
 
-PROMPT --- PRODUCT_DIM: sample 2026 price/cost versions ---
+PROMPT == PRODUCT_DIM: sample 2026 price/cost versions ==
 
 COLUMN "PRODUCT_ID" FORMAT A12
 
@@ -425,6 +426,33 @@ PROMPT
 PROMPT DIRTY-DATA EXAMPLES AFTER TRANSFORMATION
 PROMPT ============================================================
 
+-- Without COLUMN formatting these dimension rows print at their declared VARCHAR2 widths
+-- (up to 150 chars), so a single row wraps over three or four physical lines and the
+-- before/after comparison this section exists to show becomes unreadable. CLEAR COLUMNS
+-- first because COLUMN "ROLE" from the SCD2 section above resolves to the same name as the
+-- unquoted `role` selected here.
+
+CLEAR COLUMNS
+COLUMN customerID     FORMAT A12 HEADING 'Customer ID'
+COLUMN customerName   FORMAT A22 HEADING 'Customer Name'
+COLUMN date_of_birth  FORMAT A13 HEADING 'Date Of Birth'
+COLUMN membershipTier FORMAT A16 HEADING 'Membership Tier'
+COLUMN branchID       FORMAT A10 HEADING 'Branch ID'
+COLUMN branchName     FORMAT A20 HEADING 'Branch Name'
+COLUMN supplierID     FORMAT A11 HEADING 'Supplier ID'
+COLUMN supplierName   FORMAT A26 HEADING 'Supplier Name'
+COLUMN supplierEmail  FORMAT A28 HEADING 'Supplier Email'
+COLUMN staffID        FORMAT A9  HEADING 'Staff ID'
+COLUMN staffName      FORMAT A20 HEADING 'Staff Name'
+COLUMN staffPhoneNum  FORMAT A16 HEADING 'Phone'
+COLUMN role           FORMAT A14 HEADING 'Role'
+COLUMN productID      FORMAT A10 HEADING 'Product ID'
+COLUMN productName    FORMAT A20 HEADING 'Product Name'
+COLUMN categoryName   FORMAT A18 HEADING 'Category'
+COLUMN unitMeasure    FORMAT A13 HEADING 'Unit Measure'
+COLUMN city           FORMAT A16 HEADING 'City'
+COLUMN state          FORMAT A14 HEADING 'State'
+
 PROMPT == Customer C02502: name cleaned, future DOB replaced ==
 SELECT customerID, customerName,
        TO_CHAR(dateOfBirth, 'DD-MON-YYYY') AS date_of_birth,
@@ -455,6 +483,8 @@ FROM PRODUCT_DIM
 WHERE productID = 'P032'
   AND is_current_flag = 'Y';
 
+CLEAR COLUMNS
+
 
 -- ================================================================
 -- STAFF BUSINESS-RULE VALIDATION
@@ -463,6 +493,12 @@ WHERE productID = 'P032'
 PROMPT
 PROMPT STAFF BUSINESS-RULE VALIDATION
 PROMPT ============================================================
+
+-- Re-declared here rather than inherited: the dirty-data block above clears columns.
+COLUMN check_name  FORMAT A38
+COLUMN issue_count FORMAT 999999999
+COLUMN result      FORMAT A8
+COLUMN branchID    FORMAT A10 HEADING 'Branch ID'
 
 PROMPT == Active manager/admin count at latest sales date: EXPECT 0 ROWS ==
 
@@ -487,7 +523,7 @@ GROUP BY branchID
 HAVING SUM(CASE WHEN role = 'MANAGER' THEN 1 ELSE 0 END) <> 1
     OR SUM(CASE WHEN role = 'ADMIN' THEN 1 ELSE 0 END) <> 1;
 
-PROMPT == 2026 downsized branch headcount targets ===
+PROMPT == 2026 downsized branch headcount targets ==
 
 WITH cutoff AS (
     SELECT MAX(dd.cal_date) cutoff_date
@@ -515,7 +551,7 @@ SELECT branchID, cashier_count, stock_count,
 FROM counts
 ORDER BY branchID;
 
-PROMPT == Invalid staff dates: EXPECT 0 ===
+PROMPT == Invalid staff dates: EXPECT 0 ==
 SELECT COUNT(*) invalid_staff_dates,
        CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END result
 FROM STAFF_DIM
@@ -523,7 +559,7 @@ WHERE staffID <> 'UNKNOWN'
   AND resignedDate IS NOT NULL
   AND resignedDate < hireDate;
 
-PROMPT == Sales outside staff employment / branch: EXPECT 0 FOR BOTH ===
+PROMPT == Sales outside staff employment / branch: EXPECT 0 FOR BOTH ==
 
 SELECT 'SALES OUTSIDE EMPLOYMENT' check_name, COUNT(*) issue_count,
        CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END result
@@ -542,7 +578,7 @@ JOIN BRANCH_DIM bd ON sf.branch_key = bd.branch_key
 WHERE sd.staffID <> 'UNKNOWN'
   AND sd.branchID <> bd.branchID;
 
-PROMPT == Purchases outside staff employment / branch: EXPECT 0 FOR BOTH ===
+PROMPT == Purchases outside staff employment / branch: EXPECT 0 FOR BOTH ==
 
 SELECT 'PURCHASE OUTSIDE EMPLOYMENT' check_name, COUNT(*) issue_count,
        CASE WHEN COUNT(*) = 0 THEN 'PASS' ELSE 'FAIL' END result
