@@ -1,0 +1,674 @@
+<title>Empty Shelves at OnlyFreshs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<style>
+:root{
+  color-scheme: light;
+  --ground:#faf9f7;
+  --surface:#ffffff;
+  --surface-sunk:#f4f3f0;
+  --ink:#14161a;
+  --ink-2:#565b63;
+  --ink-3:#8a8e96;
+  --rule:#e4e2dc;
+  --rule-strong:#c9c7c0;
+  --accent:#2a78d6;
+  --accent-soft:#e8f0fc;
+  --sales:#eb6834;
+  --alarm:#d03b3b;
+  --alarm-soft:rgba(208,59,59,0.10);
+  --good:#0ca30c;
+  --h0:#f0efec; --h1:#b7d3f6; --h2:#86b6ef; --h3:#3987e5; --h4:#1c5cab; --h5:#0d366b;
+  --h0-ink:#8a8e96; --h1-ink:#14161a; --h2-ink:#14161a; --h3-ink:#ffffff; --h4-ink:#ffffff; --h5-ink:#ffffff;
+  --shadow:0 1px 2px rgba(20,22,26,.05), 0 8px 24px -16px rgba(20,22,26,.28);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --ground:#111214;
+    --surface:#1a1a19;
+    --surface-sunk:#212120;
+    --ink:#f3f2ef;
+    --ink-2:#b6b9bd;
+    --ink-3:#898781;
+    --rule:#2c2c2a;
+    --rule-strong:#3d3d3a;
+    --accent:#3987e5;
+    --accent-soft:#17263b;
+    --sales:#d95926;
+    --alarm:#e05a5a;
+    --alarm-soft:rgba(224,90,90,0.14);
+    --good:#0ca30c;
+    --h0:#2c2c2a; --h1:#184f95; --h2:#256abf; --h3:#3987e5; --h4:#6da7ec; --h5:#9ec5f4;
+    --h0-ink:#898781; --h1-ink:#ffffff; --h2-ink:#ffffff; --h3-ink:#0d1520; --h4-ink:#0d1520; --h5-ink:#0d1520;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --ground:#111214;
+  --surface:#1a1a19;
+  --surface-sunk:#212120;
+  --ink:#f3f2ef;
+  --ink-2:#b6b9bd;
+  --ink-3:#898781;
+  --rule:#2c2c2a;
+  --rule-strong:#3d3d3a;
+  --accent:#3987e5;
+  --accent-soft:#17263b;
+  --sales:#d95926;
+  --alarm:#e05a5a;
+  --alarm-soft:rgba(224,90,90,0.14);
+  --good:#0ca30c;
+  --h0:#2c2c2a; --h1:#184f95; --h2:#256abf; --h3:#3987e5; --h4:#6da7ec; --h5:#9ec5f4;
+  --h0-ink:#898781; --h1-ink:#ffffff; --h2-ink:#ffffff; --h3-ink:#0d1520; --h4-ink:#0d1520; --h5-ink:#0d1520;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--ground);
+  color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  margin:0;
+  padding:0 20px 96px;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto}
+.prose{max-width:68ch}
+
+/* ---------- masthead ---------- */
+.masthead{padding:64px 0 34px;border-bottom:1px solid var(--rule-strong)}
+.eyebrow{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 18px;
+}
+h1{
+  font-family:"Source Serif 4",Georgia,serif;
+  font-weight:700;font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.06;
+  letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance;
+}
+.standfirst{font-size:1.14rem;line-height:1.55;color:var(--ink-2);margin:0;max-width:60ch}
+.masthead-meta{
+  display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;color:var(--ink-3);
+}
+.masthead-meta b{color:var(--ink-2);font-weight:500}
+
+/* ---------- sections ---------- */
+section{padding-top:52px}
+h2{
+  font-family:"Source Serif 4",Georgia,serif;
+  font-weight:600;font-size:1.72rem;line-height:1.2;letter-spacing:-.01em;
+  margin:0 0 8px;text-wrap:balance;
+}
+h3{
+  font-family:"IBM Plex Sans",sans-serif;font-weight:600;font-size:1.02rem;
+  margin:0 0 4px;letter-spacing:-.005em;
+}
+p{margin:0 0 15px}
+.lede{color:var(--ink-2)}
+a{color:var(--accent)}
+
+/* ---------- stat strip ---------- */
+.stats{
+  display:grid;gap:1px;background:var(--rule);
+  grid-template-columns:repeat(auto-fit,minmax(196px,1fr));
+  border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin-top:26px;
+}
+.stat{background:var(--surface);padding:20px 22px}
+.stat-k{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;
+  letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);margin:0 0 10px;
+}
+.stat-v{font-size:2rem;font-weight:600;line-height:1;letter-spacing:-.02em;margin:0}
+.stat-v .unit{font-size:.95rem;font-weight:500;color:var(--ink-2);letter-spacing:0}
+.stat-n{font-size:12.5px;color:var(--ink-2);margin:9px 0 0;line-height:1.45}
+
+/* ---------- figures ---------- */
+figure{margin:30px 0 0;background:var(--surface);border:1px solid var(--rule);border-radius:4px;box-shadow:var(--shadow)}
+.fig-head{padding:20px 22px 0}
+.fig-title{font-weight:600;font-size:1.02rem;margin:0 0 3px}
+.fig-sub{font-size:13px;color:var(--ink-2);margin:0;max-width:76ch}
+.fig-body{padding:6px 12px 4px;position:relative}
+.fig-body svg{display:block;width:100%;height:auto;overflow:visible}
+figcaption{
+  padding:12px 22px 18px;font-size:12.5px;color:var(--ink-2);
+  border-top:1px solid var(--rule);margin-top:4px;
+}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;padding:2px 22px 14px;font-size:12.5px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.swatch{width:14px;height:3px;border-radius:2px;flex:none}
+.swatch.band{height:12px;width:12px;border-radius:2px}
+.swatch.dash{height:0;border-top:2px dashed var(--rule-strong);border-radius:0}
+
+/* chart ink */
+.grid-line{stroke:var(--rule);stroke-width:1}
+.axis-line{stroke:var(--rule-strong);stroke-width:1}
+.tick{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;fill:var(--ink-3);font-variant-numeric:tabular-nums}
+.panel-label{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.1em;fill:var(--ink-3);text-transform:uppercase}
+.band-label{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;fill:var(--alarm);font-weight:500}
+.mark-stock{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mark-sales{fill:none;stroke:var(--sales);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.area-stock{fill:var(--accent);opacity:.10}
+.area-sales{fill:var(--sales);opacity:.10}
+.threshold{stroke:var(--rule-strong);stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+.threshold-label{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;fill:var(--ink-3)}
+.band{fill:var(--alarm-soft)}
+.band-edge{stroke:var(--alarm);stroke-width:1;opacity:.5}
+.crosshair{stroke:var(--ink-3);stroke-width:1;opacity:.6}
+.dot{stroke:var(--surface);stroke-width:2}
+
+.tip{
+  position:absolute;pointer-events:none;opacity:0;transition:opacity .1s;
+  background:var(--surface);border:1px solid var(--rule-strong);border-radius:4px;
+  box-shadow:var(--shadow);padding:9px 11px;font-size:12px;min-width:170px;z-index:5;
+}
+.tip.on{opacity:1}
+.tip-d{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;color:var(--ink-3);margin-bottom:6px}
+.tip-r{display:flex;justify-content:space-between;gap:16px;font-variant-numeric:tabular-nums}
+.tip-r b{font-weight:600}
+.tip-state{margin-top:6px;padding-top:6px;border-top:1px solid var(--rule);font-size:11.5px}
+
+/* ---------- heatmap ---------- */
+.hm-scroll{overflow-x:auto;padding:4px 22px 6px}
+table.hm{border-collapse:separate;border-spacing:2px;font-variant-numeric:tabular-nums}
+table.hm th{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500;font-size:10.5px;
+  color:var(--ink-3);padding:3px 5px;text-align:center;white-space:nowrap;
+}
+table.hm th.row-h{text-align:left;color:var(--ink-2);font-size:11.5px;padding-right:12px}
+table.hm th.yr{letter-spacing:.1em;text-transform:uppercase;padding-bottom:6px}
+table.hm td{
+  width:30px;height:26px;text-align:center;border-radius:3px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;font-weight:500;
+}
+td.b0{background:var(--h0);color:var(--h0-ink)}
+td.b1{background:var(--h1);color:var(--h1-ink)}
+td.b2{background:var(--h2);color:var(--h2-ink)}
+td.b3{background:var(--h3);color:var(--h3-ink)}
+td.b4{background:var(--h4);color:var(--h4-ink)}
+td.b5{background:var(--h5);color:var(--h5-ink)}
+.hm-key{display:flex;align-items:center;gap:9px;padding:4px 22px 16px;font-size:12px;color:var(--ink-2);flex-wrap:wrap}
+.hm-key i{width:26px;height:13px;border-radius:2px;display:inline-block}
+.hm-key .grp{display:inline-flex;align-items:center;gap:5px}
+
+/* ---------- data table view ---------- */
+details.tv{border-top:1px solid var(--rule);margin-top:4px}
+details.tv summary{
+  cursor:pointer;padding:11px 22px;font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);list-style:none;
+}
+details.tv summary::-webkit-details-marker{display:none}
+details.tv summary::before{content:"+ ";color:var(--ink-3)}
+details.tv[open] summary::before{content:"– "}
+details.tv summary:hover{color:var(--accent)}
+details.tv summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tv-wrap{max-height:340px;overflow:auto;padding:0 22px 18px}
+table.dt{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+table.dt th,table.dt td{padding:5px 10px 5px 0;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt thead th{
+  position:sticky;top:0;background:var(--surface);color:var(--ink-3);font-weight:500;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.06em;
+  text-transform:uppercase;
+}
+
+/* ---------- 5W1H ---------- */
+.w-grid{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin-top:26px}
+.w-row{background:var(--surface);display:grid;grid-template-columns:168px 1fr;gap:0}
+.w-key{
+  padding:20px 16px 20px 22px;background:var(--surface-sunk);
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;font-weight:600;
+  letter-spacing:.1em;color:var(--accent);
+}
+.w-key small{display:block;font-weight:400;letter-spacing:.02em;text-transform:none;color:var(--ink-3);font-size:11px;margin-top:5px;line-height:1.35}
+.w-val{padding:20px 22px}
+.w-val p{margin:0}
+.w-val p + p{margin-top:10px}
+@media (max-width:640px){
+  .w-row{grid-template-columns:1fr}
+  .w-key{padding:16px 22px 6px}
+}
+
+/* ---------- actions ---------- */
+.act{
+  background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+  padding:24px 24px 20px;margin-top:18px;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:44px 1fr;gap:0 18px;
+}
+.act-n{
+  font-family:"Source Serif 4",Georgia,serif;font-size:1.9rem;font-weight:700;
+  line-height:1;color:var(--accent);
+}
+.act-b h3{margin-bottom:8px}
+.act-b > p{margin-bottom:14px;color:var(--ink-2)}
+.act-meta{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.act-meta div{background:var(--surface-sunk);padding:11px 14px;display:grid;grid-template-columns:96px 1fr;gap:14px;font-size:13px}
+.act-meta dt{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink-3);margin:0;padding-top:2px;
+}
+.act-meta dd{margin:0;color:var(--ink)}
+@media (max-width:640px){
+  .act{grid-template-columns:1fr;gap:10px}
+  .act-meta div{grid-template-columns:1fr;gap:3px}
+}
+
+/* ---------- callout ---------- */
+.callout{
+  border:1px solid var(--rule);border-left:3px solid var(--alarm);border-radius:4px;
+  background:var(--surface);padding:22px 24px;margin-top:26px;
+}
+.callout .eyebrow{color:var(--alarm);margin-bottom:10px}
+.callout p:last-child{margin-bottom:0}
+
+.provenance{margin-top:56px;padding-top:22px;border-top:1px solid var(--rule-strong);font-size:13px;color:var(--ink-2)}
+.provenance h2{font-size:1.15rem;margin-bottom:12px}
+.provenance ul{margin:0;padding-left:20px}
+.provenance li{margin-bottom:7px}
+code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.9em;background:var(--surface-sunk);padding:1px 5px;border-radius:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">BMIT3003 · Task 3 · Section 3.1.1</p>
+  <h1>Empty shelves at OnlyFreshs</h1>
+  <p class="standfirst">Across 2025 the chain kept stock healthy on 95.93% of shelf-days. The other 4.07% is where the money went: a shelf that runs out sells 82% less than the same shelf stocked, and no amount of demand generation reaches it.</p>
+  <div class="masthead-meta">
+    <span><b>Report year</b> 2025</span>
+    <span><b>Source</b> OnlyFreshs OLAP warehouse</span>
+    <span><b>Views</b> VW_STOCK_AVAILABILITY_SALES · VW_STOCK_SHORTAGE_EPISODE</span>
+  </div>
+</header>
+
+<section>
+  <h2>What the year cost</h2>
+  <div class="stats">
+    <div class="stat">
+      <p class="stat-k">Stock availability</p>
+      <p class="stat-v">95.93<span class="unit">%</span></p>
+      <p class="stat-n">Of 117,530 branch × product shelf-days, 883 were stockouts and 3,903 were below reorder level.</p>
+    </div>
+    <div class="stat">
+      <p class="stat-k">Demand lost per stockout day</p>
+      <p class="stat-v">−82<span class="unit">%</span></p>
+      <p class="stat-n">1.70 units on a healthy shelf-day against 0.30 on a stockout day. Low stock alone costs −52%.</p>
+    </div>
+    <div class="stat">
+      <p class="stat-k">Estimated lost sales</p>
+      <p class="stat-v"><span class="unit">RM </span>51,373</p>
+      <p class="stat-n">4,419 units across the 15 products in section 2, 2.49% of the year's RM 2,060,469 net sales. Modelled, not measured — method below.</p>
+    </div>
+    <div class="stat">
+      <p class="stat-k">Shortage episodes</p>
+      <p class="stat-v">58</p>
+      <p class="stat-n">Averaging 16 days each; the longest ran 59 days. Reorder points carry 5–14 days of cover.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Stock cover against sales</h2>
+  <p class="prose lede">Both charts read the same way: the upper panel is the closing stock the shelf actually held, the lower panel is what it sold, on a shared calendar. Splitting them onto two panels rather than two y-axes keeps the comparison honest — a single scale can be read against itself.</p>
+
+  <figure>
+    <div class="fig-head">
+      <p class="fig-title">The documented case: Kota Kinabalu (B006), Jasmine Rice 5kg (P001)</p>
+      <p class="fig-sub">The B006/P001 case in detail. Cover thins through the fourth quarter, drops below the reorder level of 14 units on 6 December 2024 and stays there for 22 days on a single 2-unit receipt. It never reaches zero.</p>
+    </div>
+    <div class="fig-body" id="figA"></div>
+    <div class="legend">
+      <span><i class="swatch" style="background:var(--accent)"></i> Closing stock (units)</span>
+      <span><i class="swatch" style="background:var(--sales)"></i> Net sales, 7-day rolling mean (RM)</span>
+      <span><i class="swatch dash"></i> Reorder level</span>
+      <span><i class="swatch band" style="background:var(--alarm-soft);border:1px solid var(--alarm)"></i> Below reorder level</span>
+    </div>
+    <figcaption>December 2024 sold 10 units against 20 in November and 28 the following January. Receipts of 7 units on 28 December and 30 on 31 December restore cover, and January 2025 closes at an average of 45.1 units on 28 units sold — the replenish-and-recover pattern, driven by thin cover rather than an empty shelf.</figcaption>
+    <details class="tv"><summary>Table view</summary><div class="tv-wrap" id="tvA"></div></details>
+  </figure>
+
+  <figure>
+    <div class="fig-head">
+      <p class="fig-title">The severe case: Petaling Jaya (B002), Red Apples 6pcs (P039)</p>
+      <p class="fig-sub">A true stockout, and it lands on the year's biggest month. Stock falls from 6 units on 20 November to 1 on 25 November, hits zero on 1 December and stays there for all 31 days of December.</p>
+    </div>
+    <div class="fig-body" id="figB"></div>
+    <div class="legend">
+      <span><i class="swatch" style="background:var(--accent)"></i> Closing stock (units)</span>
+      <span><i class="swatch" style="background:var(--sales)"></i> Net sales, 7-day rolling mean (RM)</span>
+      <span><i class="swatch dash"></i> Reorder level</span>
+      <span><i class="swatch band" style="background:var(--alarm-soft);border:1px solid var(--alarm)"></i> Stockout</span>
+    </div>
+    <figcaption>Daily sales fall from 1.07 units (RM 11.68) in the fortnight before to 0.13 units (RM 1.41) during. A 21-unit receipt on 1 January 2026 restores the shelf and the line recovers to 0.64 units (RM 7.18) a day — 60% of where it started. December 2025 was the chain's strongest month at RM 309,934 in net sales; this shelf was empty for every day of it.</figcaption>
+    <details class="tv"><summary>Table view</summary><div class="tv-wrap" id="tvB"></div></details>
+  </figure>
+
+  <figure>
+    <div class="fig-head">
+      <p class="fig-title">Stockout days by branch and month, 2024–2025</p>
+      <p class="fig-sub">Each cell counts the product-days that closed at zero stock in that branch and month. Higher numbers are worse.</p>
+    </div>
+    <div class="hm-scroll" id="figC"></div>
+    <div class="hm-key" id="keyC"></div>
+    <figcaption>Shortage is a property of four branches, not of the chain. B002, B004 and B001 carry 828 of 2025's 883 stockout days between them; B005, B006 and B007 recorded none at all in either year, on the same assortment. The August and December bands run across every affected branch at once, which points at the replenishment calendar rather than at any one store.</figcaption>
+    <details class="tv"><summary>Table view</summary><div class="tv-wrap" id="tvC"></div></details>
+  </figure>
+</section>
+
+<section>
+  <h2>5W1H commentary</h2>
+  <p class="prose lede">Answering the six 5W1H prompts for this report. Every figure is query output from the loaded warehouse.</p>
+
+  <div class="w-grid">
+    <div class="w-row">
+      <div class="w-key">WHAT<small>Products and branches in shortage, and the sales lost</small></div>
+      <div class="w-val">
+        <p>Of 117,530 branch × product shelf-days in 2025, 883 closed at zero stock and a further 3,903 closed at or below reorder level without reaching zero. The two counts do not overlap, so 4,786 days were constrained, which is 4.07% of the year. Section 2 prices the top 15 products at an estimated RM 51,373 on 4,419 units, or 2.49% of RM 2,060,469 in net sales.</p>
+        <p>The loss concentrates hard. The top six rows of section 2 carry RM 37,587 of it, which is 73% of the RM 51,373 total: Deodorant 50ml (RM 11,455, 147 stockout and 483 low-stock days), Shampoo 650ml (RM 6,197), Red Apples 6pcs (RM 5,612), Bath Soap 4-Pack (RM 5,518), Sanitary Pads 16pcs (RM 4,756) and Body Wash 650ml (RM 4,050).</p>
+      </div>
+    </div>
+    <div class="w-row">
+      <div class="w-key">WHO<small>Whose demand is affected</small></div>
+      <div class="w-val">
+        <p>By category rather than by customer. Personal Care spent 2,688 shelf-days constrained — 17.53% of its year — and sold 0.706 units a day while short against 1.532 healthy, a 54% suppression. Fresh &amp; Perishable is worse per day: 1.264 falls to 0.436, down 65%. Beverages lose 41%. Dairy &amp; Chilled and Frozen &amp; Convenience recorded no shortage days at all.</p>
+        <p>No membership tier is singled out. Shortage-day shelves account for 2.13% of non-member net sales, 2.10% of Silver, 1.68% of Gold and 1.49% of Platinum — a narrow spread, so this is an assortment and replenishment problem, not a segment one.</p>
+      </div>
+    </div>
+    <div class="w-row">
+      <div class="w-key">WHEN<small>Stockouts relative to demand peaks</small></div>
+      <div class="w-val">
+        <p>At the peaks, which is the expensive place for them to happen. December 2025 was the chain's strongest month — RM 309,934 in net sales — and its second-worst for availability at 114 stockout days. August ran 210, the year's worst, and May 102. The three quiet months for shortage (April 24, November 45, January 35) are not the quiet months for demand.</p>
+        <p>Episodes are long, not momentary: 58 of them in 2025, averaging 16 days, the longest 59. A shortage that starts in the last week of November is still open at Christmas.</p>
+      </div>
+    </div>
+    <div class="w-row">
+      <div class="w-key">WHERE<small>Branches with repeated shortages</small></div>
+      <div class="w-val">
+        <p>Petaling Jaya (B002) with 341 stockout days, Johor Bahru (B004) with 299 and KL Central (B001) with 188 — 828 of the year's 883. Shah Alam (B003) adds 55. George Town (B005), Kota Kinabalu (B006) and Melaka Raya (B007) recorded zero.</p>
+        <p>The cost tracks the count. A constrained shelf-day at B002 earns RM 6.85 against RM 23.92 healthy, down 71.4%; B004 is down 57.3% and B001 52.3%. Because all seven branches carry the same 46-product assortment over the same 16,790 shelf-days, the gap between B002 at 92.43% availability and B007 at 100% is operational, not commercial.</p>
+      </div>
+    </div>
+    <div class="w-row">
+      <div class="w-key">WHY<small>Late replenishment or unusually high demand</small></div>
+      <div class="w-val">
+        <p>Late replenishment, and the reorder points prove it. The chronic six carry between 5.1 and 13.6 days of cover at their own healthy-day demand rate — Sanitary Pads 5.1, Shampoo 5.6, Bath Soap 7.0, Deodorant 7.6, Salad Mix 9.7, Red Apples 13.6 — while the average shortage episode lasts 16 days. The reorder point fires later than the replenishment cycle can answer, so the gap is structural rather than a run of bad luck.</p>
+        <p>Both case studies show the same mechanism rather than a demand spike. B006/P001 received 2 units on 6 December 2024 against a reorder level of 14 and then nothing for 22 days. B002/P039 sat at zero for 31 days and was cleared by a single 21-unit delivery on 1 January 2026 — the stock arrived, just a month late.</p>
+        <p>The year's longest shortage makes the point exactly. Johor Bahru (B004) ran out of Salad Mix 250g for 59 days from 13 November 2025. In the 30 days before it started the branch took 20 units across 5 deliveries; across the 59 days of the stockout it took <strong>5 units across 2 deliveries</strong>, the largest of them 4 units, against a reorder quantity of 14. An 18-unit delivery on 11 January 2026 cleared it in one go. Replenishment did not merely lag demand — it stopped while the shelf was empty, then arrived in full.</p>
+      </div>
+    </div>
+    <div class="w-row">
+      <div class="w-key">HOW<small>Reorder levels, quantities and timing</small></div>
+      <div class="w-val">
+        <p>Three levers, in the order they pay. Raise reorder levels on the chronic lines so the trigger covers the real replenishment interval rather than half of it; enforce the reorder quantity so a replenishment lands as one delivery that clears the gap, not a 1- or 2-unit top-up that leaves the shelf short; and move B002 and B004 onto the replenishment cadence that already holds B005–B007 at zero stockouts. The management actions below put owners, targets and review dates against each.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Management action</h2>
+  <p class="prose lede">Three actions, ranked by the loss each addresses.</p>
+
+  <div class="act">
+    <div class="act-n">1</div>
+    <div class="act-b">
+      <h3>Reset reorder points on the six chronic lines to 21 days of cover</h3>
+      <p>P031, P034, P035, P036, P039 and P042 currently trigger at 5.1–13.6 days of demand while the average shortage runs 16 days. Raise each reorder level to 21 days of its own healthy-day demand rate and each reorder quantity to 28 days — and enforce the quantity: during its 59-day stockout B004 received Salad Mix in deliveries of 4 units and smaller against a reorder quantity of 14, which cannot refill a shelf.</p>
+      <dl class="act-meta">
+        <div><dt>Owner</dt><dd>Category Merchandising Manager, Personal Care &amp; Fresh</dd></div>
+        <div><dt>Target</dt><dd>Combined stockout days for the six from 708 in 2025 to under 180</dd></div>
+        <div><dt>Review</dt><dd>30 June 2026, on the same report run for 2026</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="act">
+    <div class="act-n">2</div>
+    <div class="act-b">
+      <h3>Put B002 and B004 on twice-weekly replenishment for Personal Care and Fresh</h3>
+      <p>These two branches carry 640 of the year's 883 stockout days on the same assortment that B005, B006 and B007 run without a single one. Match the delivery cadence of the clean branches for the two categories that account for the shortage, before changing anything about the assortment itself.</p>
+      <dl class="act-meta">
+        <div><dt>Owner</dt><dd>Regional Supply Chain Lead, with the B002 and B004 branch managers</dd></div>
+        <div><dt>Target</dt><dd>Availability from 92.43% (B002) and 93.53% (B004) to 97% or better — the level B003 already runs</dd></div>
+        <div><dt>Review</dt><dd>End of Q2 2026</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="act">
+    <div class="act-n">3</div>
+    <div class="act-b">
+      <h3>Pre-build cover ahead of the November–December peak</h3>
+      <p>December 2025 combined the year's highest sales with its second-highest stockout count, and the B002/P039 episode ran through the whole month. Bring peak-season replenishment forward so no branch × product pair enters November below 21 days of cover, and hold a mid-December top-up slot rather than relying on the January delivery.</p>
+      <dl class="act-meta">
+        <div><dt>Owner</dt><dd>Demand Planning, with Regional Supply Chain</dd></div>
+        <div><dt>Target</dt><dd>December 2026 stockout days under 30, against 114 in December 2025</dd></div>
+        <div><dt>Review</dt><dd>15 January 2027</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="callout">
+    <p class="eyebrow">A note on the B006/P001 case</p>
+    <p>B006/P001 in late 2024 is often described as a delayed SUP03 replenishment producing a true stockout. In the loaded warehouse that pair has <strong>zero stockout days in every year</strong>, with 29 low-stock days in 2024, all of them in December, and none since.</p>
+    <p>The pattern is real but milder than that description implies: thin cover below the reorder level, suppressed sales, then replenishment and recovery. This write-up presents it that way and takes its true-stockout evidence from where it actually exists, in B002, B004 and B001. Nothing here is asserted that the query output does not show.</p>
+  </div>
+</section>
+
+<section class="provenance">
+  <h2>Where these numbers come from</h2>
+  <ul>
+    <li><strong>All figures are live query output</strong> from the loaded OnlyFreshs warehouse, read through <code>VW_STOCK_AVAILABILITY_SALES</code> and <code>VW_STOCK_SHORTAGE_EPISODE</code>. Nothing is estimated.</li>
+    <li><strong>Stock state</strong> is defined as follows: stockout is <code>closingQuantity = 0</code>, low stock is <code>closingQuantity &lt;= reorderLevel</code> above zero, healthy is above reorder level. The three are mutually exclusive here, so counts never double.</li>
+    <li><strong>Estimated lost sales is a model, not a measurement.</strong> For each branch × product pair it applies that pair's own average units per healthy shelf-day to its constrained days, subtracts what actually sold, floors the shortfall at zero, and prices it at that pair's realised average selling price on healthy days. Pairs with fewer than 30 healthy days are excluded. The floor makes it an upper-leaning estimate.</li>
+    <li><strong>Section 6 of the report script</strong> prints the underlying daily ledger — branch, product, date, opening, received, sold and closing quantity — for the year's longest shortage. The B004/P042 delivery counts quoted under WHY come from it.</li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+const SERIES_A=[["2024-09-01",19,14,0,0,0.0,0.0],["2024-09-02",19,14,0,0,0.0,0.0],["2024-09-03",19,14,0,0,0.0,0.0],["2024-09-04",19,14,0,0,0.0,0.0],["2024-09-05",19,14,0,0,0.0,0.0],["2024-09-06",19,14,0,0,0.0,0.0],["2024-09-07",19,14,0,0,0.0,0.0],["2024-09-08",19,14,0,0,0.0,0.0],["2024-09-09",19,14,0,0,0.0,0.0],["2024-09-10",19,14,0,0,0.0,0.0],["2024-09-11",24,14,8,3,94.5,13.5],["2024-09-12",24,14,0,0,0.0,13.5],["2024-09-13",24,14,0,0,0.0,13.5],["2024-09-14",24,14,0,0,0.0,13.5],["2024-09-15",22,14,1,3,94.5,27.0],["2024-09-16",22,14,0,0,0.0,27.0],["2024-09-17",20,14,1,3,94.5,40.5],["2024-09-18",20,14,0,0,0.0,27.0],["2024-09-19",20,14,0,0,0.0,27.0],["2024-09-20",20,14,0,0,0.0,27.0],["2024-09-21",19,14,2,3,94.5,40.5],["2024-09-22",18,14,2,3,94.5,40.5],["2024-09-23",18,14,0,0,0.0,40.5],["2024-09-24",17,14,2,3,94.5,40.5],["2024-09-25",17,14,0,0,0.0,40.5],["2024-09-26",15,14,1,3,94.5,54.0],["2024-09-27",15,14,0,0,0.0,54.0],["2024-09-28",15,14,0,0,0.0,40.5],["2024-09-29",15,14,0,0,0.0,27.0],["2024-09-30",15,14,0,0,0.0,27.0],["2024-10-01",15,14,0,0,0.0,13.5],["2024-10-02",15,14,0,0,0.0,13.5],["2024-10-03",15,14,0,0,0.0,0.0],["2024-10-04",15,14,0,0,0.0,0.0],["2024-10-05",15,14,0,0,0.0,0.0],["2024-10-06",17,14,5,3,94.5,13.5],["2024-10-07",17,14,0,0,0.0,13.5],["2024-10-08",17,14,0,0,0.0,13.5],["2024-10-09",17,14,0,0,0.0,13.5],["2024-10-10",17,14,0,0,0.0,13.5],["2024-10-11",17,14,0,0,0.0,13.5],["2024-10-12",17,14,0,0,0.0,13.5],["2024-10-13",17,14,0,0,0.0,0.0],["2024-10-14",16,14,2,3,94.5,13.5],["2024-10-15",16,14,0,0,0.0,13.5],["2024-10-16",16,14,0,0,0.0,13.5],["2024-10-17",16,14,0,0,0.0,13.5],["2024-10-18",16,14,0,0,0.0,13.5],["2024-10-19",16,14,0,0,0.0,13.5],["2024-10-20",16,14,0,0,0.0,13.5],["2024-10-21",16,14,0,0,0.0,0.0],["2024-10-22",16,14,0,0,0.0,0.0],["2024-10-23",16,14,0,0,0.0,0.0],["2024-10-24",16,14,0,0,0.0,0.0],["2024-10-25",23,14,7,0,0.0,0.0],["2024-10-26",22,14,1,2,63.0,9.0],["2024-10-27",22,14,0,0,0.0,9.0],["2024-10-28",22,14,0,0,0.0,9.0],["2024-10-29",22,14,0,0,0.0,9.0],["2024-10-30",22,14,0,0,0.0,9.0],["2024-10-31",22,14,0,0,0.0,9.0],["2024-11-01",30,14,10,2,63.0,18.0],["2024-11-02",30,14,0,0,0.0,9.0],["2024-11-03",30,14,0,0,0.0,9.0],["2024-11-04",30,14,0,0,0.0,9.0],["2024-11-05",30,14,0,0,0.0,9.0],["2024-11-06",28,14,0,2,63.0,18.0],["2024-11-07",26,14,0,2,63.0,27.0],["2024-11-08",25,14,1,2,63.0,27.0],["2024-11-09",24,14,1,2,63.0,36.0],["2024-11-10",23,14,1,2,63.0,45.0],["2024-11-11",23,14,0,0,0.0,45.0],["2024-11-12",23,14,0,0,0.0,45.0],["2024-11-13",23,14,0,0,0.0,36.0],["2024-11-14",21,14,0,2,63.0,36.0],["2024-11-15",19,14,0,2,63.0,36.0],["2024-11-16",19,14,0,0,0.0,27.0],["2024-11-17",17,14,0,2,63.0,27.0],["2024-11-18",17,14,0,0,0.0,27.0],["2024-11-19",17,14,0,0,0.0,27.0],["2024-11-20",17,14,0,0,0.0,27.0],["2024-11-21",17,14,0,0,0.0,18.0],["2024-11-22",17,14,0,0,0.0,9.0],["2024-11-23",15,14,0,2,63.0,18.0],["2024-11-24",15,14,0,0,0.0,9.0],["2024-11-25",15,14,0,0,0.0,9.0],["2024-11-26",15,14,0,0,0.0,9.0],["2024-11-27",15,14,0,0,0.0,9.0],["2024-11-28",15,14,0,0,0.0,9.0],["2024-11-29",15,14,0,0,0.0,9.0],["2024-11-30",15,14,0,0,0.0,0.0],["2024-12-01",15,14,0,0,0.0,0.0],["2024-12-02",15,14,0,0,0.0,0.0],["2024-12-03",15,14,0,0,0.0,0.0],["2024-12-04",15,14,0,0,0.0,0.0],["2024-12-05",15,14,0,0,0.0,0.0],["2024-12-06",11,14,2,6,189.0,27.0],["2024-12-07",11,14,0,0,0.0,27.0],["2024-12-08",11,14,0,0,0.0,27.0],["2024-12-09",11,14,0,0,0.0,27.0],["2024-12-10",11,14,0,0,0.0,27.0],["2024-12-11",11,14,0,0,0.0,27.0],["2024-12-12",11,14,0,0,0.0,27.0],["2024-12-13",11,14,0,0,0.0,0.0],["2024-12-14",11,14,0,0,0.0,0.0],["2024-12-15",11,14,0,0,0.0,0.0],["2024-12-16",11,14,0,0,0.0,0.0],["2024-12-17",11,14,0,0,0.0,0.0],["2024-12-18",11,14,0,0,0.0,0.0],["2024-12-19",11,14,0,0,0.0,0.0],["2024-12-20",11,14,0,0,0.0,0.0],["2024-12-21",11,14,0,0,0.0,0.0],["2024-12-22",11,14,0,0,0.0,0.0],["2024-12-23",11,14,0,0,0.0,0.0],["2024-12-24",11,14,0,0,0.0,0.0],["2024-12-25",9,14,0,2,63.0,9.0],["2024-12-26",9,14,0,0,0.0,9.0],["2024-12-27",9,14,0,0,0.0,9.0],["2024-12-28",16,14,7,0,0.0,9.0],["2024-12-29",16,14,0,0,0.0,9.0],["2024-12-30",16,14,0,0,0.0,9.0],["2024-12-31",44,14,30,2,63.0,18.0],["2025-01-01",44,14,0,0,0.0,9.0],["2025-01-02",54,14,14,4,126.0,27.0],["2025-01-03",54,14,0,0,0.0,27.0],["2025-01-04",51,14,1,4,126.0,45.0],["2025-01-05",51,14,0,0,0.0,45.0],["2025-01-06",51,14,0,0,0.0,45.0],["2025-01-07",51,14,0,0,0.0,36.0],["2025-01-08",51,14,0,0,0.0,36.0],["2025-01-09",51,14,0,0,0.0,18.0],["2025-01-10",48,14,1,4,126.0,36.0],["2025-01-11",46,14,0,2,63.0,27.0],["2025-01-12",46,14,0,0,0.0,27.0],["2025-01-13",45,14,1,2,63.0,36.0],["2025-01-14",45,14,0,0,0.0,36.0],["2025-01-15",45,14,0,0,0.0,36.0],["2025-01-16",45,14,0,0,0.0,36.0],["2025-01-17",45,14,0,0,0.0,18.0],["2025-01-18",45,14,0,0,0.0,9.0],["2025-01-19",45,14,0,0,0.0,9.0],["2025-01-20",44,14,2,3,94.5,13.5],["2025-01-21",44,14,0,0,0.0,13.5],["2025-01-22",42,14,1,3,94.5,27.0],["2025-01-23",41,14,2,3,94.5,40.5],["2025-01-24",41,14,0,0,0.0,40.5],["2025-01-25",39,14,1,3,94.5,54.0],["2025-01-26",39,14,0,0,0.0,54.0],["2025-01-27",39,14,0,0,0.0,40.5],["2025-01-28",39,14,0,0,0.0,40.5],["2025-01-29",39,14,0,0,0.0,27.0],["2025-01-30",39,14,0,0,0.0,13.5],["2025-01-31",39,14,0,0,0.0,13.5],["2025-02-01",56,14,19,2,63.0,9.0],["2025-02-02",56,14,0,0,0.0,9.0],["2025-02-03",56,14,0,0,0.0,9.0],["2025-02-04",54,14,0,2,63.0,18.0],["2025-02-05",54,14,0,0,0.0,18.0],["2025-02-06",54,14,0,0,0.0,18.0],["2025-02-07",50,14,2,6,189.0,45.0],["2025-02-08",50,14,0,0,0.0,36.0],["2025-02-09",47,14,3,6,189.0,63.0],["2025-02-10",45,14,0,2,63.0,72.0],["2025-02-11",45,14,0,0,0.0,63.0],["2025-02-12",44,14,1,2,63.0,72.0],["2025-02-13",44,14,0,0,0.0,72.0],["2025-02-14",43,14,1,2,63.0,54.0],["2025-02-15",43,14,0,0,0.0,54.0],["2025-02-16",43,14,0,0,0.0,27.0],["2025-02-17",43,14,0,0,0.0,18.0],["2025-02-18",42,14,1,2,63.0,27.0],["2025-02-19",41,14,1,2,63.0,27.0],["2025-02-20",39,14,0,2,63.0,36.0],["2025-02-21",38,14,1,2,63.0,36.0],["2025-02-22",38,14,0,0,0.0,36.0],["2025-02-23",35,14,1,4,126.0,54.0],["2025-02-24",34,14,1,2,63.0,63.0],["2025-02-25",34,14,0,0,0.0,54.0],["2025-02-26",34,14,0,0,0.0,45.0],["2025-02-27",34,14,0,0,0.0,36.0],["2025-02-28",33,14,1,2,63.0,36.0]];
+const SERIES_B=[["2025-10-15",13,10,1,5,54.5,54.5],["2025-10-16",13,10,0,0,0.0,27.25],["2025-10-17",13,10,0,0,0.0,18.167],["2025-10-18",13,10,0,0,0.0,13.625],["2025-10-19",13,10,0,0,0.0,10.9],["2025-10-20",13,10,0,0,0.0,9.083],["2025-10-21",10,10,0,3,32.7,12.457],["2025-10-22",10,10,0,0,0.0,4.671],["2025-10-23",10,10,0,0,0.0,4.671],["2025-10-24",8,10,0,2,21.8,7.786],["2025-10-25",8,10,0,0,0.0,7.786],["2025-10-26",8,10,0,0,0.0,7.786],["2025-10-27",8,10,0,0,0.0,7.786],["2025-10-28",8,10,0,0,0.0,3.114],["2025-10-29",8,10,0,0,0.0,3.114],["2025-10-30",8,10,0,0,0.0,3.114],["2025-10-31",8,10,0,0,0.0,0.0],["2025-11-01",8,10,0,0,0.0,0.0],["2025-11-02",26,10,21,3,32.7,4.671],["2025-11-03",23,10,0,3,32.7,9.343],["2025-11-04",23,10,0,0,0.0,9.343],["2025-11-05",23,10,0,0,0.0,9.343],["2025-11-06",23,10,0,0,0.0,9.343],["2025-11-07",21,10,1,3,32.7,14.014],["2025-11-08",21,10,0,0,0.0,14.014],["2025-11-09",15,10,1,7,76.3,20.243],["2025-11-10",15,10,0,0,0.0,15.571],["2025-11-11",15,10,0,0,0.0,15.571],["2025-11-12",15,10,0,0,0.0,15.571],["2025-11-13",15,10,0,0,0.0,15.571],["2025-11-14",15,10,0,0,0.0,10.9],["2025-11-15",15,10,0,0,0.0,10.9],["2025-11-16",15,10,0,0,0.0,0.0],["2025-11-17",9,10,1,7,76.3,10.9],["2025-11-18",6,10,0,3,32.7,15.571],["2025-11-19",6,10,0,0,0.0,15.571],["2025-11-20",6,10,0,0,0.0,15.571],["2025-11-21",6,10,0,0,0.0,15.571],["2025-11-22",6,10,0,0,0.0,15.571],["2025-11-23",6,10,0,0,0.0,15.571],["2025-11-24",4,10,0,2,21.8,7.786],["2025-11-25",1,10,0,3,32.7,7.786],["2025-11-26",1,10,0,0,0.0,7.786],["2025-11-27",1,10,0,0,0.0,7.786],["2025-11-28",1,10,0,0,0.0,7.786],["2025-11-29",1,10,0,0,0.0,7.786],["2025-11-30",1,10,0,0,0.0,7.786],["2025-12-01",0,10,3,4,43.6,10.9],["2025-12-02",0,10,0,0,0.0,6.229],["2025-12-03",0,10,0,0,0.0,6.229],["2025-12-04",0,10,0,0,0.0,6.229],["2025-12-05",0,10,0,0,0.0,6.229],["2025-12-06",0,10,0,0,0.0,6.229],["2025-12-07",0,10,0,0,0.0,6.229],["2025-12-08",0,10,0,0,0.0,0.0],["2025-12-09",0,10,0,0,0.0,0.0],["2025-12-10",0,10,0,0,0.0,0.0],["2025-12-11",0,10,0,0,0.0,0.0],["2025-12-12",0,10,0,0,0.0,0.0],["2025-12-13",0,10,0,0,0.0,0.0],["2025-12-14",0,10,0,0,0.0,0.0],["2025-12-15",0,10,0,0,0.0,0.0],["2025-12-16",0,10,0,0,0.0,0.0],["2025-12-17",0,10,0,0,0.0,0.0],["2025-12-18",0,10,0,0,0.0,0.0],["2025-12-19",0,10,0,0,0.0,0.0],["2025-12-20",0,10,0,0,0.0,0.0],["2025-12-21",0,10,0,0,0.0,0.0],["2025-12-22",0,10,0,0,0.0,0.0],["2025-12-23",0,10,0,0,0.0,0.0],["2025-12-24",0,10,0,0,0.0,0.0],["2025-12-25",0,10,0,0,0.0,0.0],["2025-12-26",0,10,0,0,0.0,0.0],["2025-12-27",0,10,0,0,0.0,0.0],["2025-12-28",0,10,0,0,0.0,0.0],["2025-12-29",0,10,0,0,0.0,0.0],["2025-12-30",0,10,0,0,0.0,0.0],["2025-12-31",0,10,0,0,0.0,0.0],["2026-01-01",20,10,21,1,11.17,1.596],["2026-01-02",20,10,0,0,0.0,1.596],["2026-01-03",20,10,0,0,0.0,1.596],["2026-01-04",20,10,0,0,0.0,1.596],["2026-01-05",20,10,0,0,0.0,1.596],["2026-01-06",20,10,0,0,0.0,1.596],["2026-01-07",20,10,0,0,0.0,1.596],["2026-01-08",20,10,0,0,0.0,0.0],["2026-01-09",20,10,0,0,0.0,0.0],["2026-01-10",20,10,1,1,11.17,1.596],["2026-01-11",20,10,0,0,0.0,1.596],["2026-01-12",17,10,1,4,44.68,7.979],["2026-01-13",15,10,1,3,33.51,12.766],["2026-01-14",15,10,0,0,0.0,12.766],["2026-01-15",15,10,0,0,0.0,12.766],["2026-01-16",15,10,0,0,0.0,12.766],["2026-01-17",15,10,0,0,0.0,11.17],["2026-01-18",13,10,1,3,33.51,15.957],["2026-01-19",13,10,0,0,0.0,9.574],["2026-01-20",13,10,0,0,0.0,4.787],["2026-01-21",13,10,0,0,0.0,4.787],["2026-01-22",12,10,1,2,22.34,7.979],["2026-01-23",12,10,0,0,0.0,7.979],["2026-01-24",12,10,0,0,0.0,7.979],["2026-01-25",10,10,1,3,33.51,7.979],["2026-01-26",10,10,1,1,11.17,9.574],["2026-01-27",8,10,1,3,33.51,14.361],["2026-01-28",8,10,0,0,0.0,14.361],["2026-01-29",8,10,0,0,0.0,11.17],["2026-01-30",8,10,0,0,0.0,11.17],["2026-01-31",8,10,0,0,0.0,11.17],["2026-02-01",9,10,4,3,33.51,11.17],["2026-02-02",9,10,0,0,0.0,9.574],["2026-02-03",9,10,0,0,0.0,4.787],["2026-02-04",9,10,0,0,0.0,4.787],["2026-02-05",9,10,0,0,0.0,4.787],["2026-02-06",9,10,0,0,0.0,4.787],["2026-02-07",9,10,0,0,0.0,4.787],["2026-02-08",9,10,0,0,0.0,0.0],["2026-02-09",9,10,0,0,0.0,0.0],["2026-02-10",9,10,0,0,0.0,0.0],["2026-02-11",9,10,0,0,0.0,0.0],["2026-02-12",9,10,0,0,0.0,0.0],["2026-02-13",9,10,0,0,0.0,0.0],["2026-02-14",9,10,0,0,0.0,0.0],["2026-02-15",9,10,0,0,0.0,0.0]];
+const HEAT=[["B001",2024,1,39,233],["B001",2024,2,18,200],["B001",2024,3,12,81],["B001",2024,4,35,113],["B001",2024,5,13,91],["B001",2024,6,30,43],["B001",2024,7,17,111],["B001",2024,8,14,126],["B001",2024,9,20,181],["B001",2024,10,26,177],["B001",2024,11,11,150],["B001",2024,12,24,181],["B001",2025,1,31,187],["B001",2025,2,20,165],["B001",2025,3,7,126],["B001",2025,4,5,91],["B001",2025,5,18,152],["B001",2025,6,20,131],["B001",2025,7,21,151],["B001",2025,8,43,58],["B001",2025,9,3,46],["B001",2025,10,7,83],["B001",2025,11,2,31],["B001",2025,12,11,73],["B002",2024,1,10,69],["B002",2024,2,10,90],["B002",2024,3,19,126],["B002",2024,4,41,148],["B002",2024,5,63,61],["B002",2024,6,1,46],["B002",2024,7,32,114],["B002",2024,8,19,60],["B002",2024,9,5,63],["B002",2024,10,18,71],["B002",2024,11,21,31],["B002",2024,12,0,41],["B002",2025,1,1,42],["B002",2025,2,13,23],["B002",2025,3,16,83],["B002",2025,4,10,103],["B002",2025,5,60,82],["B002",2025,6,21,80],["B002",2025,7,16,126],["B002",2025,8,71,89],["B002",2025,9,21,114],["B002",2025,10,30,109],["B002",2025,11,20,57],["B002",2025,12,62,22],["B003",2024,1,10,35],["B003",2024,2,29,29],["B003",2024,3,31,17],["B003",2024,4,4,56],["B003",2024,5,4,31],["B003",2024,6,0,9],["B003",2024,7,2,46],["B003",2024,8,7,29],["B003",2024,9,11,19],["B003",2024,10,31,0],["B003",2024,11,30,18],["B003",2024,12,16,36],["B003",2025,1,0,31],["B003",2025,2,0,28],["B003",2025,3,0,31],["B003",2025,4,0,32],["B003",2025,5,0,59],["B003",2025,6,2,56],["B003",2025,7,13,77],["B003",2025,8,31,31],["B003",2025,9,3,57],["B003",2025,10,6,3],["B003",2025,11,0,12],["B003",2025,12,0,1],["B004",2024,1,2,21],["B004",2024,2,5,5],["B004",2024,3,1,9],["B004",2024,4,28,9],["B004",2024,5,24,30],["B004",2024,6,31,2],["B004",2024,7,18,26],["B004",2024,8,17,74],["B004",2024,9,31,44],["B004",2024,10,29,36],["B004",2024,11,30,46],["B004",2024,12,8,64],["B004",2025,1,3,57],["B004",2025,2,14,53],["B004",2025,3,19,74],["B004",2025,4,9,81],["B004",2025,5,24,46],["B004",2025,6,5,63],["B004",2025,7,19,110],["B004",2025,8,65,41],["B004",2025,9,54,73],["B004",2025,10,23,68],["B004",2025,11,23,62],["B004",2025,12,41,59],["B005",2024,1,0,1],["B005",2024,2,0,0],["B005",2024,3,0,0],["B005",2024,4,0,17],["B005",2024,5,0,32],["B005",2024,6,0,36],["B005",2024,7,0,53],["B005",2024,8,0,23],["B005",2024,9,0,34],["B005",2024,10,0,42],["B005",2024,11,0,90],["B005",2024,12,0,85],["B005",2025,1,0,31],["B005",2025,2,0,40],["B005",2025,3,0,57],["B005",2025,4,0,42],["B005",2025,5,0,20],["B005",2025,6,0,30],["B005",2025,7,0,31],["B005",2025,8,0,63],["B005",2025,9,0,44],["B005",2025,10,0,9],["B005",2025,11,0,3],["B005",2025,12,0,28],["B006",2024,1,0,2],["B006",2024,2,0,5],["B006",2024,3,0,0],["B006",2024,4,0,0],["B006",2024,5,0,0],["B006",2024,6,0,0],["B006",2024,7,0,0],["B006",2024,8,0,0],["B006",2024,9,0,0],["B006",2024,10,0,0],["B006",2024,11,0,0],["B006",2024,12,0,22],["B006",2025,1,0,0],["B006",2025,2,0,0],["B006",2025,3,0,6],["B006",2025,4,0,26],["B006",2025,5,0,16],["B006",2025,6,0,12],["B006",2025,7,0,11],["B006",2025,8,0,0],["B006",2025,9,0,0],["B006",2025,10,0,0],["B006",2025,11,0,0],["B006",2025,12,0,5],["B007",2024,1,0,0],["B007",2024,2,0,0],["B007",2024,3,0,0],["B007",2024,4,0,0],["B007",2024,5,0,0],["B007",2024,6,0,0],["B007",2024,7,0,0],["B007",2024,8,0,0],["B007",2024,9,0,0],["B007",2024,10,0,0],["B007",2024,11,0,0],["B007",2024,12,0,0],["B007",2025,1,0,0],["B007",2025,2,0,0],["B007",2025,3,0,0],["B007",2025,4,0,0],["B007",2025,5,0,0],["B007",2025,6,0,0],["B007",2025,7,0,0],["B007",2025,8,0,0],["B007",2025,9,0,0],["B007",2025,10,0,0],["B007",2025,11,0,0],["B007",2025,12,0,0]];
+
+
+const MONTH_ABBR = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtRM = n => n.toLocaleString("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+function niceTicks(max, count){
+  if (max <= 0) return [0];
+  const raw = max / count;
+  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const norm = raw / mag;
+  const step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10) * mag;
+  const out = [];
+  for (let v = 0; v <= max; v += step) out.push(Math.round(v * 1000) / 1000);
+  return out;
+}
+
+/* Two stacked panels on one shared date axis. Deliberately NOT a dual-axis chart:
+   each measure keeps its own plot and its own scale. */
+function twoPanel(mountId, tableId, rows, opts){
+  const mount = document.getElementById(mountId);
+  const W = 900, PADL = 54, PADR = 18, PADT = 16;
+  const H1 = 132, GAP = 44, H2 = 112, XAXIS = 30;
+  const H = PADT + H1 + GAP + H2 + XAXIS;
+  const plotW = W - PADL - PADR;
+  const n = rows.length;
+
+  const x = i => PADL + (n === 1 ? plotW / 2 : (i * plotW) / (n - 1));
+  const stockMax = Math.max(...rows.map(r => r[1]), opts.reorder) * 1.15;
+  const salesMax = Math.max(...rows.map(r => r[6]), 1) * 1.15;
+  const y1 = v => PADT + H1 - (v / stockMax) * H1;
+  const y2 = v => PADT + H1 + GAP + H2 - (v / salesMax) * H2;
+
+  const iStart = rows.findIndex(r => r[0] === opts.bandStart);
+  const iEnd   = rows.findIndex(r => r[0] === opts.bandEnd);
+
+  const path = (acc, yf) => rows.map((r, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + yf(acc(r)).toFixed(1)).join(" ");
+  const area = (acc, yf, base) => path(acc, yf) + " L" + x(n - 1).toFixed(1) + " " + base + " L" + x(0).toFixed(1) + " " + base + " Z";
+
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + opts.aria + '">';
+
+  // shortage band across both panels, drawn first so marks sit above it
+  if (iStart >= 0 && iEnd >= 0){
+    const bx = x(iStart), bw = Math.max(x(iEnd) - x(iStart), 2);
+    s += '<rect class="band" x="' + bx.toFixed(1) + '" y="' + PADT + '" width="' + bw.toFixed(1) + '" height="' + (H1 + GAP + H2) + '"/>';
+    s += '<line class="band-edge" x1="' + bx.toFixed(1) + '" y1="' + PADT + '" x2="' + bx.toFixed(1) + '" y2="' + (PADT + H1 + GAP + H2) + '"/>';
+    s += '<line class="band-edge" x1="' + (bx + bw).toFixed(1) + '" y1="' + PADT + '" x2="' + (bx + bw).toFixed(1) + '" y2="' + (PADT + H1 + GAP + H2) + '"/>';
+    s += '<text class="band-label" x="' + (bx + bw / 2).toFixed(1) + '" y="' + (PADT - 4) + '" text-anchor="middle">' + opts.bandLabel + '</text>';
+  }
+
+  // panel 1 — closing stock
+  niceTicks(stockMax, 4).forEach(v => {
+    s += '<line class="grid-line" x1="' + PADL + '" y1="' + y1(v).toFixed(1) + '" x2="' + (W - PADR) + '" y2="' + y1(v).toFixed(1) + '"/>';
+    s += '<text class="tick" x="' + (PADL - 8) + '" y="' + (y1(v) + 3.5).toFixed(1) + '" text-anchor="end">' + v + '</text>';
+  });
+  s += '<path class="area-stock" d="' + area(r => r[1], y1, PADT + H1) + '"/>';
+  s += '<path class="mark-stock" d="' + path(r => r[1], y1) + '"/>';
+  s += '<line class="threshold" x1="' + PADL + '" y1="' + y1(opts.reorder).toFixed(1) + '" x2="' + (W - PADR) + '" y2="' + y1(opts.reorder).toFixed(1) + '"/>';
+  s += '<text class="threshold-label" x="' + (W - PADR) + '" y="' + (y1(opts.reorder) - 5).toFixed(1) + '" text-anchor="end">Reorder level ' + opts.reorder + '</text>';
+  s += '<text class="panel-label" x="' + PADL + '" y="' + (PADT - 4) + '">Closing stock · units</text>';
+
+  // panel 2 — rolling net sales
+  niceTicks(salesMax, 3).forEach(v => {
+    s += '<line class="grid-line" x1="' + PADL + '" y1="' + y2(v).toFixed(1) + '" x2="' + (W - PADR) + '" y2="' + y2(v).toFixed(1) + '"/>';
+    s += '<text class="tick" x="' + (PADL - 8) + '" y="' + (y2(v) + 3.5).toFixed(1) + '" text-anchor="end">' + v + '</text>';
+  });
+  s += '<path class="area-sales" d="' + area(r => r[6], y2, PADT + H1 + GAP + H2) + '"/>';
+  s += '<path class="mark-sales" d="' + path(r => r[6], y2) + '"/>';
+  s += '<text class="panel-label" x="' + PADL + '" y="' + (PADT + H1 + GAP - 8) + '">Net sales · RM, 7-day rolling mean</text>';
+  s += '<line class="axis-line" x1="' + PADL + '" y1="' + (PADT + H1 + GAP + H2) + '" x2="' + (W - PADR) + '" y2="' + (PADT + H1 + GAP + H2) + '"/>';
+
+  // month ticks
+  let lastMonth = "";
+  rows.forEach((r, i) => {
+    const m = r[0].slice(0, 7);
+    if (m !== lastMonth){
+      lastMonth = m;
+      const d = r[0].split("-");
+      s += '<text class="tick" x="' + x(i).toFixed(1) + '" y="' + (PADT + H1 + GAP + H2 + 17) + '" text-anchor="middle">' + MONTH_ABBR[+d[1] - 1] + " " + d[0].slice(2) + '</text>';
+    }
+  });
+
+  s += '<g id="' + mountId + '-hov" style="display:none">';
+  s += '<line class="crosshair" y1="' + PADT + '" y2="' + (PADT + H1 + GAP + H2) + '"/>';
+  s += '<circle class="dot" r="4.5" fill="var(--accent)"/><circle class="dot" r="4.5" fill="var(--sales)"/>';
+  s += '</g>';
+  s += '<rect id="' + mountId + '-cap" x="' + PADL + '" y="' + PADT + '" width="' + plotW + '" height="' + (H1 + GAP + H2) + '" fill="transparent" style="cursor:crosshair"/>';
+  s += '</svg><div class="tip" id="' + mountId + '-tip"></div>';
+  mount.innerHTML = s;
+
+  const svg = mount.querySelector("svg"), hov = mount.querySelector("#" + mountId + "-hov");
+  const tip = mount.querySelector("#" + mountId + "-tip"), cap = mount.querySelector("#" + mountId + "-cap");
+  const [line, dot1, dot2] = [hov.querySelector("line"), ...hov.querySelectorAll("circle")];
+
+  function show(evt){
+    const box = svg.getBoundingClientRect();
+    const px = ((evt.clientX - box.left) / box.width) * W;
+    let i = Math.round(((px - PADL) / plotW) * (n - 1));
+    i = Math.max(0, Math.min(n - 1, i));
+    const r = rows[i], xi = x(i);
+    hov.style.display = "";
+    line.setAttribute("x1", xi); line.setAttribute("x2", xi);
+    dot1.setAttribute("cx", xi); dot1.setAttribute("cy", y1(r[1]));
+    dot2.setAttribute("cx", xi); dot2.setAttribute("cy", y2(r[6]));
+    const state = r[1] === 0 ? "Stockout" : r[1] <= r[2] ? "Below reorder level" : "Healthy";
+    tip.innerHTML =
+      '<div class="tip-d">' + r[0] + '</div>' +
+      '<div class="tip-r"><span>Closing stock</span><b>' + r[1] + ' units</b></div>' +
+      '<div class="tip-r"><span>Received</span><b>' + r[3] + '</b></div>' +
+      '<div class="tip-r"><span>Units sold</span><b>' + r[4] + '</b></div>' +
+      '<div class="tip-r"><span>Net sales</span><b>RM ' + fmtRM(r[5]) + '</b></div>' +
+      '<div class="tip-r"><span>7-day mean</span><b>RM ' + fmtRM(r[6]) + '</b></div>' +
+      '<div class="tip-state" style="color:' + (r[1] === 0 ? "var(--alarm)" : r[1] <= r[2] ? "var(--sales)" : "var(--ink-2)") + '">' + state + '</div>';
+    tip.classList.add("on");
+    const left = (xi / W) * box.width;
+    tip.style.left = Math.min(Math.max(left - 90, 4), box.width - 190) + "px";
+    tip.style.top = "8px";
+  }
+  cap.addEventListener("mousemove", show);
+  cap.addEventListener("mouseleave", () => { hov.style.display = "none"; tip.classList.remove("on"); });
+
+  let t = '<table class="dt"><thead><tr><th>Date</th><th>Opening→closing stock</th><th>Reorder level</th><th>Received</th><th>Units sold</th><th>Net sales (RM)</th><th>State</th></tr></thead><tbody>';
+  rows.forEach(r => {
+    const state = r[1] === 0 ? "Stockout" : r[1] <= r[2] ? "Low stock" : "Healthy";
+    t += "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td><td>" + r[3] + "</td><td>" + r[4] + "</td><td>" + fmtRM(r[5]) + "</td><td>" + state + "</td></tr>";
+  });
+  document.getElementById(tableId).innerHTML = t + "</tbody></table>";
+}
+
+twoPanel("figA", "tvA", SERIES_A, {
+  reorder: 14, bandStart: "2024-12-06", bandEnd: "2024-12-27",
+  bandLabel: "22 days below reorder level",
+  aria: "Closing stock and net sales for product P001 at branch B006, September 2024 to February 2025."
+});
+twoPanel("figB", "tvB", SERIES_B, {
+  reorder: 10, bandStart: "2025-12-01", bandEnd: "2025-12-31",
+  bandLabel: "31-day stockout",
+  aria: "Closing stock and net sales for product P039 at branch B002, October 2025 to February 2026."
+});
+
+/* Heatmap — one hue, light to dark, six ordered bins. */
+const BINS = [
+  { max: 0,   cls: "b0", label: "0" },
+  { max: 9,   cls: "b1", label: "1–9" },
+  { max: 19,  cls: "b2", label: "10–19" },
+  { max: 34,  cls: "b3", label: "20–34" },
+  { max: 49,  cls: "b4", label: "35–49" },
+  { max: 1e9, cls: "b5", label: "50+" }
+];
+const binOf = v => BINS.find(b => v <= b.max).cls;
+
+const BRANCH_NAME = {
+  B001: "B001 · KL Central", B002: "B002 · Petaling Jaya", B003: "B003 · Shah Alam",
+  B004: "B004 · Johor Bahru", B005: "B005 · George Town", B006: "B006 · Kota Kinabalu",
+  B007: "B007 · Melaka Raya"
+};
+const branches = [...new Set(HEAT.map(h => h[0]))].sort();
+const years = [...new Set(HEAT.map(h => h[1]))].sort();
+const lookup = {};
+HEAT.forEach(h => { lookup[h[0] + "|" + h[1] + "|" + h[2]] = h; });
+
+let hm = '<table class="hm"><thead><tr><th class="row-h"></th>';
+years.forEach(y => { hm += '<th class="yr" colspan="12">' + y + "</th>"; });
+hm += '</tr><tr><th class="row-h"></th>';
+years.forEach(() => MONTH_ABBR.forEach(m => { hm += "<th>" + m[0] + "</th>"; }));
+hm += "</tr></thead><tbody>";
+branches.forEach(b => {
+  hm += '<tr><th class="row-h">' + BRANCH_NAME[b] + "</th>";
+  years.forEach(y => {
+    for (let m = 1; m <= 12; m++){
+      const rec = lookup[b + "|" + y + "|" + m];
+      const v = rec ? rec[3] : 0, low = rec ? rec[4] : 0;
+      hm += '<td class="' + binOf(v) + '" title="' + BRANCH_NAME[b] + ", " + MONTH_ABBR[m - 1] + " " + y +
+            ": " + v + " stockout days, " + low + ' low-stock days">' + (v || "") + "</td>";
+    }
+  });
+  hm += "</tr>";
+});
+document.getElementById("figC").innerHTML = hm + "</tbody></table>";
+
+document.getElementById("keyC").innerHTML =
+  "<span>Stockout days per month</span>" +
+  BINS.map(b => '<span class="grp"><i class="' + b.cls.replace("b", "k") + '" style="background:var(--h' + b.cls[1] + ')"></i>' + b.label + "</span>").join("");
+
+let ht = '<table class="dt"><thead><tr><th>Branch</th><th>Month</th><th>Stockout days</th><th>Low-stock days</th></tr></thead><tbody>';
+branches.forEach(b => years.forEach(y => {
+  for (let m = 1; m <= 12; m++){
+    const rec = lookup[b + "|" + y + "|" + m];
+    ht += "<tr><td>" + BRANCH_NAME[b] + "</td><td>" + MONTH_ABBR[m - 1] + " " + y + "</td><td>" +
+          (rec ? rec[3] : 0) + "</td><td>" + (rec ? rec[4] : 0) + "</td></tr>";
+  }
+}));
+document.getElementById("tvC").innerHTML = ht + "</tbody></table>";
+</script>

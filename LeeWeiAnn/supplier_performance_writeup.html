@@ -1,0 +1,1063 @@
+<title>OnlyFreshs Supplier Scorecard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap">
+
+<style>
+:root {
+  color-scheme: light;
+  --plane:        #f2f2ef;
+  --surface:      #fcfcfb;
+  --surface-2:    #f7f7f4;
+  --ink:          #0b0b0b;
+  --ink-2:        #52514e;
+  --muted:        #898781;
+  --hairline:     #e1e0d9;
+  --rule:         #c3c2b7;
+  --accent:       #2a78d6;
+  --accent-soft:  rgba(42,120,214,0.10);
+  --critical:     #d03b3b;
+  --critical-soft:rgba(208,59,59,0.10);
+  --good:         #0ca30c;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --s4: #eda100;
+  --shadow: 0 1px 2px rgba(11,11,11,0.05), 0 8px 24px -16px rgba(11,11,11,0.18);
+
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --plane:        #0d0d0d;
+    --surface:      #1a1a19;
+    --surface-2:    #212120;
+    --ink:          #ffffff;
+    --ink-2:        #c3c2b7;
+    --muted:        #918f88;
+    --hairline:     #2c2c2a;
+    --rule:         #383835;
+    --accent:       #3987e5;
+    --accent-soft:  rgba(57,135,229,0.16);
+    --critical:     #e05a5a;
+    --critical-soft:rgba(224,90,90,0.16);
+    --good:         #0ca30c;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --s3: #199e70;
+    --s4: #c98500;
+    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px -16px rgba(0,0,0,0.7);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --plane:        #0d0d0d;
+  --surface:      #1a1a19;
+  --surface-2:    #212120;
+  --ink:          #ffffff;
+  --ink-2:        #c3c2b7;
+  --muted:        #918f88;
+  --hairline:     #2c2c2a;
+  --rule:         #383835;
+  --accent:       #3987e5;
+  --accent-soft:  rgba(57,135,229,0.16);
+  --critical:     #e05a5a;
+  --critical-soft:rgba(224,90,90,0.16);
+  --good:         #0ca30c;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --s4: #c98500;
+  --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px -16px rgba(0,0,0,0.7);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--plane);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* ---------- masthead ---------- */
+.masthead {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 28px;
+  border-bottom: 2px solid var(--rule);
+}
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+h1 {
+  margin: 0;
+  font-size: clamp(30px, 4.4vw, 44px);
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.standfirst {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.62;
+  color: var(--ink-2);
+  max-width: 66ch;
+}
+.provenance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 4px;
+}
+.tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  padding: 4px 9px;
+}
+.tag b { color: var(--ink); font-weight: 600; }
+
+/* ---------- stat tiles ---------- */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.tile {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  padding: 20px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow);
+}
+.tile-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tile-value {
+  font-family: var(--sans);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--ink);
+}
+.tile-value.is-critical { color: var(--critical); }
+.tile-note {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* ---------- sections ---------- */
+section { display: flex; flex-direction: column; gap: 22px; }
+.sec-head { display: flex; flex-direction: column; gap: 7px; }
+.sec-num {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.016em;
+  line-height: 1.2;
+}
+.sec-intro {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  max-width: 68ch;
+}
+
+/* ---------- chart cards ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.card-head {
+  padding: 20px 22px 14px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+h3 {
+  margin: 0;
+  font-size: 17.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.card-sub { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.55; max-width: 76ch; }
+.card-body { padding: 18px 22px 22px; }
+.chart-scroll { overflow-x: auto; }
+svg { display: block; }
+svg text { font-family: var(--mono); }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 0 22px 16px;
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.swatch { width: 15px; height: 3px; border-radius: 2px; flex: none; }
+.swatch.dot { width: 11px; height: 11px; border-radius: 50%; }
+
+/* ---------- disclosure / table view ---------- */
+details {
+  border-top: 1px solid var(--hairline);
+  background: var(--surface-2);
+}
+summary {
+  cursor: pointer;
+  padding: 13px 22px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before {
+  content: "+";
+  font-size: 15px;
+  line-height: 1;
+  color: var(--accent);
+}
+details[open] summary::before { content: "\2212"; }
+summary:hover { color: var(--ink); }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.table-wrap { overflow-x: auto; padding: 0 22px 20px; }
+
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+caption { text-align: left; font-size: 13px; color: var(--muted); padding-bottom: 10px; }
+th, td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--hairline);
+  text-align: right;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+th {
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  border-bottom: 1px solid var(--rule);
+}
+th:first-child, td:first-child { text-align: left; }
+th:nth-child(2), td:nth-child(2) { text-align: left; font-family: var(--sans); }
+tbody tr:last-child td { border-bottom: none; }
+tr.is-flagged td { background: var(--critical-soft); }
+
+/* ---------- 5W1H ---------- */
+.w-grid { display: flex; flex-direction: column; gap: 2px; }
+.w-row {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  gap: 24px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  padding: 20px 22px;
+  align-items: start;
+}
+.w-row + .w-row { border-top: none; }
+.w-row:first-child { border-radius: 6px 6px 0 0; }
+.w-row:last-child { border-radius: 0 0 6px 6px; }
+.w-key { display: flex; flex-direction: column; gap: 4px; }
+.w-term {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.w-prompt { font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.w-body { font-family: var(--serif); font-size: 16px; line-height: 1.68; margin: 0; color: var(--ink); }
+.w-body .num { font-family: var(--mono); font-size: 14.5px; font-weight: 500; }
+
+/* ---------- actions ---------- */
+.actions { display: flex; flex-direction: column; gap: 16px; }
+.action {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow);
+}
+.action.rank-1 { border-left-color: var(--critical); }
+.action-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+.rank {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--surface);
+  background: var(--accent);
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+.rank-1 .rank { background: var(--critical); }
+.action h4 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.action-body { margin: 0; font-family: var(--serif); font-size: 15.5px; line-height: 1.66; color: var(--ink); }
+.action-body .num { font-family: var(--mono); font-size: 14px; font-weight: 500; }
+.meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  padding-top: 13px;
+  border-top: 1px solid var(--hairline);
+}
+.meta-item { display: flex; flex-direction: column; gap: 3px; }
+.meta-label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.meta-value { font-size: 13.5px; line-height: 1.45; color: var(--ink); }
+
+/* ---------- footnote ---------- */
+.footnote {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.footnote h4 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.02em; }
+.footnote p { margin: 0; font-size: 14px; line-height: 1.62; color: var(--ink-2); max-width: 78ch; }
+.footnote code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+
+/* ---------- tooltip ---------- */
+.tip {
+  position: fixed;
+  pointer-events: none;
+  z-index: 50;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 9px 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink);
+  box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+  opacity: 0;
+  transition: opacity .1s ease;
+  white-space: nowrap;
+}
+.tip.on { opacity: 1; }
+.tip .tip-t { font-weight: 600; display: block; margin-bottom: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+@media (max-width: 620px) {
+  .w-row { grid-template-columns: 1fr; gap: 10px; }
+}
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow">BMIT3003 &middot; Task 3 &middot; Section 3.1.2</div>
+    <h1>Supplier performance and procurement cost</h1>
+    <p class="standfirst">Eastern Harvest Supply (SUP03) charges above the chain average and delivers the
+      worst service in the book. In 2024&#8209;Q4 it broke down on all three axes at once &mdash; and every
+      product it failed on already has a cheaper, more reliable alternative on the approved list.</p>
+    <div class="provenance">
+      <span class="tag">Report year <b>2025</b></span>
+      <span class="tag">Orders <b>01-JAN-2025 &rarr; 18-DEC-2025</b></span>
+      <span class="tag">Trend window <b>2023-Q1 &rarr; 2026-Q2</b></span>
+      <span class="tag">Source <b>PURCHASE_FACT</b> (OLAP)</span>
+      <span class="tag"><b>11,156</b> order lines &middot; <b>8</b> suppliers</span>
+    </div>
+  </header>
+
+  <div class="tiles">
+    <div class="tile">
+      <div class="tile-label">SUP03 lead time, 2024-Q4</div>
+      <div class="tile-value is-critical">9.57 days</div>
+      <div class="tile-note">Up from 5.20 days the previous quarter &mdash; an 84% jump in one quarter,
+        against a 2023&ndash;24 baseline that never left the 4.32&ndash;5.43 band.</div>
+    </div>
+    <div class="tile">
+      <div class="tile-label">SUP03 share of chain shortfall, 2024</div>
+      <div class="tile-value is-critical">36.62%</div>
+      <div class="tile-note">On just 17.82% of purchase volume &mdash; it produced 2.06&times; its fair
+        share of every unit the chain ordered and did not receive.</div>
+    </div>
+    <div class="tile">
+      <div class="tile-label">Identified annual saving</div>
+      <div class="tile-value">RM 1,471</div>
+      <div class="tile-note">Moving SUP03's 18 dual-sourced lines to the cheapest qualified alternative
+        cuts 2.95% off its RM49,924.85 spend &mdash; before recovering any of the fill-rate gap.</div>
+    </div>
+  </div>
+
+  <!-- ============ PART 3 : VISUALIZATION ============ -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">Part 3 &mdash; Visualization</div>
+      <h2>Supplier cost against fill rate, and the lead-time trend</h2>
+      <p class="sec-intro">Cost Index is the like-for-like measure: for each product it compares what a
+        supplier charged against what the whole chain paid for that same product that year, so a supplier
+        that specialises in cheap goods cannot look cheap by accident. 100 is the chain average.</p>
+    </div>
+
+    <!-- CHART 1 -->
+    <div class="card">
+      <div class="card-head">
+        <h3>Cost against reliability, 2025</h3>
+        <p class="card-sub">Each supplier plotted by what it charges (horizontal) against how much of what
+          you order actually arrives (vertical). Circle area is received purchase value. The best place to
+          be is the upper left: below-average cost, above-average fill.</p>
+      </div>
+      <div class="card-body">
+        <div class="chart-scroll"><svg id="scatter" width="780" height="470" role="img"
+          aria-label="Scatter chart of eight suppliers by cost index and fill rate for 2025. SUP03 sits in the worst quadrant at cost index 101.29 and fill rate 91.84 percent."></svg></div>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch dot" style="background:var(--s1)"></span>Supplier (circle area = received value)</span>
+        <span class="legend-item"><span class="swatch dot" style="background:var(--critical)"></span>SUP03 &mdash; above-average cost, worst fill rate</span>
+      </div>
+      <details>
+        <summary>Table view &mdash; 2025 supplier scorecard</summary>
+        <div class="table-wrap">
+          <table>
+            <caption>Report section 1 output. Cancelled order lines excluded.</caption>
+            <thead><tr>
+              <th>Code</th><th>Supplier</th><th>POs</th><th>Qty ordered</th><th>Qty received</th>
+              <th>Fill %</th><th>Cost index</th><th>Wtd cost RM</th><th>Lead days</th><th>Received RM</th><th>Spend %</th>
+            </tr></thead>
+            <tbody>
+              <tr><td>SUP01</td><td>Peninsula Value Foods</td><td>63</td><td>12,089</td><td>11,643</td><td>96.31</td><td>97.86</td><td>7.5657</td><td>2.82</td><td>87,934.47</td><td>25.04</td></tr>
+              <tr><td>SUP02</td><td>Prime Fulfilment Trading</td><td>45</td><td>7,188</td><td>7,083</td><td>98.54</td><td>102.75</td><td>7.1782</td><td>2.34</td><td>50,870.84</td><td>14.48</td></tr>
+              <tr class="is-flagged"><td>SUP03</td><td>Eastern Harvest Supply</td><td>38</td><td>6,166</td><td>5,663</td><td>91.84</td><td>101.29</td><td>8.0968</td><td>5.49</td><td>45,901.06</td><td>13.07</td></tr>
+              <tr><td>SUP05</td><td>Borneo Fresh Logistics</td><td>42</td><td>5,859</td><td>5,549</td><td>94.71</td><td>101.00</td><td>6.6444</td><td>5.05</td><td>36,852.48</td><td>10.49</td></tr>
+              <tr><td>SUP07</td><td>Careplus Consumer Products</td><td>40</td><td>4,974</td><td>4,802</td><td>96.54</td><td>100.34</td><td>7.5484</td><td>4.09</td><td>36,259.87</td><td>10.32</td></tr>
+              <tr><td>SUP06</td><td>Everyday Household Supply</td><td>36</td><td>4,360</td><td>4,168</td><td>95.60</td><td>99.53</td><td>8.2236</td><td>3.84</td><td>34,266.84</td><td>9.76</td></tr>
+              <tr><td>SUP04</td><td>Northern Choice Distribution</td><td>43</td><td>5,756</td><td>5,564</td><td>96.66</td><td>99.22</td><td>5.6740</td><td>3.51</td><td>31,691.43</td><td>9.02</td></tr>
+              <tr><td>SUP08</td><td>Metro Frozen &amp; Convenience</td><td>36</td><td>4,188</td><td>4,010</td><td>95.75</td><td>99.64</td><td>6.8287</td><td>4.04</td><td>27,430.02</td><td>7.81</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+
+    <!-- CHART 2 -->
+    <div class="card">
+      <div class="card-head">
+        <h3>Lead-time trend by quarter, 2023-Q1 to 2026-Q2</h3>
+        <p class="card-sub">Average days from purchase order to receipt. The shaded band is 2024&#8209;Q4,
+          the quarter SUP03 broke down; the marker at 2024&#8209;Q3 is where SUP04's remediation took
+          effect. Annual averages hide both events &mdash; this is the grain at which they are visible.</p>
+      </div>
+      <div class="card-body">
+        <div class="chart-scroll"><svg id="trend" width="880" height="430" role="img"
+          aria-label="Line chart of average supplier lead time by quarter from 2023-Q1 to 2026-Q2. SUP03 spikes to 9.57 days in 2024-Q4 then returns to baseline by 2025-Q2. SUP04 steps down from 5.26 to 3.44 days at 2024-Q3."></svg></div>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:var(--s1)"></span>SUP01 Peninsula Value Foods</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--s2)"></span>SUP02 Prime Fulfilment</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--s3)"></span>SUP03 Eastern Harvest</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--s4)"></span>SUP04 Northern Choice</span>
+      </div>
+      <details>
+        <summary>Table view &mdash; average lead time in days, by quarter</summary>
+        <div class="table-wrap">
+          <table>
+            <caption>Report section 4 output, extended to the full 2023&ndash;2026 window. Cancelled lines excluded.</caption>
+            <thead><tr><th>Quarter</th><th></th><th>SUP01</th><th>SUP02</th><th>SUP03</th><th>SUP04</th></tr></thead>
+            <tbody id="trendRows"></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ PART 4 : 5W1H ============ -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">Part 4 &mdash; 5W1H commentary</div>
+      <h2>What the procurement data is telling us</h2>
+      <p class="sec-intro">Every figure below is taken from the report's own query output against the
+        loaded warehouse. Percentages in points (pts) are differences between two percentages; percentages
+        marked % are proportional changes.</p>
+    </div>
+
+    <div class="w-grid">
+      <div class="w-row">
+        <div class="w-key"><span class="w-term">WHAT</span><span class="w-prompt">Best and worst supplier performance</span></div>
+        <p class="w-body">SUP01 Peninsula Value Foods is the strongest supplier on the combined measure: the
+          cheapest like-for-like at a <span class="num">97.86</span> cost index, <span class="num">96.31%</span>
+          fill and a <span class="num">2.82</span>-day lead time, while carrying the largest share of spend at
+          <span class="num">25.04%</span>. SUP02 buys the best service in the book &mdash;
+          <span class="num">98.54%</span> fill at <span class="num">2.34</span> days &mdash; but is the most
+          expensive at index <span class="num">102.75</span>, a premium of <span class="num">RM988</span>
+over benchmark in 2025 across the eight SUP02 lines printed in section 6. SUP03 Eastern Harvest is the clear worst and the only supplier failing on
+          both axes at once: <span class="num">91.84%</span> fill, a <span class="num">5.49</span>-day lead
+          time, and an index of <span class="num">101.29</span> &mdash; paying above the chain average for the
+          least reliable delivery.</p>
+      </div>
+
+      <div class="w-row">
+        <div class="w-key"><span class="w-term">WHO</span><span class="w-prompt">Suppliers contributing most volume and cost</span></div>
+        <p class="w-body">Three suppliers account for over half of procurement: SUP01 at
+          <span class="num">25.04%</span> of 2025 received value (<span class="num">RM87,934.47</span> of the
+          chain's <span class="num">RM351,207.01</span>), SUP02 at <span class="num">14.48%</span> and SUP03 at
+          <span class="num">13.07%</span>. The concentration that matters, though, is of failure rather than
+          spend: SUP03 took only <span class="num">12.19%</span> of 2025 order volume but produced
+          <span class="num">23.98%</span> of every unit the chain ordered and did not receive &mdash; and in
+          2024 it was <span class="num">17.82%</span> of volume against <span class="num">36.62%</span> of
+          shortfall, a ratio of <span class="num">2.06&times;</span>.</p>
+      </div>
+
+      <div class="w-row">
+        <div class="w-key"><span class="w-term">WHEN</span><span class="w-prompt">When cost or lead-time deterioration begins</span></div>
+        <p class="w-body">The deterioration begins in <b>2024&#8209;Q4</b> and is datable to that single
+          quarter. Between 2024&#8209;Q3 and 2024&#8209;Q4 SUP03's lead time went <span class="num">5.20 &rarr;
+          9.57</span> days (+84%), its fill rate <span class="num">93.69% &rarr; 82.14%</span>
+          (&minus;11.55 pts) and its cost index <span class="num">99.95 &rarr; 103.83</span> (+3.88 pts). The
+          damage persisted through 2025&#8209;Q1 (<span class="num">6.86</span> days,
+          <span class="num">88.71%</span> fill) and returned to baseline by 2025&#8209;Q2
+          (<span class="num">4.70</span> days, <span class="num">92.79%</span>). The mirror image is SUP04,
+          which stepped up at <span class="num">2024&#8209;Q3</span>: fill <span class="num">89.72% &rarr;
+          97.06%</span> and lead time <span class="num">5.26 &rarr; 3.44</span> days, then held there for
+          eight straight quarters.</p>
+      </div>
+
+      <div class="w-row">
+        <div class="w-key"><span class="w-term">WHERE</span><span class="w-prompt">Branches most affected by supplier performance</span></div>
+        <p class="w-body">All six branches SUP03 served in 2024&#8209;Q4 were hit, and hit almost uniformly
+          &mdash; fill rates cluster between <span class="num">79.14%</span> and <span class="num">82.49%</span>
+          &mdash; which points at the supplier rather than at any branch's ordering. B001 KL Central lost the
+          most stock (<span class="num">162</span> units short of <span class="num">908</span> ordered),
+          followed by B003 Shah Alam (<span class="num">132</span>) and B006 Kota Kinabalu
+          (<span class="num">97</span>). B006 waited longest at <span class="num">11.48</span> days against
+          SUP03's own <span class="num">9.57</span>-day quarterly average &mdash; the same branch and period
+          that Section 3.1.1 identifies as its P001 stock shortage, seen here from the procurement side.</p>
+      </div>
+
+      <div class="w-row">
+        <div class="w-key"><span class="w-term">WHY</span><span class="w-prompt">Price inflation, partial fulfilment or slower receipt</span></div>
+        <p class="w-body">All three at once, in the same quarter. Slower receipt (<span class="num">5.20 &rarr;
+          9.57</span> days); partial fulfilment (<span class="num">568</span> units short in 2024&#8209;Q4
+          alone, against <span class="num">821</span> across the seven preceding quarters combined &mdash;
+          <span class="num">4.8&times;</span> the baseline quarterly rate, worth
+          <span class="num">RM4,852.69</span>); and genuine price inflation. Section 3 shows SUP03’s cost index rising from
+<span class="num">100.30</span> in 2023 to <span class="num">102.22</span> in 2024, while every other
+supplier stayed within about a point of its own baseline. That last point is only visible because
+cost is measured like-for-like: SUP03's weighted average unit cost <i>fell</i> from
+          <span class="num">RM8.5734</span> to <span class="num">RM8.2789</span> across the same year, which is
+          product mix, not price. The shortfall concentrated in Staples and Fresh &amp; Perishable &mdash; P006
+          Instant Noodles (<span class="num">68</span> units), P005 Cooking Oil (<span class="num">62</span>)
+          and P001 Jasmine Rice (<span class="num">59</span>).</p>
+      </div>
+
+      <div class="w-row">
+        <div class="w-key"><span class="w-term">HOW</span><span class="w-prompt">Renegotiate, diversify and adjust order allocation</span></div>
+        <p class="w-body">Reallocation is available immediately, because every line SUP03 failed on is already
+          dual-sourced from a supplier that is both cheaper and more reliable. On 2025 figures throughout:
+          P001 Jasmine Rice from SUP01 at <span class="num">RM22.7912</span> against SUP03's
+          <span class="num">RM23.5658</span> (<span class="num">3.29%</span> less) with
+          <span class="num">95.93%</span> fill against <span class="num">93.20%</span> and
+          <span class="num">2.90</span> days against <span class="num">4.69</span>; P005 Cooking Oil at
+          <span class="num">RM13.0381</span> against <span class="num">RM13.6005</span>
+          (<span class="num">4.14%</span> less), <span class="num">96.48%</span> against
+          <span class="num">91.28%</span>; P006 Instant Noodles at <span class="num">RM5.3028</span> against
+          <span class="num">RM5.4937</span> (<span class="num">3.48%</span> less),
+          <span class="num">96.20%</span> against <span class="num">91.78%</span>; and P037 Wholemeal Bread and
+          P038 Bananas from SUP05 on the same pattern. Across all <span class="num">18</span> of SUP03's
+          dual-sourced lines, buying at the cheapest qualified alternative would have cost
+          less on every line. Adding the Saving column across the five SUP03 rows printed in section 7 gives
+<span class="num">RM1,281</span> saved on price alone, before counting the recovered units.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PART 5 : MANAGEMENT ACTION ============ -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">Part 5 &mdash; Management action</div>
+      <h2>Three actions, ranked by impact</h2>
+      <p class="sec-intro">SUP04’s own recovery is the precedent for all of this. Section 3 shows its fill rate moving from
+88.20% in 2023 to 96.66% in 2025, and its lead time from 6.09 to 3.51 days, a level it still holds
+in 2026. Supplier performance here responds to management.</p>
+    </div>
+
+    <div class="actions">
+      <div class="action rank-1">
+        <div class="action-head"><span class="rank">Rank 1</span><h4>Reallocate SUP03's dual-sourced staples and fresh volume</h4></div>
+        <p class="action-body">Move <span class="num">40%</span> of SUP03's <span class="num">18</span>
+          dual-sourced lines to SUP01 for Staples (P001, P002, P003, P005, P006) and SUP05 for Fresh &amp;
+          Perishable (P037, P038). The case is unusually clean: all five of SUP03's staples lines that reach
+          the report's reallocation ranking are beaten by SUP01 on <i>both</i> axes at once &mdash; cheaper by
+          <span class="num">3.40%</span> to <span class="num">5.36%</span> and filling
+          <span class="num">2.73</span> to <span class="num">6.94</span> points better on every one of them, at
+          roughly half the lead time. There is no cost-versus-service trade to argue about. Leave SUP03 the
+          single-sourced remainder so the relationship survives and re-tendering stays optional rather than
+          forced.</p>
+        <div class="meta">
+          <div class="meta-item"><span class="meta-label">Owner</span><span class="meta-value">Procurement Manager</span></div>
+          <div class="meta-item"><span class="meta-label">Target</span><span class="meta-value">Blended fill above 95% on reallocated lines; capture at least RM590 of the RM1,281 identified saving</span></div>
+          <div class="meta-item"><span class="meta-label">Implement by</span><span class="meta-value">31 Dec 2026</span></div>
+          <div class="meta-item"><span class="meta-label">Review</span><span class="meta-value">31 Jan 2027, against 2026-Q4 fill</span></div>
+        </div>
+      </div>
+
+      <div class="action">
+        <div class="action-head"><span class="rank">Rank 2</span><h4>Put SUP03 on a contractual lead-time and fill-rate SLA</h4></div>
+        <p class="action-body">Write a maximum <span class="num">6</span> working-day receipt and a
+          <span class="num">93%</span> quarterly fill rate into the SUP03 contract, with a price-review clause
+          triggering after two consecutive quarters below either figure. Both thresholds sit at SUP03's own
+          demonstrated capability rather than at an aspiration: across the three complete quarters after it
+          recovered (2025&#8209;Q2 to Q4) it held <span class="num">92.79&ndash;93.74%</span> fill and
+          <span class="num">4.70&ndash;5.14</span> days. The lead-time cap is comfortably inside what it already
+          does; the fill target is a deliberate half-point stretch on its best complete quarter, which makes
+          the SLA defensible in negotiation and enforceable on the evidence.</p>
+        <div class="meta">
+          <div class="meta-item"><span class="meta-label">Owner</span><span class="meta-value">Head of Supply Chain</span></div>
+          <div class="meta-item"><span class="meta-label">Target</span><span class="meta-value">Zero quarters below 93% fill or above 6 days; SUP03 share of chain shortfall under 15%</span></div>
+          <div class="meta-item"><span class="meta-label">Implement by</span><span class="meta-value">Next contract renewal, 2026-Q4</span></div>
+          <div class="meta-item"><span class="meta-label">Review</span><span class="meta-value">Quarterly, from 2027-Q1</span></div>
+        </div>
+      </div>
+
+      <div class="action">
+        <div class="action-head"><span class="rank">Rank 3</span><h4>Re-price SUP02, or classify the premium as bought service</h4></div>
+        <p class="action-body">SUP02 costs <span class="num">RM988</span> above benchmark in 2025, summed across the eight lines
+printed in section 6, at index
+          <span class="num">102.75</span>, but returns the best fill and fastest receipt of any supplier
+          (<span class="num">98.54%</span>, <span class="num">2.34</span> days). That is a decision to make
+          explicitly rather than absorb: either negotiate the index below <span class="num">101.5</span> at
+          renewal, or formally designate SUP02 the service-tier supplier for time-critical replenishment and
+          cap its share of spend at the current <span class="num">14.48%</span> so the premium cannot spread
+          into routine volume.</p>
+        <div class="meta">
+          <div class="meta-item"><span class="meta-label">Owner</span><span class="meta-value">Procurement Manager</span></div>
+          <div class="meta-item"><span class="meta-label">Target</span><span class="meta-value">Cost index below 101.5, or a documented service-tier designation with a 14.48% spend cap</span></div>
+          <div class="meta-item"><span class="meta-label">Implement by</span><span class="meta-value">Contract renewal, 2026-Q4</span></div>
+          <div class="meta-item"><span class="meta-label">Review</span><span class="meta-value">2027-Q2, on the following year's cost index</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footnote">
+    <h4>Provenance</h4>
+    <p>Every figure on this page came from live query output against the loaded OnlyFreshs warehouse, through
+      <code>VW_SUPPLIER_PROCUREMENT_DETAIL</code> and <code>VW_SUPPLIER_YEAR_PERFORMANCE</code> &mdash; OLAP
+      only, no OLTP table is read. Nothing is estimated.</p>
+    <p>The scorecard, branch, premium and alternative-supplier figures are report section 1, 5, 6 and 7 output
+      at <code>p_year = 2025</code>; P037 and P038 come from the same section 7 query but sit below its
+      printed top-15 cut. The <span style="white-space:nowrap">+5.09%</span> 2024 basket cost rise is
+      section 2 output at <code>p_year = 2024</code>. The 14-quarter series in the trend chart is section 4
+      output too: the script covers the report year and the one before it, so
+      <code>p_year = 2024</code> yields 2023&#8209;Q1 to 2024&#8209;Q4 and <code>p_year = 2026</code> yields
+      2025&#8209;Q1 to 2026&#8209;Q2, and their union is exactly the 14 points plotted. Lead time does not
+      depend on the cost benchmark, so those values are identical whichever run they are read from.</p>
+    <p>Two reading notes. Cost Index depends on the period it is measured over, so the 2025 index
+      (SUP01 97.86) differs from the whole-history index (SUP01 97.48) &mdash; quote the figure belonging to
+      the section being cited. And 2026 is a partial year, ending 29 May 2026; it appears in the trend chart
+      but is excluded from every annual comparison.</p>
+  </div>
+
+</div>
+
+<div class="tip" id="tip"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var tip = document.getElementById("tip");
+  function showTip(html, evt) {
+    tip.innerHTML = html;
+    tip.classList.add("on");
+    moveTip(evt);
+  }
+  function moveTip(evt) {
+    var pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+    var x = evt.clientX + pad, y = evt.clientY - h - pad;
+    if (x + w > window.innerWidth - 8) x = evt.clientX - w - pad;
+    if (y < 8) y = evt.clientY + pad;
+    tip.style.left = x + "px";
+    tip.style.top = y + "px";
+  }
+  function hideTip() { tip.classList.remove("on"); }
+
+  var NS = "http://www.w3.org/2000/svg";
+  function el(name, attrs) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) if (attrs.hasOwnProperty(k)) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+  function css(v) {
+    return getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  }
+
+  /* ---------------- CHART 1 : cost index vs fill rate ---------------- */
+
+  var SUPPLIERS = [
+    { id: "SUP01", name: "Peninsula Value Foods",       idx: 97.86,  fill: 96.31, val: 87934.47, lead: 2.82 },
+    { id: "SUP02", name: "Prime Fulfilment Trading",    idx: 102.75, fill: 98.54, val: 50870.84, lead: 2.34 },
+    { id: "SUP03", name: "Eastern Harvest Supply",      idx: 101.29, fill: 91.84, val: 45901.06, lead: 5.49 },
+    { id: "SUP04", name: "Northern Choice Distribution",idx: 99.22,  fill: 96.66, val: 31691.43, lead: 3.51 },
+    { id: "SUP05", name: "Borneo Fresh Logistics",      idx: 101.00, fill: 94.71, val: 36852.48, lead: 5.05 },
+    { id: "SUP06", name: "Everyday Household Supply",   idx: 99.53,  fill: 95.60, val: 34266.84, lead: 3.84 },
+    { id: "SUP07", name: "Careplus Consumer Products",  idx: 100.34, fill: 96.54, val: 36259.87, lead: 4.09 },
+    { id: "SUP08", name: "Metro Frozen & Convenience",  idx: 99.64,  fill: 95.75, val: 27430.02, lead: 4.04 }
+  ];
+  var CHAIN_FILL = 95.85;
+
+  /* Push labels apart vertically until each clears the next by minGap, keeping their
+     original order. SUP06 and SUP08 are genuinely near-identical suppliers and SUP01/SUP02
+     end the trend 0.14 days apart, so overlap is in the data, not in the layout. */
+  function decollide(items, minGap) {
+    items.sort(function (a, b) { return a.y - b.y; });
+    for (var i = 1; i < items.length; i++) {
+      if (items[i].y - items[i - 1].y < minGap) items[i].y = items[i - 1].y + minGap;
+    }
+    return items;
+  }
+
+  function drawScatter() {
+    var svg = document.getElementById("scatter");
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    var W = 780, H = 470, mL = 66, mR = 46, mT = 30, mB = 62;
+    var pw = W - mL - mR, ph = H - mT - mB;
+    var x0 = 97, x1 = 103.5, y0 = 91, y1 = 99;
+    var X = function (v) { return mL + (v - x0) / (x1 - x0) * pw; };
+    var Y = function (v) { return mT + (y1 - v) / (y1 - y0) * ph; };
+
+    var ink = css("--ink"), ink2 = css("--ink-2"), muted = css("--muted");
+    var hair = css("--hairline"), rule = css("--rule");
+    var s1 = css("--s1"), crit = css("--critical"), surf = css("--surface");
+
+    var i, g;
+
+    /* best-quadrant wash: cheaper than chain AND better fill than chain */
+    svg.appendChild(el("rect", { x: mL, y: mT, width: X(100) - mL, height: Y(CHAIN_FILL) - mT,
+      fill: s1, opacity: 0.045 }));
+
+    /* gridlines */
+    for (i = 97; i <= 103; i += 1) {
+      svg.appendChild(el("line", { x1: X(i), y1: mT, x2: X(i), y2: mT + ph, stroke: hair, "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: X(i), y: mT + ph + 20, "text-anchor": "middle",
+        "font-size": 11, fill: muted })).textContent = i;
+    }
+    for (i = y0; i <= y1; i += 2) {
+      svg.appendChild(el("line", { x1: mL, y1: Y(i), x2: mL + pw, y2: Y(i), stroke: hair, "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: mL - 12, y: Y(i) + 4, "text-anchor": "end",
+        "font-size": 11, fill: muted })).textContent = i + "%";
+    }
+
+    /* reference lines: chain average cost and chain fill */
+    svg.appendChild(el("line", { x1: X(100), y1: mT, x2: X(100), y2: mT + ph, stroke: rule, "stroke-width": 1.5 }));
+    svg.appendChild(el("line", { x1: mL, y1: Y(CHAIN_FILL), x2: mL + pw, y2: Y(CHAIN_FILL), stroke: rule, "stroke-width": 1.5 }));
+    svg.appendChild(el("text", { x: X(100) + 7, y: mT + 13, "font-size": 10.5, fill: ink2 }))
+      .textContent = "chain average cost";
+    svg.appendChild(el("text", { x: mL + pw - 4, y: Y(CHAIN_FILL) - 8, "text-anchor": "end",
+      "font-size": 10.5, fill: ink2 })).textContent = "chain fill 95.85%";
+
+    /* quadrant captions */
+    svg.appendChild(el("text", { x: mL + 10, y: mT + 34, "font-size": 11, "font-weight": 600, fill: ink2 }))
+      .textContent = "↖ cheaper + fills better";
+    svg.appendChild(el("text", { x: mL + pw - 4, y: mT + ph - 12, "text-anchor": "end",
+      "font-size": 11, "font-weight": 600, fill: crit })).textContent = "costs more + fills worse ↘";
+
+    /* points, largest first so small ones stay hoverable on top */
+    var maxVal = 87934.47, midX = mL + pw / 2;
+    var pts = SUPPLIERS.slice().sort(function (a, b) { return b.val - a.val; });
+    var labels = [];
+
+    for (i = 0; i < pts.length; i++) {
+      (function (d) {
+        var r = 5 + Math.sqrt(d.val / maxVal) * 9;
+        var cx = X(d.idx), cy = Y(d.fill);
+        var isBad = d.id === "SUP03";
+        var col = isBad ? crit : s1;
+        g = el("g", { style: "cursor:pointer" });
+        /* 2px surface ring so overlapping circles stay separable */
+        g.appendChild(el("circle", { cx: cx, cy: cy, r: r + 2, fill: surf }));
+        g.appendChild(el("circle", { cx: cx, cy: cy, r: r, fill: col, opacity: 0.20 }));
+        g.appendChild(el("circle", { cx: cx, cy: cy, r: r, fill: "none", stroke: col, "stroke-width": 2 }));
+        /* hit target meets the 24px minimum even on the smallest bubble */
+        g.appendChild(el("circle", { cx: cx, cy: cy, r: Math.max(r + 6, 24), fill: "transparent" }));
+        g.addEventListener("mousemove", function (e) {
+          showTip("<span class='tip-t'>" + d.id + " · " + d.name + "</span>" +
+            "Cost index " + d.idx.toFixed(2) + "<br>Fill rate " + d.fill.toFixed(2) + "%<br>" +
+            "Lead time " + d.lead.toFixed(2) + " days<br>Received RM" +
+            d.val.toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), e);
+        });
+        g.addEventListener("mouseleave", hideTip);
+        svg.appendChild(g);
+
+        labels.push({ id: d.id, cx: cx, cy: cy, r: r, col: isBad ? crit : ink,
+                      right: cx < midX, y: cy + 4 });
+      })(pts[i]);
+    }
+
+    /* labels sit outside the bubbles, de-collided per side */
+    var right = decollide(labels.filter(function (l) { return l.right; }), 14);
+    var left  = decollide(labels.filter(function (l) { return !l.right; }), 14);
+    [right, left].forEach(function (grp) {
+      grp.forEach(function (l) {
+        var lx = l.right ? l.cx + l.r + 7 : l.cx - l.r - 7;
+        /* leader line only when the label had to move off its own bubble */
+        if (Math.abs(l.y - (l.cy + 4)) > 3) {
+          svg.appendChild(el("line", { x1: l.right ? l.cx + l.r + 1 : l.cx - l.r - 1, y1: l.cy,
+            x2: lx, y2: l.y - 4, stroke: rule, "stroke-width": 1 }));
+        }
+        var t2 = el("text", { x: lx, y: l.y, "text-anchor": l.right ? "start" : "end",
+          "font-size": 11, "font-weight": 600, fill: l.col });
+        t2.textContent = l.id;
+        svg.appendChild(t2);
+      });
+    });
+
+    /* axis titles */
+    svg.appendChild(el("text", { x: mL + pw / 2, y: H - 14, "text-anchor": "middle",
+      "font-size": 11.5, fill: ink2 })).textContent = "Cost index (100 = chain average for the same products)";
+    var yt = el("text", { x: 16, y: mT + ph / 2, "text-anchor": "middle", "font-size": 11.5, fill: ink2,
+      transform: "rotate(-90 16 " + (mT + ph / 2) + ")" });
+    yt.textContent = "Fill rate (% of ordered units received)";
+    svg.appendChild(yt);
+  }
+
+  /* ---------------- CHART 2 : quarterly lead time ---------------- */
+
+  var QUARTERS = ["2023-Q1","2023-Q2","2023-Q3","2023-Q4","2024-Q1","2024-Q2","2024-Q3","2024-Q4",
+                  "2025-Q1","2025-Q2","2025-Q3","2025-Q4","2026-Q1","2026-Q2"];
+  var SERIES = [
+    { id: "SUP01", slot: "--s1", v: [2.82,2.91,3.08,3.24,3.31,2.82,2.93,2.87,2.55,2.88,2.96,2.90,2.93,2.69] },
+    { id: "SUP02", slot: "--s2", v: [2.66,2.40,2.68,2.15,2.55,2.27,2.34,2.08,2.31,2.35,2.27,2.53,2.37,2.55] },
+    { id: "SUP03", slot: "--s3", v: [5.43,4.86,4.32,4.74,4.97,4.97,5.20,9.57,6.86,4.70,4.92,5.14,5.22,4.88] },
+    { id: "SUP04", slot: "--s4", v: [6.36,6.13,6.12,5.88,6.12,5.26,3.44,3.66,3.59,3.50,3.37,3.57,3.44,3.51] }
+  ];
+
+  function drawTrend() {
+    var svg = document.getElementById("trend");
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    var W = 880, H = 430, mL = 58, mR = 116, mT = 32, mB = 66;
+    var pw = W - mL - mR, ph = H - mT - mB;
+    var yMax = 10;
+    var X = function (i) { return mL + i / (QUARTERS.length - 1) * pw; };
+    var Y = function (v) { return mT + (yMax - v) / yMax * ph; };
+
+    var ink = css("--ink"), ink2 = css("--ink-2"), muted = css("--muted");
+    var hair = css("--hairline"), rule = css("--rule");
+    var crit = css("--critical"), surf = css("--surface");
+
+    var i, j, t;
+
+    /* annotation band on 2024-Q4 (index 7) */
+    var bandL = X(6.5), bandR = X(7.5);
+    svg.appendChild(el("rect", { x: bandL, y: mT, width: bandR - bandL, height: ph,
+      fill: crit, opacity: 0.09 }));
+    t = el("text", { x: (bandL + bandR) / 2, y: mT - 10, "text-anchor": "middle",
+      "font-size": 11, "font-weight": 600, fill: crit });
+    t.textContent = "2024-Q4";
+    svg.appendChild(t);
+
+    /* gridlines */
+    for (i = 0; i <= yMax; i += 2) {
+      svg.appendChild(el("line", { x1: mL, y1: Y(i), x2: mL + pw, y2: Y(i), stroke: hair, "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: mL - 12, y: Y(i) + 4, "text-anchor": "end",
+        "font-size": 11, fill: muted })).textContent = i;
+    }
+    svg.appendChild(el("line", { x1: mL, y1: mT + ph, x2: mL + pw, y2: mT + ph, stroke: rule, "stroke-width": 1 }));
+
+    /* x ticks, every other quarter to avoid collision */
+    for (i = 0; i < QUARTERS.length; i++) {
+      if (i % 2 !== 0) continue;
+      t = el("text", { x: X(i), y: mT + ph + 22, "text-anchor": "middle", "font-size": 10.5, fill: muted,
+        transform: "rotate(-38 " + X(i) + " " + (mT + ph + 22) + ")" });
+      t.textContent = QUARTERS[i];
+      svg.appendChild(t);
+    }
+
+    /* SUP04 remediation marker at 2024-Q3 (index 6) */
+    svg.appendChild(el("line", { x1: X(6), y1: Y(5.26), x2: X(6), y2: Y(3.44), stroke: css("--s4"),
+      "stroke-width": 1, opacity: 0.5 }));
+    t = el("text", { x: X(6) - 6, y: Y(4.4), "text-anchor": "end", "font-size": 10, fill: ink2 });
+    t.textContent = "SUP04 remediated";
+    svg.appendChild(t);
+
+    /* series */
+    var endLabels = [];
+    for (j = 0; j < SERIES.length; j++) {
+      (function (s) {
+        var col = css(s.slot);
+        var pts = s.v.map(function (v, i2) { return X(i2) + "," + Y(v); }).join(" ");
+        svg.appendChild(el("polyline", { points: pts, fill: "none", stroke: col,
+          "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+        for (var k = 0; k < s.v.length; k++) {
+          svg.appendChild(el("circle", { cx: X(k), cy: Y(s.v[k]), r: 4.5, fill: surf }));
+          svg.appendChild(el("circle", { cx: X(k), cy: Y(s.v[k]), r: 3, fill: col }));
+        }
+        var last = s.v.length - 1;
+        endLabels.push({ id: s.id, col: col, cy: Y(s.v[last]), y: Y(s.v[last]) + 4, cx: X(last) });
+      })(SERIES[j]);
+    }
+
+    /* direct endpoint labels - identity never rests on colour alone.
+       SUP01 and SUP02 finish 0.14 days apart, so de-collide before drawing. */
+    decollide(endLabels, 15).forEach(function (l) {
+      if (Math.abs(l.y - (l.cy + 4)) > 3) {
+        svg.appendChild(el("line", { x1: l.cx + 5, y1: l.cy, x2: l.cx + 12, y2: l.y - 4,
+          stroke: rule, "stroke-width": 1 }));
+      }
+      /* the dot carries the series colour; the text stays on an ink token, because two of
+         the four series steps sit below 3:1 on the light surface */
+      svg.appendChild(el("circle", { cx: l.cx + 16, cy: l.y - 4, r: 3.5, fill: l.col }));
+      var lt = el("text", { x: l.cx + 24, y: l.y, "font-size": 11.5, "font-weight": 600, fill: ink });
+      lt.textContent = l.id;
+      svg.appendChild(lt);
+    });
+
+    /* peak callout on SUP03 - set beside the peak, not above it, so it clears the band label */
+    svg.appendChild(el("text", { x: X(7) + 11, y: Y(9.57) + 4, "font-size": 11,
+      "font-weight": 600, fill: ink })).textContent = "9.57 days";
+
+    /* crosshair + tooltip band per quarter */
+    var cross = el("line", { x1: 0, y1: mT, x2: 0, y2: mT + ph, stroke: rule, "stroke-width": 1,
+      opacity: 0, "pointer-events": "none" });
+    svg.appendChild(cross);
+    for (i = 0; i < QUARTERS.length; i++) {
+      (function (qi) {
+        var half = pw / (QUARTERS.length - 1) / 2;
+        var band = el("rect", { x: X(qi) - half, y: mT, width: half * 2, height: ph,
+          fill: "transparent", style: "cursor:crosshair" });
+        band.addEventListener("mousemove", function (e) {
+          cross.setAttribute("x1", X(qi)); cross.setAttribute("x2", X(qi));
+          cross.setAttribute("opacity", 1);
+          var rows = SERIES.map(function (s) {
+            return "<span style='color:" + css(s.slot) + "'>●</span> " + s.id + "  " +
+                   s.v[qi].toFixed(2) + " d";
+          }).join("<br>");
+          showTip("<span class='tip-t'>" + QUARTERS[qi] + " · avg lead time</span>" + rows, e);
+        });
+        band.addEventListener("mouseleave", function () {
+          cross.setAttribute("opacity", 0); hideTip();
+        });
+        svg.appendChild(band);
+      })(i);
+    }
+
+    /* axis titles */
+    svg.appendChild(el("text", { x: mL + pw / 2, y: H - 8, "text-anchor": "middle",
+      "font-size": 11.5, fill: ink2 })).textContent = "Order quarter";
+    var yt = el("text", { x: 14, y: mT + ph / 2, "text-anchor": "middle", "font-size": 11.5, fill: ink2,
+      transform: "rotate(-90 14 " + (mT + ph / 2) + ")" });
+    yt.textContent = "Average lead time (days)";
+    svg.appendChild(yt);
+  }
+
+  /* ---------------- trend table view ---------------- */
+  function buildTrendTable() {
+    var tb = document.getElementById("trendRows");
+    var html = "";
+    for (var i = 0; i < QUARTERS.length; i++) {
+      var flag = QUARTERS[i] === "2024-Q4" ? ' class="is-flagged"' : "";
+      html += "<tr" + flag + "><td>" + QUARTERS[i] + "</td><td></td>";
+      for (var j = 0; j < SERIES.length; j++) html += "<td>" + SERIES[j].v[i].toFixed(2) + "</td>";
+      html += "</tr>";
+    }
+    tb.innerHTML = html;
+  }
+
+  function drawAll() { drawScatter(); drawTrend(); }
+
+  buildTrendTable();
+  drawAll();
+
+  window.addEventListener("scroll", hideTip, { passive: true });
+
+  /* redraw on theme change so chart ink follows the tokens */
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", drawAll);
+    else if (mq.addListener) mq.addListener(drawAll);
+  }
+  new MutationObserver(drawAll).observe(document.documentElement, {
+    attributes: true, attributeFilter: ["data-theme"]
+  });
+})();
+</script>

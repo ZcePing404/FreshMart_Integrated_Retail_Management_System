@@ -1,0 +1,784 @@
+<title>The Replenishment Gap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+
+<style>
+:root{
+  color-scheme: light;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --ground:#eef2f4;
+  --surface:#fcfcfb;
+  --surface-2:#e7edf0;
+  --ink:#10151a;
+  --ink-2:#4c565e;
+  --ink-3:#78868e;
+  --rule:#d7dfe3;
+  --grid:#e5ebee;
+  --accent:#2a78d6;
+  --s1:#2a78d6;
+  --s2:#eb6834;
+  --s3:#1baf7a;
+  --critical:#d03b3b;
+  --band:rgba(208,59,59,.085);
+  --shadow:0 1px 2px rgba(16,21,26,.05),0 6px 20px -12px rgba(16,21,26,.22);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --ground:#0b0d0e;
+    --surface:#1a1a19;
+    --surface-2:#232322;
+    --ink:#ffffff;
+    --ink-2:#c3c2b7;
+    --ink-3:#898781;
+    --rule:#2c2c2a;
+    --grid:#2c2c2a;
+    --accent:#3987e5;
+    --s1:#3987e5;
+    --s2:#d95926;
+    --s3:#199e70;
+    --critical:#e66767;
+    --band:rgba(230,103,103,.13);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px -12px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --ground:#0b0d0e;
+  --surface:#1a1a19;
+  --surface-2:#232322;
+  --ink:#ffffff;
+  --ink-2:#c3c2b7;
+  --ink-3:#898781;
+  --rule:#2c2c2a;
+  --grid:#2c2c2a;
+  --accent:#3987e5;
+  --s1:#3987e5;
+  --s2:#d95926;
+  --s3:#199e70;
+  --critical:#e66767;
+  --band:rgba(230,103,103,.13);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px -12px rgba(0,0,0,.6);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px 96px}
+.prose{max-width:68ch}
+
+/* ---------- masthead ---------- */
+.masthead{padding:64px 0 34px;border-bottom:2px solid var(--ink)}
+.eyebrow{
+  font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 18px
+}
+h1{
+  font-family:var(--sans);font-weight:700;font-size:clamp(34px,5.2vw,54px);
+  line-height:1.04;letter-spacing:-.022em;margin:0 0 16px;text-wrap:balance
+}
+.standfirst{font-size:19.5px;line-height:1.55;color:var(--ink-2);margin:0;max-width:60ch}
+.meta{
+  display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:26px;
+  font-family:var(--mono);font-size:12px;color:var(--ink-3)
+}
+.meta b{color:var(--ink-2);font-weight:500}
+
+/* ---------- headline stats ---------- */
+.stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(206px,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);
+  margin:38px 0 8px;border-radius:8px;overflow:hidden
+}
+.stat{background:var(--surface);padding:20px 20px 22px}
+.stat .fig{
+  font-family:var(--sans);font-weight:600;font-size:31px;letter-spacing:-.02em;
+  color:var(--ink);display:block;line-height:1.1
+}
+.stat .fig.warn{color:var(--critical)}
+.stat .lbl{
+  display:block;margin-top:9px;font-family:var(--sans);font-size:12.5px;
+  line-height:1.42;color:var(--ink-2)
+}
+
+/* ---------- sections ---------- */
+section{margin-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sec-num{
+  font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);
+  letter-spacing:.1em;padding-top:2px
+}
+h2{
+  font-family:var(--sans);font-weight:600;font-size:27px;letter-spacing:-.014em;
+  margin:0;text-wrap:balance
+}
+.sec-note{color:var(--ink-2);font-size:16px;margin:6px 0 30px;max-width:66ch}
+h3{
+  font-family:var(--sans);font-weight:600;font-size:17px;letter-spacing:-.005em;
+  margin:0 0 8px;color:var(--ink)
+}
+p{margin:0 0 16px}
+.prose p:last-child{margin-bottom:0}
+
+/* ---------- figures ---------- */
+figure{
+  margin:0 0 30px;background:var(--surface);border:1px solid var(--rule);
+  border-radius:10px;padding:22px 20px 18px;box-shadow:var(--shadow)
+}
+figcaption{margin-bottom:16px}
+.fig-k{
+  font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:6px
+}
+.fig-t{
+  font-family:var(--sans);font-weight:600;font-size:17.5px;color:var(--ink);
+  display:block;margin-bottom:6px;letter-spacing:-.008em
+}
+.fig-d{font-size:14.5px;line-height:1.5;color:var(--ink-2);max-width:74ch;margin:0}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.legend{
+  display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0;padding:0;list-style:none;
+  font-family:var(--sans);font-size:12.5px;color:var(--ink-2)
+}
+.legend li{display:flex;align-items:center;gap:7px}
+.fig-note{font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--ink-3);margin:12px 0 0;max-width:88ch}
+.swatch{width:13px;height:13px;border-radius:3px;flex:none}
+.swatch.line{height:3px;border-radius:2px}
+.sw1{background:var(--s1)}.sw2{background:var(--s2)}.sw3{background:var(--s3)}
+.sw1f{background:var(--s1);opacity:.42}
+.swc{background:var(--critical)}
+.swt{background:var(--critical);height:0;border-top:2px dashed var(--critical);border-radius:0}
+
+/* ---------- data tables ---------- */
+details{margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}
+summary{
+  font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink-3);cursor:pointer;list-style:none;
+  display:flex;align-items:center;gap:8px
+}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-size:14px;color:var(--accent);font-weight:600}
+details[open] summary::before{content:"–"}
+summary:hover{color:var(--accent)}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.tw{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:12.5px}
+th,td{text-align:right;padding:7px 12px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{
+  font-weight:600;color:var(--ink-2);font-size:11px;letter-spacing:.05em;
+  text-transform:uppercase;border-bottom:1.5px solid var(--rule)
+}
+td{color:var(--ink-2);font-variant-numeric:tabular-nums}
+td:first-child{color:var(--ink);font-weight:500}
+tbody tr:hover td{background:var(--surface-2)}
+tr.hl td{color:var(--critical)}
+
+/* ---------- 5W1H ---------- */
+.w-list{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.w{background:var(--surface);display:grid;grid-template-columns:98px 1fr;gap:0 26px;padding:24px 26px}
+.w-key{font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.1em;color:var(--accent);padding-top:3px}
+.w-key span{display:block;font-family:var(--sans);font-weight:400;font-size:11.5px;letter-spacing:0;color:var(--ink-3);margin-top:5px;line-height:1.35}
+.w-body p{margin:0 0 12px;font-size:16.5px}
+.w-body p:last-child{margin:0}
+@media (max-width:640px){.w{grid-template-columns:1fr;gap:12px}}
+
+/* ---------- actions ---------- */
+.act{
+  background:var(--surface);border:1px solid var(--rule);border-radius:10px;
+  padding:24px 26px;margin-bottom:16px;box-shadow:var(--shadow)
+}
+.act-top{display:flex;align-items:baseline;gap:13px;margin-bottom:10px}
+.rank{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;
+  color:var(--surface);background:var(--accent);border-radius:4px;padding:3px 8px;flex:none
+}
+.act h3{margin:0}
+.act > p{font-size:16.5px;margin-bottom:16px}
+.spec{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);border-radius:7px;overflow:hidden
+}
+.spec div{background:var(--surface-2);padding:12px 14px}
+.spec dt{
+  font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);margin:0 0 5px
+}
+.spec dd{margin:0;font-family:var(--sans);font-size:13.5px;line-height:1.45;color:var(--ink)}
+.tie{
+  margin:14px 0 0;font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+  padding-top:12px;border-top:1px solid var(--rule)
+}
+
+/* ---------- provenance ---------- */
+.prov{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:26px 28px}
+.prov h3{margin-bottom:12px}
+.prov p{font-size:15.5px;color:var(--ink-2)}
+.prov code,code{font-family:var(--mono);font-size:.875em;color:var(--ink);background:var(--surface-2);padding:1.5px 5px;border-radius:3px}
+.flag{border-left:3px solid var(--critical);padding-left:16px;margin:20px 0 0}
+.flag p{margin:0;color:var(--ink-2)}
+.flag b{color:var(--ink);font-weight:600;font-family:var(--sans)}
+
+/* ---------- svg chart classes ---------- */
+.band{fill:var(--band)}
+.band-label{font:500 11px var(--mono);fill:var(--critical);letter-spacing:.03em}
+.grid{stroke:var(--grid);stroke-width:1}
+.axis{stroke:var(--rule);stroke-width:1}
+.tick{font:400 11px var(--mono);fill:var(--ink-3)}
+.tick-y{text-anchor:end}
+.tick-x{text-anchor:middle}
+.tick-x.dim{font-size:10px;opacity:.9}
+.tick-x.strong{font-weight:600;font-size:12.5px;fill:var(--ink-2)}
+.panel-title{font:600 12px var(--sans);fill:var(--ink-2);letter-spacing:.015em}
+.threshold{stroke:var(--critical);stroke-width:1.5;stroke-dasharray:5 4}
+.threshold-label{font:500 11px var(--mono);fill:var(--critical);text-anchor:end}
+.line-stock{fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round}
+.dot-stock{fill:var(--s1);stroke:var(--surface);stroke-width:1.6}
+.bar-po{fill:var(--s2)}
+.bar-other{fill:var(--s1);opacity:.4}
+.bar-sold{fill:var(--s3)}
+.callout-line{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:2 3}
+.callout{font:500 11px var(--mono);fill:var(--ink-2)}
+.bar-con{fill:var(--critical)}
+.bar-cov{fill:var(--s1)}
+.row-label{font:600 12px var(--mono);fill:var(--ink)}
+.row-sub{font:400 12.5px var(--sans);fill:var(--ink-2)}
+.bar-value{font:500 11px var(--mono);fill:var(--ink-2)}
+.bar-value-top{font:600 12px var(--mono);fill:var(--ink);text-anchor:middle}
+.bar-n{font:400 10px var(--mono);fill:var(--ink-3);text-anchor:middle}
+.bar-healthy{fill:var(--s1)}
+.bar-short{fill:var(--s2)}
+.caption-in{font:400 11.5px var(--sans);fill:var(--ink-3)}
+.line-sup3{fill:none;stroke:var(--s2);stroke-width:2.2;stroke-linejoin:round}
+.line-sup4{fill:none;stroke:var(--s1);stroke-width:2.2;stroke-linejoin:round}
+.dot-sup3{fill:var(--s2);stroke:var(--surface);stroke-width:1.6}
+.dot-sup4{fill:var(--s1);stroke:var(--surface);stroke-width:1.6}
+.series-label{font:600 12px var(--mono)}
+.lbl-sup3{fill:var(--s2)}
+.lbl-sup4{fill:var(--s1)}
+.peak{font:500 11px var(--mono);fill:var(--s2)}
+.chart rect[class^="bar-"],.chart circle{transition:opacity .12s ease}
+.chart rect[class^="bar-"]:hover,.chart circle:hover{opacity:.68;cursor:crosshair}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">BMIT3003 Data Warehouse Technology · Task 3 · Section 3.1.3</p>
+  <h1>The replenishment gap</h1>
+  <p class="standfirst">OnlyFreshs' shelves do not run empty because suppliers are slow. They run empty because the orders that would have filled them were never placed.</p>
+  <div class="meta">
+    <span><b>Source</b> OnlyFreshs OLAP star schema</span>
+    <span><b>Window</b> 2020-01-01 to 2026-06-07</span>
+    <span><b>Grain</b> branch × product × day</span>
+    <span><b>Facts</b> PURCHASE · INVENTORY · SALES</span>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><span class="fig">21.2%</span><span class="lbl">of stock the branches took in is explained by a purchase order. The other 78.8% has no purchase-order line in the warehouse.</span></div>
+  <div class="stat"><span class="fig">2×</span><span class="lbl">the procurement cover healthy product lines get, compared with shortage-prone lines facing the same demand.</span></div>
+  <div class="stat"><span class="fig warn">17.7%</span><span class="lbl">of the 367 stockout episodes were ended by a purchase receipt within seven days. The rest refilled some other way.</span></div>
+  <div class="stat"><span class="fig warn">192 days</span><span class="lbl">since the last purchase order, on average, at the moment a 2024 stockout began.</span></div>
+</div>
+
+<!-- ============================ VISUALS ============================ -->
+<section>
+  <div class="sec-head"><span class="sec-num">01</span><h2>Visualization</h2></div>
+  <p class="sec-note">Four charts. The first two are the visuals this report requires — a reorder / purchase / stock / sales timeline and a branch stockout comparison. The third carries the central finding; the fourth carries the supplier lead-time and fill-rate trends. Every chart has its numbers underneath.</p>
+
+  <figure>
+    <figcaption>
+      <span class="fig-k">Chart 1 · Replenishment timeline</span>
+      <span class="fig-t">B006 Kota Kinabalu / P001, December 2024</span>
+      <p class="fig-d">Stock falls below the reorder level on 6 December and stays there for 22 days. Two SUP03 deliveries close the gap — 7 units on 28 December, ordered on the 12th and 16 days in transit, then 30 units on 31 December, ordered on the 20th and 11 days in transit. The reorder level was crossed on day one; the first order followed six days later.</p>
+    </figcaption>
+    <svg viewBox="0 0 940 440" class="chart" role="img" aria-label="Daily closing stock, inbound units and units sold for product P001 at branch B006, 1 December 2024 to 5 January 2025">
+<rect x="184.1" y="34" width="519.4" height="180" class="band"/>
+<rect x="184.1" y="274" width="519.4" height="120" class="band"/>
+<text x="191.1" y="49" class="band-label">22 days below reorder level</text>
+<line x1="66" y1="214.0" x2="916" y2="214.0" class="grid"/>
+<text x="57" y="218.0" class="tick tick-y">0</text>
+<line x1="66" y1="162.6" x2="916" y2="162.6" class="grid"/>
+<text x="57" y="166.6" class="tick tick-y">20</text>
+<line x1="66" y1="111.1" x2="916" y2="111.1" class="grid"/>
+<text x="57" y="115.1" class="tick tick-y">40</text>
+<line x1="66" y1="59.7" x2="916" y2="59.7" class="grid"/>
+<text x="57" y="63.7" class="tick tick-y">60</text>
+<line x1="66" y1="178.0" x2="916" y2="178.0" class="threshold"/>
+<text x="912" y="170.0" class="threshold-label">Reorder level 14</text>
+<polyline points="77.8,175.4 101.4,175.4 125.0,175.4 148.6,175.4 172.2,175.4 195.9,185.7 219.5,185.7 243.1,185.7 266.7,185.7 290.3,185.7 313.9,185.7 337.5,185.7 361.1,185.7 384.8,185.7 408.4,185.7 432.0,185.7 455.6,185.7 479.2,185.7 502.8,185.7 526.4,185.7 550.0,185.7 573.6,185.7 597.2,185.7 620.9,185.7 644.5,190.9 668.1,190.9 691.7,190.9 715.3,172.9 738.9,172.9 762.5,172.9 786.1,100.9 809.8,100.9 833.4,75.1 857.0,75.1 880.6,82.9 904.2,82.9" class="line-stock"/>
+<circle cx="77.8" cy="175.4" r="3.4" class="dot-stock"><title>01 Dec — closing stock 15</title></circle>
+<circle cx="101.4" cy="175.4" r="3.4" class="dot-stock"><title>02 Dec — closing stock 15</title></circle>
+<circle cx="125.0" cy="175.4" r="3.4" class="dot-stock"><title>03 Dec — closing stock 15</title></circle>
+<circle cx="148.6" cy="175.4" r="3.4" class="dot-stock"><title>04 Dec — closing stock 15</title></circle>
+<circle cx="172.2" cy="175.4" r="3.4" class="dot-stock"><title>05 Dec — closing stock 15</title></circle>
+<circle cx="195.9" cy="185.7" r="3.4" class="dot-stock"><title>06 Dec — closing stock 11</title></circle>
+<circle cx="219.5" cy="185.7" r="3.4" class="dot-stock"><title>07 Dec — closing stock 11</title></circle>
+<circle cx="243.1" cy="185.7" r="3.4" class="dot-stock"><title>08 Dec — closing stock 11</title></circle>
+<circle cx="266.7" cy="185.7" r="3.4" class="dot-stock"><title>09 Dec — closing stock 11</title></circle>
+<circle cx="290.3" cy="185.7" r="3.4" class="dot-stock"><title>10 Dec — closing stock 11</title></circle>
+<circle cx="313.9" cy="185.7" r="3.4" class="dot-stock"><title>11 Dec — closing stock 11</title></circle>
+<circle cx="337.5" cy="185.7" r="3.4" class="dot-stock"><title>12 Dec — closing stock 11</title></circle>
+<circle cx="361.1" cy="185.7" r="3.4" class="dot-stock"><title>13 Dec — closing stock 11</title></circle>
+<circle cx="384.8" cy="185.7" r="3.4" class="dot-stock"><title>14 Dec — closing stock 11</title></circle>
+<circle cx="408.4" cy="185.7" r="3.4" class="dot-stock"><title>15 Dec — closing stock 11</title></circle>
+<circle cx="432.0" cy="185.7" r="3.4" class="dot-stock"><title>16 Dec — closing stock 11</title></circle>
+<circle cx="455.6" cy="185.7" r="3.4" class="dot-stock"><title>17 Dec — closing stock 11</title></circle>
+<circle cx="479.2" cy="185.7" r="3.4" class="dot-stock"><title>18 Dec — closing stock 11</title></circle>
+<circle cx="502.8" cy="185.7" r="3.4" class="dot-stock"><title>19 Dec — closing stock 11</title></circle>
+<circle cx="526.4" cy="185.7" r="3.4" class="dot-stock"><title>20 Dec — closing stock 11</title></circle>
+<circle cx="550.0" cy="185.7" r="3.4" class="dot-stock"><title>21 Dec — closing stock 11</title></circle>
+<circle cx="573.6" cy="185.7" r="3.4" class="dot-stock"><title>22 Dec — closing stock 11</title></circle>
+<circle cx="597.2" cy="185.7" r="3.4" class="dot-stock"><title>23 Dec — closing stock 11</title></circle>
+<circle cx="620.9" cy="185.7" r="3.4" class="dot-stock"><title>24 Dec — closing stock 11</title></circle>
+<circle cx="644.5" cy="190.9" r="3.4" class="dot-stock"><title>25 Dec — closing stock 9</title></circle>
+<circle cx="668.1" cy="190.9" r="3.4" class="dot-stock"><title>26 Dec — closing stock 9</title></circle>
+<circle cx="691.7" cy="190.9" r="3.4" class="dot-stock"><title>27 Dec — closing stock 9</title></circle>
+<circle cx="715.3" cy="172.9" r="3.4" class="dot-stock"><title>28 Dec — closing stock 16</title></circle>
+<circle cx="738.9" cy="172.9" r="3.4" class="dot-stock"><title>29 Dec — closing stock 16</title></circle>
+<circle cx="762.5" cy="172.9" r="3.4" class="dot-stock"><title>30 Dec — closing stock 16</title></circle>
+<circle cx="786.1" cy="100.9" r="3.4" class="dot-stock"><title>31 Dec — closing stock 44</title></circle>
+<circle cx="809.8" cy="100.9" r="3.4" class="dot-stock"><title>01 Jan — closing stock 44</title></circle>
+<circle cx="833.4" cy="75.1" r="3.4" class="dot-stock"><title>02 Jan — closing stock 54</title></circle>
+<circle cx="857.0" cy="75.1" r="3.4" class="dot-stock"><title>03 Jan — closing stock 54</title></circle>
+<circle cx="880.6" cy="82.9" r="3.4" class="dot-stock"><title>04 Jan — closing stock 51</title></circle>
+<circle cx="904.2" cy="82.9" r="3.4" class="dot-stock"><title>05 Jan — closing stock 51</title></circle>
+<text x="66" y="21" class="panel-title">Closing stock (units)</text>
+<line x1="66" y1="394.0" x2="916" y2="394.0" class="grid"/>
+<text x="57" y="398.0" class="tick tick-y">0</text>
+<line x1="66" y1="364.0" x2="916" y2="364.0" class="grid"/>
+<text x="57" y="368.0" class="tick tick-y">8</text>
+<line x1="66" y1="334.0" x2="916" y2="334.0" class="grid"/>
+<text x="57" y="338.0" class="tick tick-y">16</text>
+<line x1="66" y1="304.0" x2="916" y2="304.0" class="grid"/>
+<text x="57" y="308.0" class="tick tick-y">24</text>
+<line x1="66" y1="274.0" x2="916" y2="274.0" class="grid"/>
+<text x="57" y="278.0" class="tick tick-y">32</text>
+<text x="66" y="261" class="panel-title">Daily flows (units)</text>
+<rect x="192.6" y="386.5" width="6.6" height="7.5" rx="2" class="bar-other"><title>06 Dec — Other inbound 2</title></rect>
+<rect x="201.1" y="371.5" width="6.6" height="22.5" rx="2" class="bar-sold"><title>06 Dec — Units sold 6</title></rect>
+<rect x="649.8" y="386.5" width="6.6" height="7.5" rx="2" class="bar-sold"><title>25 Dec — Units sold 2</title></rect>
+<rect x="703.5" y="367.8" width="6.6" height="26.2" rx="2" class="bar-po"><title>28 Dec — Purchase receipt 7</title></rect>
+<rect x="774.3" y="281.5" width="6.6" height="112.5" rx="2" class="bar-po"><title>31 Dec — Purchase receipt 30</title></rect>
+<rect x="791.4" y="386.5" width="6.6" height="7.5" rx="2" class="bar-sold"><title>31 Dec — Units sold 2</title></rect>
+<rect x="830.1" y="341.5" width="6.6" height="52.5" rx="2" class="bar-other"><title>02 Jan — Other inbound 14</title></rect>
+<rect x="838.6" y="379.0" width="6.6" height="15.0" rx="2" class="bar-sold"><title>02 Jan — Units sold 4</title></rect>
+<rect x="877.3" y="390.2" width="6.6" height="3.8" rx="2" class="bar-other"><title>04 Jan — Other inbound 1</title></rect>
+<rect x="885.9" y="379.0" width="6.6" height="15.0" rx="2" class="bar-sold"><title>04 Jan — Units sold 4</title></rect>
+<line x1="66" y1="214" x2="916" y2="214" class="axis"/>
+<line x1="66" y1="394" x2="916" y2="394" class="axis"/>
+<text x="77.8" y="413" class="tick tick-x">01 Dec</text>
+<text x="148.6" y="413" class="tick tick-x">04 Dec</text>
+<text x="219.5" y="413" class="tick tick-x">07 Dec</text>
+<text x="290.3" y="413" class="tick tick-x">10 Dec</text>
+<text x="361.1" y="413" class="tick tick-x">13 Dec</text>
+<text x="432.0" y="413" class="tick tick-x">16 Dec</text>
+<text x="502.8" y="413" class="tick tick-x">19 Dec</text>
+<text x="573.6" y="413" class="tick tick-x">22 Dec</text>
+<text x="644.5" y="413" class="tick tick-x">25 Dec</text>
+<text x="715.3" y="413" class="tick tick-x">28 Dec</text>
+<text x="786.1" y="413" class="tick tick-x">31 Dec</text>
+<text x="857.0" y="413" class="tick tick-x">03 Jan</text>
+<line x1="715.3" y1="163.9" x2="715.3" y2="69.0" class="callout-line"/>
+<text x="708.3" y="64" class="callout" text-anchor="end">SUP03 · 7 units</text>
+<line x1="786.1" y1="91.9" x2="786.1" y2="91.0" class="callout-line"/>
+<text x="793.1" y="86" class="callout" text-anchor="start">SUP03 · 30 units</text>
+</svg>
+    <ul class="legend">
+      <li><span class="swatch line sw1"></span>Closing stock</li>
+      <li><span class="swatch swt"></span>Reorder level (14)</li>
+      <li><span class="swatch sw2"></span>Purchase receipt</li>
+      <li><span class="swatch sw1f"></span>Other inbound (no purchase order)</li>
+      <li><span class="swatch sw3"></span>Units sold</li>
+    </ul>
+    <details>
+      <summary>Daily figures</summary>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Date</th><th>Opening</th><th>PO receipt</th><th>Other inbound</th><th>Sold</th><th>Closing</th><th>State</th></tr></thead>
+          <tbody>
+            <tr><td>01–05 Dec</td><td>15</td><td>0</td><td>0</td><td>0</td><td>15</td><td>Healthy</td></tr>
+            <tr class="hl"><td>06 Dec</td><td>15</td><td>0</td><td>2</td><td>6</td><td>11</td><td>Low stock</td></tr>
+            <tr class="hl"><td>07–24 Dec</td><td>11</td><td>0</td><td>0</td><td>0</td><td>11</td><td>Low stock</td></tr>
+            <tr class="hl"><td>25 Dec</td><td>11</td><td>0</td><td>0</td><td>2</td><td>9</td><td>Low stock</td></tr>
+            <tr class="hl"><td>26–27 Dec</td><td>9</td><td>0</td><td>0</td><td>0</td><td>9</td><td>Low stock</td></tr>
+            <tr><td>28 Dec</td><td>9</td><td>7</td><td>0</td><td>0</td><td>16</td><td>Healthy</td></tr>
+            <tr><td>29–30 Dec</td><td>16</td><td>0</td><td>0</td><td>0</td><td>16</td><td>Healthy</td></tr>
+            <tr><td>31 Dec</td><td>16</td><td>30</td><td>0</td><td>2</td><td>44</td><td>Healthy</td></tr>
+            <tr><td>02 Jan</td><td>44</td><td>0</td><td>14</td><td>4</td><td>54</td><td>Healthy</td></tr>
+            <tr><td>04 Jan</td><td>54</td><td>0</td><td>1</td><td>4</td><td>51</td><td>Healthy</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </figure>
+
+  <figure>
+    <figcaption>
+      <span class="fig-k">Chart 2 · Branch comparison</span>
+      <span class="fig-t">Shelf exposure against procurement cover, all seven branches, full history 2020 to 2026</span>
+      <p class="fig-d">This chart covers the full history from 2020 to 2026, so it uses more data than section 1 of the report, which is limited to the report year. The relationship holds in both. A constrained day is a branch/product day at or below reorder level; procurement cover is purchase-order units received as a share of units sold. Read the two panels together: the branch with the least procurement cover carries the most exposure, and the order reverses almost perfectly down the list.</p>
+    </figcaption>
+    <svg viewBox="0 0 940 286" class="chart" role="img" aria-label="Constrained-day rate and procurement cover by branch over the full history">
+<text x="150" y="30" class="panel-title">Constrained-day rate</text>
+<text x="18" y="69" class="row-label">B001</text>
+<text x="66" y="69" class="row-sub">KL Central</text>
+<rect x="150" y="56" width="268.0" height="17" rx="3" class="bar-con"><title>B001 KL Central — Constrained-day rate 10.65%</title></rect>
+<text x="426.0" y="69" class="bar-value">10.65%</text>
+<text x="18" y="100" class="row-label">B002</text>
+<text x="66" y="100" class="row-sub">Petaling Jaya</text>
+<rect x="150" y="87" width="154.3" height="17" rx="3" class="bar-con"><title>B002 Petaling Jaya — Constrained-day rate 6.13%</title></rect>
+<text x="312.3" y="100" class="bar-value">6.13%</text>
+<text x="18" y="131" class="row-label">B004</text>
+<text x="66" y="131" class="row-sub">Johor Bahru</text>
+<rect x="150" y="118" width="110.2" height="17" rx="3" class="bar-con"><title>B004 Johor Bahru — Constrained-day rate 4.38%</title></rect>
+<text x="268.2" y="131" class="bar-value">4.38%</text>
+<text x="18" y="162" class="row-label">B003</text>
+<text x="66" y="162" class="row-sub">Shah Alam</text>
+<rect x="150" y="149" width="92.1" height="17" rx="3" class="bar-con"><title>B003 Shah Alam — Constrained-day rate 3.66%</title></rect>
+<text x="250.1" y="162" class="bar-value">3.66%</text>
+<text x="18" y="193" class="row-label">B005</text>
+<text x="66" y="193" class="row-sub">George Town</text>
+<rect x="150" y="180" width="35.0" height="17" rx="3" class="bar-con"><title>B005 George Town — Constrained-day rate 1.39%</title></rect>
+<text x="193.0" y="193" class="bar-value">1.39%</text>
+<text x="18" y="224" class="row-label">B006</text>
+<text x="66" y="224" class="row-sub">Kota Kinabalu</text>
+<rect x="150" y="211" width="6.5" height="17" rx="3" class="bar-con"><title>B006 Kota Kinabalu — Constrained-day rate 0.26%</title></rect>
+<text x="164.5" y="224" class="bar-value">0.26%</text>
+<text x="18" y="255" class="row-label">B007</text>
+<text x="66" y="255" class="row-sub">Melaka Raya</text>
+<rect x="150" y="242" width="5.3" height="17" rx="3" class="bar-con"><title>B007 Melaka Raya — Constrained-day rate 0.21%</title></rect>
+<text x="163.3" y="255" class="bar-value">0.21%</text>
+<line x1="150" y1="49" x2="150" y2="264" class="axis"/>
+<text x="610" y="30" class="panel-title">Procurement cover</text>
+<rect x="610" y="56" width="111.7" height="17" rx="3" class="bar-cov"><title>B001 KL Central — Procurement cover 18.76%</title></rect>
+<text x="729.7" y="69" class="bar-value">18.76%</text>
+<rect x="610" y="87" width="123.0" height="17" rx="3" class="bar-cov"><title>B002 Petaling Jaya — Procurement cover 20.65%</title></rect>
+<text x="741.0" y="100" class="bar-value">20.65%</text>
+<rect x="610" y="118" width="147.0" height="17" rx="3" class="bar-cov"><title>B004 Johor Bahru — Procurement cover 24.68%</title></rect>
+<text x="765.0" y="131" class="bar-value">24.68%</text>
+<rect x="610" y="149" width="161.7" height="17" rx="3" class="bar-cov"><title>B003 Shah Alam — Procurement cover 27.16%</title></rect>
+<text x="779.7" y="162" class="bar-value">27.16%</text>
+<rect x="610" y="180" width="164.6" height="17" rx="3" class="bar-cov"><title>B005 George Town — Procurement cover 27.65%</title></rect>
+<text x="782.6" y="193" class="bar-value">27.65%</text>
+<rect x="610" y="211" width="243.4" height="17" rx="3" class="bar-cov"><title>B006 Kota Kinabalu — Procurement cover 40.88%</title></rect>
+<text x="861.4" y="224" class="bar-value">40.88%</text>
+<rect x="610" y="242" width="177.8" height="17" rx="3" class="bar-cov"><title>B007 Melaka Raya — Procurement cover 29.86%</title></rect>
+<text x="795.8" y="255" class="bar-value">29.86%</text>
+<line x1="610" y1="49" x2="610" y2="264" class="axis"/>
+</svg>
+    <ul class="legend">
+      <li><span class="swatch swc"></span>Constrained-day rate</li>
+      <li><span class="swatch sw1"></span>Procurement cover</li>
+    </ul>
+    <p class="fig-note">Branches ordered by constrained-day rate. The procurement-cover ranking is its exact mirror for the top five; B006 and B007 swap at the foot, where both are effectively unconstrained.</p>
+    <details>
+      <summary>Branch figures, full history</summary>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Branch</th><th>Product-days</th><th>Stockout days</th><th>Constrained days</th><th>Constrained %</th><th>Units sold</th><th>Purchase orders</th><th>PO cover %</th><th>Inbound cover %</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td>B001 KL Central</td><td>106,078</td><td>1,927</td><td>11,294</td><td>10.65</td><td>239,513</td><td>1,928</td><td>18.76</td><td>106.93</td></tr>
+            <tr><td>B002 Petaling Jaya</td><td>106,078</td><td>1,536</td><td>6,503</td><td>6.13</td><td>217,747</td><td>1,910</td><td>20.65</td><td>109.64</td></tr>
+            <tr><td>B004 Johor Bahru</td><td>91,822</td><td>1,108</td><td>4,020</td><td>4.38</td><td>157,090</td><td>1,650</td><td>24.68</td><td>115.16</td></tr>
+            <tr><td>B003 Shah Alam</td><td>104,318</td><td>683</td><td>3,816</td><td>3.66</td><td>154,302</td><td>1,780</td><td>27.16</td><td>115.73</td></tr>
+            <tr><td>B005 George Town</td><td>84,518</td><td>19</td><td>1,179</td><td>1.39</td><td>130,011</td><td>1,531</td><td>27.65</td><td>120.09</td></tr>
+            <tr><td>B006 Kota Kinabalu</td><td>40,538</td><td>0</td><td>107</td><td>0.26</td><td>38,335</td><td>702</td><td>40.88</td><td>145.11</td></tr>
+            <tr><td>B007 Melaka Raya</td><td>79,282</td><td>7</td><td>163</td><td>0.21</td><td>115,074</td><td>1,474</td><td>29.86</td><td>123.52</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </figure>
+
+  <figure>
+    <figcaption>
+      <span class="fig-k">Chart 3 · The controlled comparison</span>
+      <span class="fig-t">Procurement cover at matched demand</span>
+      <p class="fig-d">The obvious objection to chart 2 is that shortage-prone lines might simply be slow movers, so low cover would be a symptom rather than a cause. Banding all 336 branch/product pairs into demand quintiles removes that: within each band the two groups sell almost exactly the same volume, and the cover gap holds at roughly two to one. The lowest-demand quintile contains no shortage-prone pair at all, which is the opposite of what the objection predicts.</p>
+    </figcaption>
+    <svg viewBox="0 0 940 338" class="chart" role="img" aria-label="Procurement cover for healthy versus shortage-prone branch and product pairs within demand quintiles">
+<line x1="78" y1="268.0" x2="916" y2="268.0" class="grid"/>
+<text x="69" y="272.0" class="tick tick-y">0%</text>
+<line x1="78" y1="212.0" x2="916" y2="212.0" class="grid"/>
+<text x="69" y="216.0" class="tick tick-y">10%</text>
+<line x1="78" y1="156.0" x2="916" y2="156.0" class="grid"/>
+<text x="69" y="160.0" class="tick tick-y">20%</text>
+<line x1="78" y1="100.0" x2="916" y2="100.0" class="grid"/>
+<text x="69" y="104.0" class="tick tick-y">30%</text>
+<line x1="78" y1="44.0" x2="916" y2="44.0" class="grid"/>
+<text x="69" y="48.0" class="tick tick-y">40%</text>
+<text x="78" y="29" class="panel-title">Procurement cover — purchase-order units received as a share of units sold</text>
+<rect x="100.8" y="62.1" width="58" height="205.9" rx="3" class="bar-healthy"><title>Quintile 1 · Healthy — cover 36.77%, 68 pairs</title></rect>
+<text x="129.8" y="53.1" class="bar-value-top">36.8%</text>
+<text x="129.8" y="284.0" class="bar-n">n=68</text>
+<text x="161.8" y="304" class="tick tick-x strong">Q1</text>
+<text x="161.8" y="320" class="tick tick-x dim">807 units sold</text>
+<rect x="268.4" y="111.5" width="58" height="156.5" rx="3" class="bar-healthy"><title>Quintile 2 · Healthy — cover 27.94%, 62 pairs</title></rect>
+<text x="297.4" y="102.5" class="bar-value-top">27.9%</text>
+<text x="297.4" y="284.0" class="bar-n">n=62</text>
+<rect x="332.4" y="202.6" width="58" height="65.4" rx="3" class="bar-short"><title>Quintile 2 · Shortage-prone — cover 11.68%, 5 pairs</title></rect>
+<text x="361.4" y="193.6" class="bar-value-top">11.7%</text>
+<text x="361.4" y="284.0" class="bar-n">n=5</text>
+<text x="329.4" y="304" class="tick tick-x strong">Q2</text>
+<text x="329.4" y="320" class="tick tick-x dim">2,105 / 1,954 units sold</text>
+<rect x="436.0" y="128.0" width="58" height="140.0" rx="3" class="bar-healthy"><title>Quintile 3 · Healthy — cover 25.00%, 61 pairs</title></rect>
+<text x="465.0" y="119.0" class="bar-value-top">25.0%</text>
+<text x="465.0" y="284.0" class="bar-n">n=61</text>
+<rect x="500.0" y="188.0" width="58" height="80.0" rx="3" class="bar-short"><title>Quintile 3 · Shortage-prone — cover 14.29%, 6 pairs</title></rect>
+<text x="529.0" y="179.0" class="bar-value-top">14.3%</text>
+<text x="529.0" y="284.0" class="bar-n">n=6</text>
+<text x="497.0" y="304" class="tick tick-x strong">Q3</text>
+<text x="497.0" y="320" class="tick tick-x dim">2,949 / 2,917 units sold</text>
+<rect x="603.6" y="128.2" width="58" height="139.8" rx="3" class="bar-healthy"><title>Quintile 4 · Healthy — cover 24.97%, 56 pairs</title></rect>
+<text x="632.6" y="119.2" class="bar-value-top">25.0%</text>
+<text x="632.6" y="284.0" class="bar-n">n=56</text>
+<rect x="667.6" y="204.6" width="58" height="63.4" rx="3" class="bar-short"><title>Quintile 4 · Shortage-prone — cover 11.32%, 11 pairs</title></rect>
+<text x="696.6" y="195.6" class="bar-value-top">11.3%</text>
+<text x="696.6" y="284.0" class="bar-n">n=11</text>
+<text x="664.6" y="304" class="tick tick-x strong">Q4</text>
+<text x="664.6" y="320" class="tick tick-x dim">3,835 / 3,936 units sold</text>
+<rect x="771.2" y="133.0" width="58" height="135.0" rx="3" class="bar-healthy"><title>Quintile 5 · Healthy — cover 24.11%, 61 pairs</title></rect>
+<text x="800.2" y="124.0" class="bar-value-top">24.1%</text>
+<text x="800.2" y="284.0" class="bar-n">n=61</text>
+<rect x="835.2" y="206.5" width="58" height="61.5" rx="3" class="bar-short"><title>Quintile 5 · Shortage-prone — cover 10.99%, 6 pairs</title></rect>
+<text x="864.2" y="197.5" class="bar-value-top">11.0%</text>
+<text x="864.2" y="284.0" class="bar-n">n=6</text>
+<text x="832.2" y="304" class="tick tick-x strong">Q5</text>
+<text x="832.2" y="320" class="tick tick-x dim">6,074 / 5,164 units sold</text>
+<line x1="78" y1="268" x2="916" y2="268" class="axis"/>
+</svg>
+    <ul class="legend">
+      <li><span class="swatch sw1"></span>Healthy pairs (under 30 stockout days)</li>
+      <li><span class="swatch sw2"></span>Shortage-prone pairs (30+ stockout days)</li>
+    </ul>
+    <p class="fig-note">Demand quintile, lowest to highest, with average units sold per group beneath each pair of bars. Demand is near-identical within each quintile, which is what makes the cover gap comparable. The threshold is not load-bearing: moving it from 30 stockout days to 15 or 60 moves the group from 28 pairs to 33 or 23 and does not change the pattern.</p>
+    <details>
+      <summary>Quintile figures, full history</summary>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Demand quintile</th><th>Group</th><th>Pairs</th><th>Avg units sold</th><th>Avg purchase orders</th><th>PO cover %</th><th>Inbound cover %</th><th>Avg stockout days</th></tr></thead>
+          <tbody>
+            <tr><td>Q1 lowest</td><td>Healthy</td><td>68</td><td>807</td><td>14.3</td><td>36.77</td><td>140.91</td><td>0.1</td></tr>
+            <tr><td>Q2</td><td>Healthy</td><td>62</td><td>2,105</td><td>30.4</td><td>27.94</td><td>120.06</td><td>0.5</td></tr>
+            <tr class="hl"><td>Q2</td><td>Shortage</td><td>5</td><td>1,954</td><td>16.6</td><td>11.68</td><td>102.19</td><td>277.0</td></tr>
+            <tr><td>Q3</td><td>Healthy</td><td>61</td><td>2,949</td><td>34.2</td><td>25.00</td><td>115.57</td><td>0.0</td></tr>
+            <tr class="hl"><td>Q3</td><td>Shortage</td><td>6</td><td>2,917</td><td>19.7</td><td>14.29</td><td>104.01</td><td>190.8</td></tr>
+            <tr><td>Q4</td><td>Healthy</td><td>56</td><td>3,835</td><td>41.1</td><td>24.97</td><td>115.05</td><td>1.4</td></tr>
+            <tr class="hl"><td>Q4</td><td>Shortage</td><td>11</td><td>3,936</td><td>22.4</td><td>11.32</td><td>103.18</td><td>186.4</td></tr>
+            <tr><td>Q5 highest</td><td>Healthy</td><td>61</td><td>6,074</td><td>50.9</td><td>24.11</td><td>111.87</td><td>0.5</td></tr>
+            <tr class="hl"><td>Q5 highest</td><td>Shortage</td><td>6</td><td>5,164</td><td>30.2</td><td>10.99</td><td>102.84</td><td>92.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </figure>
+
+  <figure>
+    <figcaption>
+      <span class="fig-k">Chart 4 · Supplier delay</span>
+      <span class="fig-t">SUP03 and SUP04 lead time by quarter, 2024–2025</span>
+      <p class="fig-d">The two supplier performance shifts, both visible at quarterly grain. SUP03 nearly doubles its lead time in 2024-Q4 and its fill rate drops to 82.14%, recovering across 2025. SUP04 steps down at 2024-Q3 and holds the improvement. This is the only genuine supplier-speed signal in the warehouse — and, as the commentary explains, it is not what drives the chain's shortage exposure.</p>
+    </figcaption>
+    <svg viewBox="0 0 940 282" class="chart" role="img" aria-label="Average purchase order lead time by quarter for suppliers SUP03 and SUP04, 2024 to 2025">
+<rect x="361.0" y="44" width="94.1" height="200" class="band"/>
+<text x="408.0" y="235" class="band-label" text-anchor="middle">2024-Q4</text>
+<line x1="72" y1="244.0" x2="856" y2="244.0" class="grid"/>
+<text x="63" y="248.0" class="tick tick-y">0</text>
+<line x1="72" y1="204.0" x2="856" y2="204.0" class="grid"/>
+<text x="63" y="208.0" class="tick tick-y">2</text>
+<line x1="72" y1="164.0" x2="856" y2="164.0" class="grid"/>
+<text x="63" y="168.0" class="tick tick-y">4</text>
+<line x1="72" y1="124.0" x2="856" y2="124.0" class="grid"/>
+<text x="63" y="128.0" class="tick tick-y">6</text>
+<line x1="72" y1="84.0" x2="856" y2="84.0" class="grid"/>
+<text x="63" y="88.0" class="tick tick-y">8</text>
+<line x1="72" y1="44.0" x2="856" y2="44.0" class="grid"/>
+<text x="63" y="48.0" class="tick tick-y">10</text>
+<text x="72" y="29" class="panel-title">Average lead time (days from order to receipt)</text>
+<polyline points="72.0,144.6 184.0,144.6 296.0,140.0 408.0,52.6 520.0,106.8 632.0,150.0 744.0,145.6 856.0,141.2" class="line-sup3"/>
+<circle cx="72.0" cy="144.6" r="4.6" class="dot-sup3"><title>SUP03 2024-Q1 — 4.97 days</title></circle>
+<circle cx="184.0" cy="144.6" r="4.6" class="dot-sup3"><title>SUP03 2024-Q2 — 4.97 days</title></circle>
+<circle cx="296.0" cy="140.0" r="4.6" class="dot-sup3"><title>SUP03 2024-Q3 — 5.20 days</title></circle>
+<circle cx="408.0" cy="52.6" r="4.6" class="dot-sup3"><title>SUP03 2024-Q4 — 9.57 days</title></circle>
+<circle cx="520.0" cy="106.8" r="4.6" class="dot-sup3"><title>SUP03 2025-Q1 — 6.86 days</title></circle>
+<circle cx="632.0" cy="150.0" r="4.6" class="dot-sup3"><title>SUP03 2025-Q2 — 4.70 days</title></circle>
+<circle cx="744.0" cy="145.6" r="4.6" class="dot-sup3"><title>SUP03 2025-Q3 — 4.92 days</title></circle>
+<circle cx="856.0" cy="141.2" r="4.6" class="dot-sup3"><title>SUP03 2025-Q4 — 5.14 days</title></circle>
+<polyline points="72.0,121.6 184.0,138.8 296.0,175.2 408.0,170.8 520.0,172.2 632.0,174.0 744.0,176.6 856.0,172.6" class="line-sup4"/>
+<circle cx="72.0" cy="121.6" r="4.6" class="dot-sup4"><title>SUP04 2024-Q1 — 6.12 days</title></circle>
+<circle cx="184.0" cy="138.8" r="4.6" class="dot-sup4"><title>SUP04 2024-Q2 — 5.26 days</title></circle>
+<circle cx="296.0" cy="175.2" r="4.6" class="dot-sup4"><title>SUP04 2024-Q3 — 3.44 days</title></circle>
+<circle cx="408.0" cy="170.8" r="4.6" class="dot-sup4"><title>SUP04 2024-Q4 — 3.66 days</title></circle>
+<circle cx="520.0" cy="172.2" r="4.6" class="dot-sup4"><title>SUP04 2025-Q1 — 3.59 days</title></circle>
+<circle cx="632.0" cy="174.0" r="4.6" class="dot-sup4"><title>SUP04 2025-Q2 — 3.50 days</title></circle>
+<circle cx="744.0" cy="176.6" r="4.6" class="dot-sup4"><title>SUP04 2025-Q3 — 3.37 days</title></circle>
+<circle cx="856.0" cy="172.6" r="4.6" class="dot-sup4"><title>SUP04 2025-Q4 — 3.57 days</title></circle>
+<text x="869.0" y="145.2" class="series-label lbl-sup3">SUP03</text>
+<text x="869.0" y="176.6" class="series-label lbl-sup4">SUP04</text>
+<text x="420.0" y="43.6" class="peak">9.57 days · fill 82.14%</text>
+<text x="72.0" y="265" class="tick tick-x">2024-Q1</text>
+<text x="184.0" y="265" class="tick tick-x">2024-Q2</text>
+<text x="296.0" y="265" class="tick tick-x">2024-Q3</text>
+<text x="408.0" y="265" class="tick tick-x">2024-Q4</text>
+<text x="520.0" y="265" class="tick tick-x">2025-Q1</text>
+<text x="632.0" y="265" class="tick tick-x">2025-Q2</text>
+<text x="744.0" y="265" class="tick tick-x">2025-Q3</text>
+<text x="856.0" y="265" class="tick tick-x">2025-Q4</text>
+<line x1="72" y1="244" x2="856" y2="244" class="axis"/>
+</svg>
+    <ul class="legend">
+      <li><span class="swatch line sw2"></span>SUP03 Eastern Harvest Supply</li>
+      <li><span class="swatch line sw1"></span>SUP04 Northern Choice Distribution</li>
+    </ul>
+    <p class="fig-note">SUP03 deteriorates for exactly one quarter, then returns to its own long-run norm of about 5 days. SUP04 steps down at 2024-Q3 and holds it, with the improvement taking effect from July 2024.</p>
+    <details>
+      <summary>Quarterly figures</summary>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Quarter</th><th>SUP03 lead days</th><th>SUP03 fill %</th><th>SUP04 lead days</th><th>SUP04 fill %</th></tr></thead>
+          <tbody>
+            <tr><td>2024-Q1</td><td>4.97</td><td>92.73</td><td>6.12</td><td>86.98</td></tr>
+            <tr><td>2024-Q2</td><td>4.97</td><td>93.24</td><td>5.26</td><td>89.72</td></tr>
+            <tr><td>2024-Q3</td><td>5.20</td><td>93.69</td><td>3.44</td><td>97.06</td></tr>
+            <tr class="hl"><td>2024-Q4</td><td>9.57</td><td>82.14</td><td>3.66</td><td>96.24</td></tr>
+            <tr><td>2025-Q1</td><td>6.86</td><td>88.71</td><td>3.59</td><td>96.71</td></tr>
+            <tr><td>2025-Q2</td><td>4.70</td><td>92.79</td><td>3.50</td><td>96.19</td></tr>
+            <tr><td>2025-Q3</td><td>4.92</td><td>93.74</td><td>3.37</td><td>96.72</td></tr>
+            <tr><td>2025-Q4</td><td>5.14</td><td>92.89</td><td>3.57</td><td>96.88</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </figure>
+</section>
+
+<!-- ============================ 5W1H ============================ -->
+<section>
+  <div class="sec-head"><span class="sec-num">02</span><h2>5W1H commentary</h2></div>
+  <p class="sec-note">Answering the six 5W1H prompts for this report.</p>
+
+  <div class="w-list">
+    <div class="w">
+      <div class="w-key">WHAT<span>Replenishment decisions that prevent or fail to prevent stockout</span></div>
+      <div class="w-body">
+        <p>Purchase orders explain only 256,527 of the 1,208,191 units the branches received — 21.2%. The remaining 951,664 units arrive with no purchase-order line anywhere in the warehouse, so procurement is steering roughly a fifth of the stock that reaches the shelf.</p>
+        <p>Replenishment prevents stockout where that fifth is large and fails where it is small. At matched demand, shortage-prone branch/product pairs received 11.0–14.3% of their sold units through purchase orders, against 24.1–27.9% for healthy pairs. Once a shelf does empty, procurement seldom rescues it: 65 of 367 stockout episodes (17.7%) ended within seven days of a purchase receipt, and the episode-weighted average wait from the first empty day to the next purchase receipt, taken across all six years in section 4, is 94.6 days.</p>
+      </div>
+    </div>
+
+    <div class="w">
+      <div class="w-key">WHO<span>Suppliers and products most associated with shortages</span></div>
+      <div class="w-body">
+        <p>Personal Care carries the shortage. B004/P035 Deodorant leads with 603 stockout days across 24 episodes on just 10 purchase-order lines in six years; B003/P032 Body Wash follows with 546 days, then B001/P031 Shampoo with 423. Twenty-eight branch/product pairs out of 336 account for essentially all of it.</p>
+        <p>Among suppliers, SUP03 Eastern Harvest is the only one with a real delay signature — 6.61 days average lead time and 89.29% fill in 2024, the worst of the eight. But supplier speed is not what associates a supplier with shortage. SUP07 delivered in 4.08 days at 95.79% fill in 2024 and still sat behind 2,973 constrained days, more than any other supplier, purely because of which product lines it serves.</p>
+      </div>
+    </div>
+
+    <div class="w">
+      <div class="w-key">WHEN<span>Orders are placed and stock recovers</span></div>
+      <div class="w-body">
+        <p>Orders are placed long after they were needed. Across the 66 stockout episodes that began in 2024, the last purchase order on that branch/product was on average 192.2 days old when the shelf emptied, and the next purchase receipt landed 85.6 days later. Only 21.21% of those episodes recovered on a purchase receipt within a week.</p>
+        <p>B006/P001 shows the timing in one window. The previous delivery arrived 2024-10-25. Stock crossed the reorder level on 12-06; the first replacement order went out on 12-12 and took 16 days to arrive on 12-28; a second, placed 12-20, took 11 days and arrived 12-31. Against SUP03's own five-day norm both were slow — but the shelf had already been exposed for six days before either was written.</p>
+      </div>
+    </div>
+
+    <div class="w">
+      <div class="w-key">WHERE<span>Branches with recurring replenishment problems</span></div>
+      <div class="w-body">
+        <p>Across the full history from 2020 to 2026, which is the period charts 2 and 3 use, B001 KL Central is the standing problem: 10.65% of its stocked product-days sat at or below reorder level and 1,927 of them at zero, on the lowest procurement cover in the chain at 18.76%. B002 Petaling Jaya is next at 6.13% constrained on 20.65% cover.</p>
+        <p>The ranking is an exact mirror across the top five branches — each step down in cover is a step up in exposure. B006 Kota Kinabalu, on 40.88% cover, is effectively never constrained at 0.26%, and B007 Melaka Raya at 0.21% is the single break in the pattern, holding a clean shelf on 29.86% cover.</p>
+      </div>
+    </div>
+
+    <div class="w">
+      <div class="w-key">WHY<span>Slow supplier, insufficient order quantity or demand spike</span></div>
+      <div class="w-body">
+        <p>Order frequency and quantity — not supplier speed, and not demand spikes. Demand is ruled out by construction: within each quintile the healthy and shortage groups sell almost identical volumes (quintile 4: 3,835 against 3,936 units) yet differ two-to-one on cover, and the lowest-demand quintile contains no shortage pair at all. Supplier speed is ruled out by scale: SUP03's worst quarter cost 4.4 extra days on its own deliveries, against average gaps of 192 days between orders.</p>
+        <p>Quantity is ruled in. Shortage pairs take in 102–104% of what they sell while healthy pairs take in 112–120%, so they run with no buffer at all. B001/P033 Toothpaste is the mechanism in a single line: 734 units sold in 2024, one purchase order all year delivering 17 units, 2.32% cover, 190 constrained days. Note too that the measure understates the gap — a stockout suppresses the units sold that sit in cover's own denominator, so shortage pairs post a flattering figure and the true difference is wider.</p>
+      </div>
+    </div>
+
+    <div class="w">
+      <div class="w-key">HOW<span>Change reorder timing, quantity and supplier allocation</span></div>
+      <div class="w-body">
+        <p>All three levers apply, but not equally. Timing is the largest: across the full history the 28 shortage-prone lines are ordered on average every 115 days — three times a year, and in the worst case every 225 — against demand that runs continuously, so putting them on a fixed cycle is the single highest-impact change available. Quantity is second: the no-buffer lines at B001 and B002 need order sizes set against demand rather than against habit.</p>
+        <p>Supplier allocation is third and smallest, because the evidence says supplier speed explains little of the exposure — but SUP03's 2024-Q4 quarter is real, and SUP04's sustained 3.5-day, 96.7% performance since 2024-Q3 gives a ready alternative where categories overlap. The three actions below follow this order.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ACTIONS ============================ -->
+<section>
+  <div class="sec-head"><span class="sec-num">03</span><h2>Management action</h2></div>
+  <p class="sec-note">Three actions, ranked by expected impact on constrained days. Each names an owner, a measurable target against today's figure, and a review date.</p>
+
+  <div class="act">
+    <div class="act-top"><span class="rank">RANK 1</span><h3>Put the 28 chronically short lines on a fixed monthly replenishment cycle</h3></div>
+    <p>Every branch/product line carrying 30 or more stockout days is currently reordered ad hoc, at intervals averaging 115 days across the full history and stretching to 225. Move all 28 onto a standing monthly purchase order sized to a month of demand, so replenishment stops depending on someone noticing an empty shelf.</p>
+    <dl class="spec">
+      <div><dt>Owner</dt><dd>Group Procurement Manager</dd></div>
+      <div><dt>Target</dt><dd>Days-per-order ≤ 31 on all 28 lines; procurement cover up from 11–14% to ≥ 22%</dd></div>
+      <div><dt>Baseline</dt><dd>Mean 115 days between orders, range 56–225; 11.0–14.3% cover by demand band</dd></div>
+      <div><dt>Review</dt><dd>30 November 2026</dd></div>
+    </dl>
+    <p class="tie">Answers HOW — reorder timing.</p>
+  </div>
+
+  <div class="act">
+    <div class="act-top"><span class="rank">RANK 2</span><h3>Raise order quantity on the no-buffer lines at B001 and B002</h3></div>
+    <p>The twenty worst lines in the report year take in between 97.7% and 104% of what they sell, which leaves nothing for a bad week. Reset order quantity on those lines so inbound carries a real margin over demand, starting with the two branches that hold 66% of the chain's constrained days between them.</p>
+    <dl class="spec">
+      <div><dt>Owner</dt><dd>Branch Inventory Leads, B001 and B002</dd></div>
+      <div><dt>Target</dt><dd>Inbound cover ≥ 115% on those lines; B001 constrained rate below 6.13%, matching B002 today</dd></div>
+      <div><dt>Baseline</dt><dd>B001 10.65% constrained on 106.93% inbound cover</dd></div>
+      <div><dt>Review</dt><dd>31 January 2027</dd></div>
+    </dl>
+    <p class="tie">Answers HOW — reorder quantity.</p>
+  </div>
+
+  <div class="act">
+    <div class="act-top"><span class="rank">RANK 3</span><h3>Hold SUP03 to a contractual lead time and shift overlapping volume to SUP04</h3></div>
+    <p>Ranked last deliberately: supplier speed explains little of the chain's exposure. It is still worth closing, because SUP03's 2024-Q4 quarter was a genuine deterioration and SUP04 has held a better service level since 2024-Q3 in overlapping categories.</p>
+    <dl class="spec">
+      <div><dt>Owner</dt><dd>Supplier Relations Manager</dd></div>
+      <div><dt>Target</dt><dd>SUP03 ≤ 6 lead days and ≥ 92% fill every quarter; reallocate where SUP04 already serves the category</dd></div>
+      <div><dt>Baseline</dt><dd>SUP03 2024-Q4: 9.57 days, 82.14% fill. SUP04 2025: 3.51 days, 96.66%</dd></div>
+      <div><dt>Review</dt><dd>Quarterly, first at 31 December 2026</dd></div>
+    </dl>
+    <p class="tie">Answers HOW — supplier allocation.</p>
+  </div>
+</section>
+
+<!-- ============================ PROVENANCE ============================ -->
+<section>
+  <div class="sec-head"><span class="sec-num">04</span><h2>Where these numbers come from</h2></div>
+  <div class="prov">
+    <div class="prose">
+      <p>Every figure on this page is query output from the loaded OnlyFreshs warehouse, read through <code>VW_REPLENISH_PAIR_YEAR</code>, <code>VW_REPLENISH_EPISODE_RESPONSE</code>, <code>VW_REPLENISH_RECEIPT_IMPACT</code> and the Section 3.1.1 and Section 3.1.2 views they build on. Nothing is estimated. The report script is <code>otter/Reports/procurement_replenishment.sql</code>; it runs clean for every year from 2020 to 2026.</p>
+
+      <div class="flag">
+        <p><b>Two candidate case studies, and why only one is used.</b> B006/P001 in late 2024 holds no stockout day in any year. What it holds is the 22-day below-reorder-level window shown in chart 1, which is why it is presented here as a low-stock exposure rather than a stockout. The second candidate, B003/P014 in mid-2025, left no usable trace: average closing stock of roughly 900 units against a reorder level of 11, with zero constrained days. It is not cited anywhere here.</p>
+      </div>
+
+      <div class="flag">
+        <p><b>One number that looks stronger than it is.</b> Purchase receipts arriving into an empty shelf are followed by a 349% rise in weekly units sold, but all seven preceding days were constrained, so much of that is arithmetic rather than behaviour. The defensible reading is that demand returns to the unconstrained baseline of 13.24 units a week without overshooting it — which makes the distance up from 2.79 the demand forgone per constrained week, not evidence that a delivery stimulates sales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
